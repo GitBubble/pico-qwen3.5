@@ -1,0 +1,14 @@
+PICO Qwen3.5
+Copyright 2026 PICO Qwen3.5 contributors
+
+This distribution contains compiler-enablement code and generated model
+artifacts derived from Qwen/Qwen3.5-0.8B by the Qwen Team, Alibaba Group.
+The upstream model is licensed under the Apache License, Version 2.0:
+https://huggingface.co/Qwen/Qwen3.5-0.8B
+
+Qwen and Alibaba names and marks belong to their respective owners. This
+notice does not grant trademark rights or imply upstream endorsement.
+
+SS928 / Hi3403 vendor runtime libraries and SDK/DDK components are not
+redistributed. Users must obtain and use them under the applicable vendor
+agreement.

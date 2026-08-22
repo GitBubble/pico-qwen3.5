@@ -1,0 +1,81 @@
+{
+  "artifact": {
+    "bytes": 516381232,
+    "logical_io": [
+      8,
+      21
+    ],
+    "path": "scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_packed.om",
+    "sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23",
+    "taskinfo_tensor_count": 29
+  },
+  "date": "2026-08-22",
+  "decision": {
+    "absolute_tok_s": "not measured and not publishable",
+    "multimodal_fixed256": "PENDING shared-board availability",
+    "offline_position0_exact": "PASS",
+    "release_replacement": false,
+    "silicon_pmu": "PENDING shared-board availability"
+  },
+  "inheritance": {
+    "attention_binding_change": "six owners, two descriptor edges each",
+    "deltanet": "18 classc_quad_rs0 exact owners unchanged",
+    "linker_or_packer_changed": false
+  },
+  "lm_head": {
+    "argmax": 16,
+    "head": "qwen35-pico-pipeline/release/v0.1.0/lm_head.om",
+    "head_sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03",
+    "input_sha256": "9dd778b700b5d0eeef3f1f3a0706a6712074a3f6cbf15feef3bc8010f02a70c3",
+    "linked_logits_sha256": "3917215325b0975af1c0bc5dbb87cb7ddda88b1f39cab1be6ea921660a31ac62",
+    "logits_byte_exact": true,
+    "logits_bytes": 993280,
+    "reference_logits_sha256": "3917215325b0975af1c0bc5dbb87cb7ddda88b1f39cab1be6ea921660a31ac62",
+    "top5_indices": [
+      16,
+      13,
+      24,
+      17,
+      11
+    ],
+    "top5_values": [
+      15.828125,
+      15.359375,
+      14.859375,
+      14.1484375,
+      14.1171875
+    ]
+  },
+  "mechanism": {
+    "compaction": "23 hidden seams reuse final hidden TaskInfo slot",
+    "completion": "complete nonterminal owner drain epilogue",
+    "publisher": "direct Vector DSTR to public inout",
+    "requant": "no added publication owner"
+  },
+  "next_gate": "lock-protected paired stock-vs-dense-W1 PMU and fixed256 [760,9084] plus 21-output packed-vs-sequential byte gate",
+  "owner_roster": {
+    "attention": "6/6 dense_w1_attention",
+    "deltanet": "18/18 classc_quad_rs0 unchanged",
+    "dense_w1_edges": 12
+  },
+  "pass": true,
+  "position0": {
+    "byte_exact": 21,
+    "final_hidden_sha256": "9dd778b700b5d0eeef3f1f3a0706a6712074a3f6cbf15feef3bc8010f02a70c3",
+    "outputs": 21,
+    "report": "scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/funcsim_gate_pos0.json",
+    "report_sha256": "bc4ffb09c217a448f71a5c44c187e88008d54d20f05935e5d18f9ea63a662b07",
+    "seams": 23
+  },
+  "predicted_ddr_saving": {
+    "edges_per_attention_owner": 2,
+    "kib_per_edge": 42,
+    "kib_per_token": 504,
+    "timing_claim": "unpriced until silicon PMU paired A/B"
+  },
+  "production_eligible": false,
+  "qualified": false,
+  "schema": "pico.qwen35.attn_dense_w1_full24_packed_qualification.v1",
+  "scope": "two dense-W1 RMS edges on each of six exact-base attention owners, packed full24, position-0 funcsim and A16W8 LM-head",
+  "status": "PASS_OFFLINE_POSITION0_EXACT_BOARD_PMU_FIXED256_PENDING"
+}

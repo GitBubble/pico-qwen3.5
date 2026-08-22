@@ -1,0 +1,120 @@
+{
+  "name": "qwen3.5-0.8b",
+  "geometry": {
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "hidden": 1024,
+    "layers": 24,
+    "heads": 8,
+    "kv_heads": 2,
+    "head_dim": 256,
+    "intermediate": 3584,
+    "vocab": 248320,
+    "epsilon": 1e-06,
+    "rope_theta": 10000000.0,
+    "rotary_dim": 64,
+    "tied_embeddings": true,
+    "max_position_embeddings": 262144,
+    "layer_types": [
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn",
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn",
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn",
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn",
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn",
+      "gated_deltanet", "gated_deltanet", "gated_deltanet", "gated_attn"
+    ],
+    "deltanet": {
+      "num_k_heads": 16,
+      "num_v_heads": 16,
+      "head_k_dim": 128,
+      "head_v_dim": 128,
+      "conv_kernel": 4
+    }
+  },
+  "contract": {
+    "mask_negative": -64.0,
+    "context": 1024,
+    "rope_spelling": "elementwise",
+    "norm_flavour": "stock",
+    "min_headroom": 1.12,
+    "clipped_tensors": [
+      "q_flat", "k_flat", "v_flat", "q_rope", "k_cur", "v_cur",
+      "scores", "scaled", "context_grouped", "o_out", "attn_residual",
+      "gate_out", "up_out", "swish", "swiglu", "down_out"
+    ],
+    "embedding_calibration_tokens": [0, 5, 24, 49, 280, 608, 4894, 248319],
+    "calibration_valid_slots": [1, 2, 3, 8, 32, 128, 512, 0],
+    "calibration_positions": [0, 1, 2, 7, 31, 127, 511, 1023],
+    "decode_calibration_positions": [1, 2, 3, 4, 5],
+    "multipos_prompt_tokens": [760, 6511, 314, 9338, 369],
+    "prompts": [
+      "The capital of France is",
+      "1, 2, 3, 4,",
+      "def add(a, b):"
+    ],
+    "bos_policy": "none",
+    "bos_token_id": null,
+    "eos_ids": [248044, 248046],
+    "layer_cosine": 0.9999,
+    "greedy_tokens": 16,
+    "corpora": {
+      "en": {"files": ["PICO_TIER2_PATTERN.md", "ENABLEMENT_PLAN.md",
+                       "PICO_MODEL_INTEGRATION.md"], "skip": 1200},
+      "zh": {"files": ["MINICPM5_1B_BOARD_HANDOFF.md",
+                       "scratchpad/minicpm5/session_history.md"], "skip": 800},
+      "code": {"files": ["scripts/qualify_minicpm5_chain_depth.py",
+                         "scripts/evaluate_minicpm5_residual_formats.py",
+                         "scripts/funcsim_minicpm5_layer.py"], "skip": 400}
+    },
+    "board": {
+      "host": "root@BOARD_IP",
+      "gate_dir": "/opt/pico-qwen35/gate",
+      "embed_bin": "/opt/pico-qwen35/assets/token_embedding.f16.bin",
+      "library_path": "/opt/pico-qwen35/lib"
+    }
+  },
+  "model_root": "scratchpad/models/qwen3.5-0.8b",
+  "shard": "model.safetensors-00001-of-00001.safetensors",
+  "tokenizer_root": "scratchpad/models/qwen3.5-0.8b",
+  "stem_prefix": "qwen35",
+  "artifacts": {
+    "decode_reference_root": "scratchpad/qwen35/multipos_ref",
+    "calibration_sample_root": "scratchpad/qwen35/spike_ref",
+    "spike_reference_root": "scratchpad/qwen35/spike_ref",
+    "greedy_oracle": "scratchpad/qwen35/greedy_oracle/oracle.json"
+  },
+  "weight_keys": {
+    "top": {
+      "embed": "model.language_model.embed_tokens.weight",
+      "final_norm": "model.language_model.norm.weight"
+    },
+    "gated_attn": {
+      "in_norm": "model.language_model.layers.{layer}.input_layernorm.weight",
+      "q": "model.language_model.layers.{layer}.self_attn.q_proj.weight",
+      "k": "model.language_model.layers.{layer}.self_attn.k_proj.weight",
+      "v": "model.language_model.layers.{layer}.self_attn.v_proj.weight",
+      "o": "model.language_model.layers.{layer}.self_attn.o_proj.weight",
+      "q_norm": "model.language_model.layers.{layer}.self_attn.q_norm.weight",
+      "k_norm": "model.language_model.layers.{layer}.self_attn.k_norm.weight",
+      "post_norm": "model.language_model.layers.{layer}.post_attention_layernorm.weight",
+      "gate": "model.language_model.layers.{layer}.mlp.gate_proj.weight",
+      "up": "model.language_model.layers.{layer}.mlp.up_proj.weight",
+      "down": "model.language_model.layers.{layer}.mlp.down_proj.weight"
+    },
+    "gated_deltanet": {
+      "in_norm": "model.language_model.layers.{layer}.input_layernorm.weight",
+      "qkv": "model.language_model.layers.{layer}.linear_attn.in_proj_qkv.weight",
+      "z": "model.language_model.layers.{layer}.linear_attn.in_proj_z.weight",
+      "b": "model.language_model.layers.{layer}.linear_attn.in_proj_b.weight",
+      "a": "model.language_model.layers.{layer}.linear_attn.in_proj_a.weight",
+      "conv1d": "model.language_model.layers.{layer}.linear_attn.conv1d.weight",
+      "A_log": "model.language_model.layers.{layer}.linear_attn.A_log",
+      "dt_bias": "model.language_model.layers.{layer}.linear_attn.dt_bias",
+      "gated_norm": "model.language_model.layers.{layer}.linear_attn.norm.weight",
+      "out": "model.language_model.layers.{layer}.linear_attn.out_proj.weight",
+      "post_norm": "model.language_model.layers.{layer}.post_attention_layernorm.weight",
+      "gate": "model.language_model.layers.{layer}.mlp.gate_proj.weight",
+      "up": "model.language_model.layers.{layer}.mlp.up_proj.weight",
+      "down": "model.language_model.layers.{layer}.mlp.down_proj.weight"
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "after": {
+    "sha256": "7a3e2ce5393aa8fdc82ec1e1e388e615a253a14a5c052c6b15c5decd251554f3",
+    "text": " 03:34:14 up 10:18,  0 users,  load average: 2.56, 2.26, 2.09\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17401143296 40824803328  30% /\n"
+  },
+  "application_assets_sha_bound": true,
+  "before": {
+    "sha256": "fbd5b8b14a75fd0eb9de47833dd2bf1bfc4a8c6dc2642284a4e0aad4944f4f64",
+    "text": " 03:31:33 up 10:15,  0 users,  load average: 2.04, 2.03, 2.00\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17401143296 40824803328  30% /\n"
+  },
+  "board": "<board-host>",
+  "board_hygiene": {
+    "foreign_lock_left_untouched": true,
+    "owned_lock_released": true,
+    "qwen35_gate_touched": false,
+    "remote_stage_removed": true
+  },
+  "board_rebooted_by_gate": false,
+  "bundle_variant_schema": "pico.qwen35.v020_four_role_bundle.v1",
+  "date": "2026-08-22",
+  "disk_preflight": {
+    "available_bytes": 40824803328,
+    "required_bytes": 1820920178
+  },
+  "environment": "Linux localhost.localdomain 4.19.90 #4 SMP Thu Aug 14 19:02:06 CST 2025 aarch64 aarch64 aarch64 GNU/Linux\n 03:31:34 up 10:15,  0 users,  load average: 2.12, 2.05, 2.01\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17401143296 40824803328  30% /\ntmpfs           2574327808   151216128  2423111680   6% /dev/shm\n",
+  "executor_ldd": "\tlinux-vdso.so.1 (0x0000007fa9773000)\n\tlibsvp_acl.so => <board-workdir> (0x0000007fa96d0000)\n\tlibsvp_aicpu.so => /opt/lib/svp_npu/libsvp_aicpu.so (0x0000007fa9680000)\n\tlibprotobuf-c.so.1 => /opt/lib/svp_npu/libprotobuf-c.so.1 (0x0000007fa9660000)\n\tlibsecurec.so => /opt/lib/libsecurec.so (0x0000007fa9630000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000007fa9600000)\n\tlibdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000007fa95e0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fa9540000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fa9390000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007fa973a000)\n",
+  "existing_lock": {
+    "bypass_authority": "explicit user coordination",
+    "left_untouched": true,
+    "owner": "minicpm5-new-board-mmz-reboot-20260821"
+  },
+  "existing_lock_bypass_requested": true,
+  "expected": {
+    "P1": [
+      11751,
+      13
+    ],
+    "P3": [
+      198,
+      262
+    ],
+    "fixed256": [
+      760,
+      9084
+    ]
+  },
+  "external_dependencies": [
+    "/dev/svp_npu and matching commercial kernel driver",
+    "commercial companion libraries under /opt/lib/svp_npu and /opt/lib"
+  ],
+  "host_k_ldd": "\tlinux-vdso.so.1 (0x0000007fa53e3000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fa52d0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fa5120000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007fa53aa000)\n",
+  "local_artifacts": [
+    {
+      "bytes": 44588,
+      "name": "manifest.json",
+      "sha256": "3e1eb59adb6f8316eb41e991e9c0906e57df9f032d793c3d3087c51938e1dd35"
+    },
+    {
+      "bytes": 516381232,
+      "name": "decode.om",
+      "sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23"
+    },
+    {
+      "bytes": 258284419,
+      "name": "lm_head.om",
+      "sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03"
+    },
+    {
+      "bytes": 508559360,
+      "name": "token_embedding.f16.bin",
+      "sha256": "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b"
+    },
+    {
+      "bytes": 12968,
+      "name": "libqwen35_host_k_replay.so",
+      "sha256": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336"
+    },
+    {
+      "bytes": 37208,
+      "name": "qwen35_four_role_runner.py",
+      "sha256": "a4386bca9a09804ed03d5e8dd35b2589770bdcc62e1bc555f29faa5d590e6fa9"
+    },
+    {
+      "bytes": 65184,
+      "name": "pico_minicpm5_split_board_runner.py",
+      "sha256": "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82"
+    },
+    {
+      "bytes": 13381,
+      "name": "probe_om_execute_latency.py",
+      "sha256": "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f"
+    },
+    {
+      "bytes": 8208,
+      "name": "qwen35_host_k_replay.py",
+      "sha256": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45"
+    },
+    {
+      "bytes": 10455,
+      "name": "qwen35_pd_state.py",
+      "sha256": "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa"
+    },
+    {
+      "bytes": 29416,
+      "name": "pico_persistent_acl_executor.resident.aarch64",
+      "sha256": "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f"
+    },
+    {
+      "bytes": 339280,
+      "name": "libsvp_acl.so",
+      "sha256": "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_rows.dense.f32.bin",
+      "sha256": "2c6a1de1be97faf092d9941a611af99208950abc5f2a4f9b4fc04cfd00dba54f"
+    },
+    {
+      "bytes": 40,
+      "name": "p1_prompt.json",
+      "sha256": "ff289001ab441e09e6a1562b87078c848939d4714b8a5aef35b5a52cfeb5a43c"
+    },
+    {
+      "bytes": 46,
+      "name": "p3_prompt.json",
+      "sha256": "1a742a3772110e950d7aa16130bcad6b90d4832c55d53ea719ead86320a8f30d"
+    },
+    {
+      "bytes": 1337,
+      "name": "fixed256_prompt.json",
+      "sha256": "a3feab55b5b08a1527d335149fc1dc098db3ef22299e143b910a953b3e643952"
+    }
+  ],
+  "logical_roles": [
+    "prefill",
+    "decode",
+    "lm_head"
+  ],
+  "pass": true,
+  "pd_seam_requested": false,
+  "physical_handles": [
+    "decode.om",
+    "lm_head.om"
+  ],
+  "production_eligible": false,
+  "qualified": true,
+  "qwen35_gate_touched": false,
+  "remote_sha256": [
+    "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23  decode.om",
+    "a3feab55b5b08a1527d335149fc1dc098db3ef22299e143b910a953b3e643952  fixed256_prompt.json",
+    "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336  libqwen35_host_k_replay.so",
+    "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908  libsvp_acl.so",
+    "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03  lm_head.om",
+    "3e1eb59adb6f8316eb41e991e9c0906e57df9f032d793c3d3087c51938e1dd35  manifest.json",
+    "ff289001ab441e09e6a1562b87078c848939d4714b8a5aef35b5a52cfeb5a43c  p1_prompt.json",
+    "1a742a3772110e950d7aa16130bcad6b90d4832c55d53ea719ead86320a8f30d  p3_prompt.json",
+    "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82  pico_minicpm5_split_board_runner.py",
+    "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f  pico_persistent_acl_executor.resident.aarch64",
+    "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f  probe_om_execute_latency.py",
+    "a4386bca9a09804ed03d5e8dd35b2589770bdcc62e1bc555f29faa5d590e6fa9  qwen35_four_role_runner.py",
+    "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45  qwen35_host_k_replay.py",
+    "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa  qwen35_pd_state.py",
+    "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b  token_embedding.f16.bin",
+    "2c6a1de1be97faf092d9941a611af99208950abc5f2a4f9b4fc04cfd00dba54f  vision_rows.dense.f32.bin"
+  ],
+  "runs": {
+    "P1": {
+      "generated": [
+        11751,
+        13
+      ],
+      "positions": 6,
+      "report": "scratchpad/qwen35/v0.2.0/four_role_new_board/p1_run.json",
+      "report_sha256": "19ab30086f900f9097a3c72b9ddfc98eda600425782ce61fb65c91390ec17796",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=13 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=14 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 760, \"phase\": \"prefill\", \"position\": 0, \"text_core_ms\": 229.5289999965462, \"total_ms\": 276.5038759971503}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 6511, \"phase\": \"prefill\", \"position\": 1, \"text_core_ms\": 106.92991600080859, \"total_ms\": 118.1135830047424}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 314, \"phase\": \"prefill\", \"position\": 2, \"text_core_ms\": 106.8416670022998, \"total_ms\": 114.72133300412679}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 9338, \"phase\": \"prefill\", \"position\": 3, \"text_core_ms\": 106.7368749936577, \"total_ms\": 114.37654099427164}\n{\"argmax\": 11751, \"argmax_value\": 15.7578125, \"head_ms\": 20.827209002163727, \"hidden_source\": \"token_embedding\", \"input_token\": 369, \"phase\": \"prefill\", \"position\": 4, \"text_core_ms\": 106.89662500226405, \"total_ms\": 135.71145899913972}\n{\"argmax\": 13, \"argmax_value\": 18.9375, \"head_ms\": 20.9831660031341, \"hidden_source\": \"token_embedding\", \"input_token\": 11751, \"phase\": \"decode\", \"position\": 5, \"text_core_ms\": 106.85554100200534, \"total_ms\": 137.04624999809312}\n{\n  \"status\": \"pass\",\n  \"generated\": [\n    11751,\n    13\n  ],\n  \"token_match\": true,\n  \"report\": \"p1_run.json\"\n}\n",
+      "token_match": true
+    },
+    "P3": {
+      "generated": [
+        198,
+        262
+      ],
+      "positions": 7,
+      "report": "scratchpad/qwen35/v0.2.0/four_role_new_board/p3_run.json",
+      "report_sha256": "965bd257700277656c31b62a0e0b3e6afa0732cc72e275f03ac3739a368406d4",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=58 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=8 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 727, \"phase\": \"prefill\", \"position\": 0, \"text_core_ms\": 231.2738749969867, \"total_ms\": 280.02650000416907}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 884, \"phase\": \"prefill\", \"position\": 1, \"text_core_ms\": 106.93595899647335, \"total_ms\": 117.67079199489672}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 2784, \"phase\": \"prefill\", \"position\": 2, \"text_core_ms\": 106.9640839996282, \"total_ms\": 115.70941600075457}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 11, \"phase\": \"prefill\", \"position\": 3, \"text_core_ms\": 106.90716699900804, \"total_ms\": 114.66612499498297}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 292, \"phase\": \"prefill\", \"position\": 4, \"text_core_ms\": 106.93349999928614, \"total_ms\": 114.63395800092258}\n{\"argmax\": 198, \"argmax_value\": 24.40625, \"head_ms\": 20.803999999770895, \"hidden_source\": \"token_embedding\", \"input_token\": 1590, \"phase\": \"prefill\", \"position\": 5, \"text_core_ms\": 106.90258300019195, \"total_ms\": 135.56499999685911}\n{\"argmax\": 262, \"argmax_value\": 21.859375, \"head_ms\": 20.7877089997055, \"hidden_source\": \"token_embedding\", \"input_token\": 198, \"phase\": \"decode\", \"position\": 6, \"text_core_ms\": 106.86754099879181, \"total_ms\": 135.62425000418443}\n{\n  \"status\": \"pass\",\n  \"generated\": [\n    198,\n    262\n  ],\n  \"token_match\": true,\n  \"report\": \"p3_run.json\"\n}\n",
+      "token_match": true
+    },
+    "fixed256": {
+      "generated": [
+        760,
+        9084
+      ],
+      "positions": 83,
+      "report": "scratchpad/qwen35/v0.2.0/four_role_new_board/fixed256_run.json",
+      "report_sha256": "0699c27af6938a90cc4178aac18cc24e9137f998238d8ff08e00dc0c494f20c1",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=7 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=6 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248045, \"phase\": \"prefill\", \"position\": 0, \"text_core_ms\": 229.5458750013495, \"total_ms\": 280.1330410002265}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 846, \"phase\": \"prefill\", \"position\": 1, \"text_core_ms\": 106.89258300408255, \"total_ms\": 117.77095800061943}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 198, \"phase\": \"prefill\", \"position\": 2, \"text_core_ms\": 106.82395900221309, \"total_ms\": 115.47229199641151}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248053, \"phase\": \"prefill\", \"position\": 3, \"text_core_ms\": 106.9557500013616, \"total_ms\": 114.66258399741491}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 4, \"text_core_ms\": 106.82724999787752, \"total_ms\": 110.96612500114134}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 5, \"text_core_ms\": 106.92966700298712, \"total_ms\": 111.11412500031292}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 6, \"text_core_ms\": 106.89404200093122, \"total_ms\": 111.10633299540495}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 7, \"text_core_ms\": 106.88312500133179, \"total_ms\": 111.07929200079525}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 8, \"text_core_ms\": 106.82395799813094, \"total_ms\": 111.67541699978756}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 9, \"text_core_ms\": 106.88745800143806, \"total_ms\": 111.43637499480974}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 10, \"text_core_ms\": 106.96558400377398, \"total_ms\": 112.30620799324242}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 11, \"text_core_ms\": 106.8709579994902, \"total_ms\": 111.068250000244}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 12, \"text_core_ms\": 106.89483299938729, \"total_ms\": 111.12054200202692}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 13, \"text_core_ms\": 106.90329199860571, \"total_ms\": 111.13629100145772}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 14, \"text_core_ms\": 106.79800000070827, \"total_ms\": 111.658959001943}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 15, \"text_core_ms\": 106.79966599855106, \"total_ms\": 111.27808400487993}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 16, \"text_core_ms\": 106.98024999874178, \"total_ms\": 111.27166699588997}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 17, \"text_core_ms\": 106.87466700619552, \"total_ms\": 111.16079200292006}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 18, \"text_core_ms\": 106.87562500243075, \"total_ms\": 112.29579199425643}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 19, \"text_core_ms\": 106.80520800087834, \"total_ms\": 111.66995799430879}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 20, \"text_core_ms\": 106.82833399914671, \"total_ms\": 111.41750000388129}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 21, \"text_core_ms\": 106.98295900510857, \"total_ms\": 111.30220899940468}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 22, \"text_core_ms\": 106.87420800240943, \"total_ms\": 111.18033299862873}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 23, \"text_core_ms\": 106.94108399911784, \"total_ms\": 111.27320900413906}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 24, \"text_core_ms\": 106.93449999962468, \"total_ms\": 111.26125000009779}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 25, \"text_core_ms\": 106.84775000117952, \"total_ms\": 111.75412499869708}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 26, \"text_core_ms\": 106.84958400088362, \"total_ms\": 112.68879199633375}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 27, \"text_core_ms\": 106.92837500391761, \"total_ms\": 111.24870800267672}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 28, \"text_core_ms\": 106.80804100411478, \"total_ms\": 111.15108400554163}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 29, \"text_core_ms\": 106.85670900420519, \"total_ms\": 111.18558300222503}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 30, \"text_core_ms\": 106.74633300368441, \"total_ms\": 111.67645800014725}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 31, \"text_core_ms\": 106.81112499878509, \"total_ms\": 111.48400000092806}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 32, \"text_core_ms\": 106.91508300078567, \"total_ms\": 111.32250000082422}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 33, \"text_core_ms\": 106.84391699760454, \"total_ms\": 112.35391599620925}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 34, \"text_core_ms\": 106.87516700272681, \"total_ms\": 111.25637499935692}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 35, \"text_core_ms\": 107.03412600560114, \"total_ms\": 111.72012600582093}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 36, \"text_core_ms\": 106.76283299835632, \"total_ms\": 111.40912499831757}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 37, \"text_core_ms\": 106.92379099782556, \"total_ms\": 111.35074999765493}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 38, \"text_core_ms\": 106.8254169949796, \"total_ms\": 111.19241700362181}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 39, \"text_core_ms\": 106.8464589989162, \"total_ms\": 111.23545799637213}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 40, \"text_core_ms\": 106.85987500619376, \"total_ms\": 111.25966700637946}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 41, \"text_core_ms\": 106.77208400011295, \"total_ms\": 113.15858400485013}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 42, \"text_core_ms\": 106.92479200224625, \"total_ms\": 111.36875000374857}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 43, \"text_core_ms\": 106.87779200088698, \"total_ms\": 111.29645799519494}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 44, \"text_core_ms\": 106.81537500204286, \"total_ms\": 111.24091599776875}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 45, \"text_core_ms\": 107.12300000159303, \"total_ms\": 111.55741599941393}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 46, \"text_core_ms\": 106.7737919947831, \"total_ms\": 111.78400000062538}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 47, \"text_core_ms\": 106.77150000265101, \"total_ms\": 111.5243329986697}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 48, \"text_core_ms\": 106.94604200398317, \"total_ms\": 111.39879199618008}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 49, \"text_core_ms\": 106.85095799999544, \"total_ms\": 112.47924999770476}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 50, \"text_core_ms\": 106.93524999805959, \"total_ms\": 111.36862500279676}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 51, \"text_core_ms\": 106.75062500376953, \"total_ms\": 111.7806250040303}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 52, \"text_core_ms\": 106.82241700123996, \"total_ms\": 111.60241600009613}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 53, \"text_core_ms\": 106.92874999949709, \"total_ms\": 111.41091699391836}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 54, \"text_core_ms\": 106.88550100167049, \"total_ms\": 111.34791700169444}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 55, \"text_core_ms\": 106.92425000161165, \"total_ms\": 111.39295799512183}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 56, \"text_core_ms\": 106.93445800279733, \"total_ms\": 111.4124579980853}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 57, \"text_core_ms\": 106.81187499722, \"total_ms\": 112.84008299844572}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 58, \"text_core_ms\": 106.90616600186331, \"total_ms\": 111.37633300677408}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 59, \"text_core_ms\": 106.92466700129444, \"total_ms\": 111.39337499480462}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 60, \"text_core_ms\": 106.93970799911767, \"total_ms\": 111.41133399360115}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 61, \"text_core_ms\": 107.11041600006865, \"total_ms\": 111.8889580029645}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 62, \"text_core_ms\": 106.86845899908803, \"total_ms\": 111.67166700033704}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 63, \"text_core_ms\": 106.96875000576256, \"total_ms\": 111.4757079994888}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 64, \"text_core_ms\": 106.82366700348211, \"total_ms\": 111.31258399836952}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 65, \"text_core_ms\": 106.87758399581071, \"total_ms\": 112.59366699960083}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 66, \"text_core_ms\": 106.82175099645974, \"total_ms\": 111.89920800097752}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"vision_encoder\", \"input_token\": 248056, \"phase\": \"prefill\", \"position\": 67, \"text_core_ms\": 106.89654099405743, \"total_ms\": 111.60424999980023}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248054, \"phase\": \"prefill\", \"position\": 68, \"text_core_ms\": 106.9575410001562, \"total_ms\": 114.80775000381982}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 72240, \"phase\": \"prefill\", \"position\": 69, \"text_core_ms\": 106.97820900531951, \"total_ms\": 115.13170800026273}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 411, \"phase\": \"prefill\", \"position\": 70, \"text_core_ms\": 106.94129100011196, \"total_ms\": 114.75995899672853}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 2099, \"phase\": \"prefill\", \"position\": 71, \"text_core_ms\": 106.9827909959713, \"total_ms\": 115.18891699961387}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 13, \"phase\": \"prefill\", \"position\": 72, \"text_core_ms\": 106.98358400259167, \"total_ms\": 114.78591700142715}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248046, \"phase\": \"prefill\", \"position\": 73, \"text_core_ms\": 106.95400000258815, \"total_ms\": 116.29308300325647}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 198, \"phase\": \"prefill\", \"position\": 74, \"text_core_ms\": 106.80833300284576, \"total_ms\": 115.26920899632387}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248045, \"phase\": \"prefill\", \"position\": 75, \"text_core_ms\": 106.94879200309515, \"total_ms\": 114.78549999446841}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 74455, \"phase\": \"prefill\", \"position\": 76, \"text_core_ms\": 106.78575000201818, \"total_ms\": 115.23258299712325}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 198, \"phase\": \"prefill\", \"position\": 77, \"text_core_ms\": 106.89750000165077, \"total_ms\": 114.76345799746923}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248068, \"phase\": \"prefill\", \"position\": 78, \"text_core_ms\": 106.8153749947669, \"total_ms\": 115.20891699910862}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 271, \"phase\": \"prefill\", \"position\": 79, \"text_core_ms\": 106.88141699938569, \"total_ms\": 114.66645800101105}\n{\"argmax\": null, \"argmax_value\": null, \"head_ms\": 0.0, \"hidden_source\": \"token_embedding\", \"input_token\": 248069, \"phase\": \"prefill\", \"position\": 80, \"text_core_ms\": 107.0055830059573, \"total_ms\": 116.49250000482425}\n{\"argmax\": 760, \"argmax_value\": 18.125, \"head_ms\": 21.123625003383495, \"hidden_source\": \"token_embedding\", \"input_token\": 271, \"phase\": \"prefill\", \"position\": 81, \"text_core_ms\": 106.88500000105705, \"total_ms\": 135.9301249976852}\n{\"argmax\": 9084, \"argmax_value\": 13.59375, \"head_ms\": 20.798124998691492, \"hidden_source\": \"token_embedding\", \"input_token\": 760, \"phase\": \"decode\", \"position\": 82, \"text_core_ms\": 106.89104199991561, \"total_ms\": 135.710458001995}\n{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    9084\n  ],\n  \"token_match\": true,\n  \"report\": \"fixed256_run.json\"\n}\n",
+      "token_match": true
+    }
+  },
+  "runtime_profile": "staged-commercial",
+  "schema": "pico.qwen35.v020_four_role_new_board.v1",
+  "status": "PASS_V020_P1_P3_FIXED256_NEW_BOARD",
+  "system_library_path": "/opt/lib/svp_npu",
+  "system_runtime_sha256": [
+    "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908  /opt/lib/svp_npu/libsvp_acl.so",
+    "1f4485249cc3757d78a3d24d82786925500dadea80002016c5269433f113bc0d  /opt/lib/svp_npu/libsvp_aicpu.so",
+    "65bf7aeb0997f4a13be0cf625eaea26f78fe2d5bd8b1ec9b8f04dab39fa1857e  /opt/lib/svp_npu/libprotobuf-c.so.1",
+    "dcda6e8370056302f04fbbd0bc4414a2fe9be6efc53e6b97b7aa8fb84ddfce1f  /opt/lib/libsecurec.so"
+  ],
+  "tag": "qwen35-exact-four-role-1787370270",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "e659e9ca74a4873113536d8e24e950c40ea5906a21a1ba78d74f58da17738ffc",
+    "replacement_count": 8,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

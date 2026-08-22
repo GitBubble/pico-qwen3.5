@@ -1,0 +1,22 @@
+{
+  "schema": "pico.qwen35.github_publication.v1",
+  "date": "2026-08-22",
+  "repository": "GitBubble/pico-qwen3.5",
+  "tag": "v0.2.0",
+  "archive": {
+    "file": "pico-qwen3.5-v0.2.0.tar.zst",
+    "bytes": 1156161915,
+    "sha256": "95b58c8b30fc23dd8fa487e4768e27e34d242dae4b788b90881935641ba1f62d",
+    "entries": 39,
+    "inner_manifest_sha256": "0bd1547e2a2ba36b2ce289a6b97cbf0434927811abbe4adb8b361e3010fcf60f",
+    "inner_payload_checksums": 32,
+    "prefill_decode_hardlink_preserved": true
+  },
+  "public_metadata": {
+    "redacted_occurrences": 65,
+    "measurement_fields_modified": false,
+    "original_internal_manifest_sha256": "3d3731b2d1ef9292ce76406240d022fcbeaef5dd774e65ca4d7db66d5ba41b72"
+  },
+  "public_developer_release_eligible": true,
+  "production_eligible": false
+}

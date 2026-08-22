@@ -1,0 +1,300 @@
+{
+  "correctness": {
+    "offline_lm_head_logits": "byte-exact",
+    "offline_position0_outputs": "21/21 byte-exact",
+    "pd_seam": "P1/P3/fixed256 semantic steps and tokens exact",
+    "silicon_tokens": {
+      "P1": [
+        11751,
+        13
+      ],
+      "P3": [
+        198,
+        262
+      ],
+      "fixed256": [
+        760,
+        9084
+      ]
+    }
+  },
+  "date": "2026-08-22",
+  "documents": {
+    "LICENSE": {
+      "bytes": 11358,
+      "file": "LICENSE",
+      "kind": "documentation",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "bytes": 613,
+      "file": "NOTICE",
+      "kind": "documentation",
+      "sha256": "723a9b3ee919f8ac2ec19c398051b3bb33bc6e3f4e369a51ab40506bb7189174"
+    },
+    "README.md": {
+      "bytes": 1940,
+      "file": "README.md",
+      "kind": "documentation",
+      "sha256": "2ff45b4c8011c97a8896669f9a693580a972238583189d7f49ab7d9d09c6508b"
+    },
+    "README.zh-CN.md": {
+      "bytes": 4604,
+      "file": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "4b816ae3c38979fbeebfd2bcf81eb2a348c8bcf6a278393257ba898998d989ae"
+    },
+    "RELEASE_NOTES.md": {
+      "bytes": 925,
+      "file": "RELEASE_NOTES.md",
+      "kind": "documentation",
+      "sha256": "ac4e05225738cabd7476c66a307dd8dec41b80a66541c5b77b5b3c33f37f267d"
+    },
+    "RELEASE_NOTES.zh-CN.md": {
+      "bytes": 870,
+      "file": "RELEASE_NOTES.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "91cc63686af55815a8fc93f5eead9329ef685e9ab9644a012ecf29087940a1c3"
+    },
+    "SHA256SUMS": {
+      "bytes": 2951,
+      "file": "SHA256SUMS",
+      "kind": "documentation",
+      "sha256": "32feaf3989cea6b17969581def69bb5b22da2fe8d658f7a6ca8494ff90a1e1ff"
+    }
+  },
+  "explicit_nonclaims": [
+    "prefill remains M=1 and is not wide/chunked prefill",
+    "fixed256 is the only qualified bundled multimodal resolution",
+    "raw-image preprocessing, tokenizer UI and serving API are not bundled",
+    "vendor runtime libraries are not redistributed",
+    "7.376 tok/s is a board/session observation rather than a cross-board SLA",
+    "public developer release does not imply production eligibility"
+  ],
+  "external_dependencies": [
+    "matched SS928 kernel driver and /dev/svp_npu",
+    "vendor libsvp_acl/libsvp_aicpu/protobuf-c/securec runtime",
+    "Python 3 on the board"
+  ],
+  "fixtures": {
+    "fixtures/fixed256_prompt.json": {
+      "bytes": 1337,
+      "file": "fixtures/fixed256_prompt.json",
+      "kind": "qualified_fixture",
+      "sha256": "a3feab55b5b08a1527d335149fc1dc098db3ef22299e143b910a953b3e643952"
+    },
+    "fixtures/fixed256_vision_rows.f32.bin": {
+      "bytes": 262144,
+      "file": "fixtures/fixed256_vision_rows.f32.bin",
+      "kind": "qualified_fixture",
+      "sha256": "2c6a1de1be97faf092d9941a611af99208950abc5f2a4f9b4fc04cfd00dba54f"
+    },
+    "fixtures/p1_prompt.json": {
+      "bytes": 40,
+      "file": "fixtures/p1_prompt.json",
+      "kind": "qualified_fixture",
+      "sha256": "ff289001ab441e09e6a1562b87078c848939d4714b8a5aef35b5a52cfeb5a43c"
+    },
+    "fixtures/p3_prompt.json": {
+      "bytes": 46,
+      "file": "fixtures/p3_prompt.json",
+      "kind": "qualified_fixture",
+      "sha256": "1a742a3772110e950d7aa16130bcad6b90d4832c55d53ea719ead86320a8f30d"
+    }
+  },
+  "model": "Qwen3.5-0.8B",
+  "models": {
+    "decode": {
+      "bytes": 516381232,
+      "file": "decode.om",
+      "kind": "model_or_model_data",
+      "sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23"
+    },
+    "libqwen35_host_k_replay": {
+      "bytes": 12968,
+      "file": "libqwen35_host_k_replay.so",
+      "kind": "model_or_model_data",
+      "sha256": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336"
+    },
+    "lm_head": {
+      "bytes": 258284419,
+      "file": "lm_head.om",
+      "kind": "model_or_model_data",
+      "sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03"
+    },
+    "prefill": {
+      "byte_alias_of": "decode",
+      "bytes": 516381232,
+      "file": "prefill.om",
+      "kind": "model_or_model_data",
+      "sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23"
+    },
+    "token_embedding": {
+      "bytes": 508559360,
+      "file": "token_embedding.f16.bin",
+      "kind": "model_or_model_data",
+      "sha256": "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b"
+    },
+    "vision_encoder": {
+      "bytes": 102864605,
+      "file": "vision_encoder.om",
+      "kind": "model_or_model_data",
+      "sha256": "d2761d635c6acd26904efc9ed7a2ac677b58d379d7ae0a2fd539e81322f45642"
+    }
+  },
+  "performance": {
+    "absolute_timing_publishable": false,
+    "candidate": {
+      "text_core_sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23",
+      "variant_schema": "pico.qwen35.v020_four_role_bundle.v1",
+      "version": "V0.2.0"
+    },
+    "control": {
+      "text_core_sha256": "dca82617a6be1c1a0ecea4b56e22d84d0bd7f00d4f143d9522a7cb0f77f42b4d",
+      "variant_schema": "pico.qwen35.v010_control_four_role_bundle.v1",
+      "version": "V0.1.0"
+    },
+    "mean_paired_speedup_percent": 35.35042748084252,
+    "order": "P1/P3 each 6 pairs, AB/BA alternating",
+    "paired_text_core_delta_ms": {
+      "ci95_high": -72.72107911564021,
+      "ci95_low": -75.1796923843981,
+      "mean": -73.95038575001915,
+      "n": 12,
+      "stdev": 1.9347896953644197
+    },
+    "paired_total_delta_ms": {
+      "ci95_high": -72.78033447410866,
+      "ci95_low": -75.5163113598953,
+      "mean": -74.14832291700198,
+      "n": 12,
+      "stdev": 2.1530591869170026
+    },
+    "pairs": 12,
+    "publishable_claim": "same-board paired V0.2 versus physical V0.1 release; absolute tok/s remains a board/session observation",
+    "target_result": "PASS",
+    "target_speedup_percent": 10.0,
+    "v010_total_ms_median": 209.3157085000712,
+    "v020_tok_s_from_median": 7.37605007019368,
+    "v020_total_ms_median": 135.57391699941945
+  },
+  "production_eligible": false,
+  "public_developer_release_eligible": true,
+  "public_redaction": {
+    "measurement_fields_modified": false,
+    "original_internal_manifest_sha256": "3d3731b2d1ef9292ce76406240d022fcbeaef5dd774e65ca4d7db66d5ba41b72",
+    "schema": "pico.public_metadata_redaction.v1"
+  },
+  "qualifications": {
+    "qualification/host_k.json": {
+      "bytes": 12889,
+      "file": "qualification/host_k.json",
+      "kind": "qualification_evidence",
+      "sha256": "a6bdaa6a79197dd6b5b4ced3e915aa9ad53bd4a917e0e3321f084abf6551d366"
+    },
+    "qualification/lm_head.json": {
+      "bytes": 2184,
+      "file": "qualification/lm_head.json",
+      "kind": "qualification_evidence",
+      "sha256": "41e180bf0c9f5ded1aa21a2dd54a86bb4b77b501307bc8a94083ce45f3e8a335"
+    },
+    "qualification/pd_seam.json": {
+      "bytes": 65444,
+      "file": "qualification/pd_seam.json",
+      "kind": "qualification_evidence",
+      "sha256": "6e87b1403f7b597fbab7c7bf88286d7b040f64b4980e84cc1b6fb8151f50cce8"
+    },
+    "qualification/silicon_correctness.json": {
+      "bytes": 33655,
+      "file": "qualification/silicon_correctness.json",
+      "kind": "qualification_evidence",
+      "sha256": "154d7667d0517aee1960d9a8e9c91a44ad40b75b01b0590c7e3ba560d6ce5a06"
+    },
+    "qualification/text_core_manifest.json": {
+      "bytes": 123168,
+      "file": "qualification/text_core_manifest.json",
+      "kind": "qualification_evidence",
+      "sha256": "15886534dd8470dde5c9f5bdad4d72cb9a7650a56ded18c2ea88992327896a0a"
+    },
+    "qualification/text_core_offline.json": {
+      "bytes": 2929,
+      "file": "qualification/text_core_offline.json",
+      "kind": "qualification_evidence",
+      "sha256": "4a3eb1dbebb00a164d45bbc6b1dbb91bf5239c08e87d4e4b5d26a0e24642c9d9"
+    },
+    "qualification/v020_performance_board.json": {
+      "bytes": 22060,
+      "file": "qualification/v020_performance_board.json",
+      "kind": "qualification_evidence",
+      "sha256": "513ff69c2907abe8cff6b47d3fd555419270f9c75eb5b6ace4520c3350b8a81c"
+    },
+    "qualification/v020_release_candidate.json": {
+      "bytes": 3550,
+      "file": "qualification/v020_release_candidate.json",
+      "kind": "qualification_evidence",
+      "sha256": "949a2c0e5e1f17fcf68bd6fd65cd945792f54c429414785bd9b9715ceb48c17b"
+    },
+    "qualification/vision.json": {
+      "bytes": 6520,
+      "file": "qualification/vision.json",
+      "kind": "qualification_evidence",
+      "sha256": "0d39ac7ce9aebc3136e2fca0767305b116ad0d5f537694b1b664993e61c1b8a4"
+    }
+  },
+  "release_gate": {
+    "aggregate_qualification": "PASS_V020_PERFORMANCE_TARGET",
+    "production_release": "HOLD",
+    "static_public_delivery_audit": "PASS_V020_PUBLIC_DEVELOPER_RELEASE"
+  },
+  "runtime": {
+    "bin/pico_persistent_acl_executor.aarch64": {
+      "bytes": 29416,
+      "file": "bin/pico_persistent_acl_executor.aarch64",
+      "kind": "aarch64_executor",
+      "sha256": "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f"
+    },
+    "runtime/pico_minicpm5_split_board_runner.py": {
+      "bytes": 65184,
+      "file": "runtime/pico_minicpm5_split_board_runner.py",
+      "kind": "python_runtime",
+      "sha256": "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82"
+    },
+    "runtime/probe_om_execute_latency.py": {
+      "bytes": 13381,
+      "file": "runtime/probe_om_execute_latency.py",
+      "kind": "python_runtime",
+      "sha256": "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f"
+    },
+    "runtime/qwen35_four_role_runner.py": {
+      "bytes": 37847,
+      "file": "runtime/qwen35_four_role_runner.py",
+      "kind": "python_runtime",
+      "sha256": "ac60c08a23faedb2fc3f33cfe3cc426e3a3d4b00cfc96458b6a8d9748ecbc316"
+    },
+    "runtime/qwen35_host_k_replay.py": {
+      "bytes": 8208,
+      "file": "runtime/qwen35_host_k_replay.py",
+      "kind": "python_runtime",
+      "sha256": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45"
+    },
+    "runtime/qwen35_pd_state.py": {
+      "bytes": 10455,
+      "file": "runtime/qwen35_pd_state.py",
+      "kind": "python_runtime",
+      "sha256": "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa"
+    }
+  },
+  "runtime_entrypoint": {
+    "bundle": "runtime_manifest.json",
+    "executor": "bin/pico_persistent_acl_executor.aarch64",
+    "python": "runtime/qwen35_four_role_runner.py"
+  },
+  "runtime_manifest": {
+    "bytes": 43944,
+    "file": "runtime_manifest.json",
+    "sha256": "0a7e39133f277f22b10aa5097f512f1a64a1fe3649c15c060bf55e11db5f8a22"
+  },
+  "schema": "pico.qwen35.public_release_manifest.v2",
+  "status": "public_developer_release_complete",
+  "version": "V0.2.0"
+}

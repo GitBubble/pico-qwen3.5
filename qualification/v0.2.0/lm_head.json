@@ -1,0 +1,67 @@
+{
+  "a16w8_exact_gate": {
+    "channels": 248320,
+    "chunk_widths": "1034x240+1x160",
+    "chunks": 1035,
+    "descriptor_entries": 1035,
+    "descriptor_pack_coverage_bytes": 258252800,
+    "descriptor_terminator": [
+      0,
+      0
+    ],
+    "extended_sentinel_mismatches": 0,
+    "pack_bytes": 258252800,
+    "paraDataType": 6,
+    "plut_words": [
+      0,
+      0
+    ],
+    "record_bytes": 3973120,
+    "requant_bits_min_max": [
+      4640,
+      7174
+    ],
+    "requant_duplicate_mismatches": 0,
+    "requant_nonfinite": 0,
+    "requant_nonpositive": 0,
+    "requant_zero": 0,
+    "weight_bytes": 254279680
+  },
+  "artifact": {
+    "byte_identical_to_shipping_owner": true,
+    "bytes": 258284419,
+    "delivery": "<source-workspace>/qwen35-pico-pipeline/release/v0.1.0/lm_head.om",
+    "owner": "<source-workspace>/scratchpad/qwen35/head/qwen35_head.owner.om",
+    "sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03"
+  },
+  "container": {
+    "instruction_bytes": 12544,
+    "item_bytes": 4771,
+    "parameter_bytes": 258267072,
+    "tmp_buf_size": 4518912
+  },
+  "correctness_binding": {
+    "claim": "The delivery is the exact current A16W8 shipping head; no requant, compensation, weight, instruction or Item byte changed.",
+    "latest_stack_record": "scripts/pico_aot/qwen35_decode_host_fastpath_qualification.json",
+    "multimodal_w4_record": "scripts/pico_aot/qwen35_head_logit_aware_w4_qualification.json",
+    "shipping_board_hash": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03",
+    "w4_status": "HOLD; not included in this delivery"
+  },
+  "date": "2026-08-21",
+  "production_eligible": false,
+  "qualified": true,
+  "schema": "pico.qwen35.lm_head_delivery_qualification.v1",
+  "status": "pass",
+  "version_context": "V0.1.0 compiler bring-up",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "abf0aacea7b2a99460269295c6a5b9f653cc58c61230339370d9ab0ca149b066",
+    "replacement_count": 2,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

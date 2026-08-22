@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.dylib
+*.so
+*.om
+*.bin
+*.aarch64
+dist/
+*.tar
+*.tar.zst
+*_report.json
+.DS_Store

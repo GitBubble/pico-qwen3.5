@@ -1,0 +1,7 @@
+numpy>=1.24
+onnx>=1.14
+# FP64 reference capture only:
+torch>=2.1
+transformers>=5.14
+safetensors>=0.4
+huggingface_hub>=0.20

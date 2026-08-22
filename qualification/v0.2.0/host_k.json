@@ -1,0 +1,368 @@
+{
+  "schema": "pico.qwen35.host_k_replay_native_qualification.v1",
+  "date": "2026-08-20",
+  "model": "qwen3.5-0.8b",
+  "version_scope": "V0.1.0 compiler bring-up",
+  "production_eligible": false,
+  "verdict": "PASS_NATIVE_DEFAULT",
+  "baseline_commit": "d0740e1",
+  "ticket": {
+    "deliverable": "Replace the Python interpreter work in the production k_prerope RMSNorm+RoPE cache replay with an exact native implementation without changing cache bytes.",
+    "scope": "Host replay only; no OM, graph, cache-source, RoPE, mask, state, head, image-default or release change.",
+    "production_default": "native library libqwen35_host_k_replay.so beside the runner",
+    "native_override": "--host-k-replay-lib <aarch64-so>",
+    "legacy_restore": "--legacy-host-k-replay",
+    "candidate_byte_gate": "--host-k-replay-selftest",
+    "promotion_status": "ACCEPTED by final-SHA default-vs-restore board campaign"
+  },
+  "implementation": {
+    "c_source": {
+      "path": "scripts/qwen35_host_k_replay.c",
+      "sha256": "3ba8a8dae29fcea69dec06120120a3185d11b3f6167ff73857fe3785360f2fb7"
+    },
+    "binding": {
+      "path": "scripts/qwen35_host_k_replay.py",
+      "sha256": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45"
+    },
+    "runner": {
+      "path": "scripts/qwen35_board_fast.py",
+      "sha256": "a3d48a798c9792796fe617b9f03e6268303173b4327ca7814cf2ba5a5ff66dbb"
+    },
+    "builder": {
+      "path": "scripts/build_qwen35_host_k_replay.py",
+      "sha256": "7c4dc7d21a5a985dde35862070c3bfcd83cc55da00f708dbb93a748fa28eb364"
+    },
+    "campaign": {
+      "path": "scripts/qualify_qwen35_host_k_replay_board.py",
+      "sha256": "7d84121f4fee54c73f0e1878dd44adb97f5b3525e2905b15acb49f203196e418"
+    },
+    "operation_contract": [
+      "Read each published little-endian f32 k_prerope element and widen it exactly to binary64.",
+      "Accumulate value*value left-to-right in binary64; divide by head_dim; add epsilon; apply 1/sqrt.",
+      "Evaluate (value*inv_rms)*gamma and the two RoPE products before add/subtract, with FP contraction and reassociation disabled.",
+      "Convert binary64 directly to IEEE binary16 with round-to-nearest ties-to-even; do not double-round through f32.",
+      "Write one head-major 1024-byte cache row; the public k_prerope source and resident cache semantics are unchanged."
+    ],
+    "fail_closed_guards": [
+      "ABI version check",
+      "geometry and all buffer lengths",
+      "finite k_prerope/gamma/RoPE/epsilon",
+      "fp16 overflow",
+      "prepared gamma/RoPE double-buffer types and lengths",
+      "native-vs-legacy owner-row coverage count"
+    ],
+    "default_behavior": "Without replay flags, the runner requires and loads libqwen35_host_k_replay.so beside itself. Missing native packaging fails closed. --legacy-host-k-replay explicitly restores the same precompiled-Struct Python oracle used by the selftest A arm; it conflicts with --host-k-replay-lib."
+  },
+  "build": {
+    "toolchain": "owner-controlled aarch64-mix210-linux-gcc inside svp-pico-amd64:latest",
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-fno-fast-math",
+      "-fno-associative-math",
+      "-ffp-contract=off",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-shared"
+    ],
+    "artifact": {
+      "path": "scratchpad/qwen35/host_k_replay/libqwen35_host_k_replay.aarch64.so",
+      "sha256": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336",
+      "format": "ELF 64-bit LSB shared object, ARM aarch64",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    }
+  },
+  "offline_exactness": {
+    "fp16_conversion": {
+      "boundary_and_seeded_random_values": 20013,
+      "all_finite_half_lattice_and_midpoint_side_values": 253946,
+      "total_values": 273959,
+      "comparison": "byte-identical to CPython struct.pack('<e')",
+      "pass": true
+    },
+    "replay_rows": {
+      "seeded_random_positions": [
+        0,
+        1,
+        5,
+        32,
+        1023,
+        4095
+      ],
+      "retained_real_rows": "six attention owners x positions 5/32 = 12",
+      "comparison": "native output byte-identical to the production Python scalar restore",
+      "pass": true
+    },
+    "local_non_board_microbenchmark": {
+      "native_prepared_us_per_owner": 6.775166701117996,
+      "legacy_python_us_per_owner": 33.8594579952769,
+      "ratio": 4.997514,
+      "publishable_board_performance": false,
+      "purpose": "sanity-check that ctypes/prepared-buffer overhead does not erase the intended optimization"
+    }
+  },
+  "silicon_correctness": {
+    "board": "<board-host> SS928",
+    "campaign_tag": "qwen-host-k-20260820-native10-default",
+    "campaign_started_uptime": "16:22:47 up 10:01",
+    "campaign_finished_uptime": "16:27:31 up 10:06",
+    "board_rebooted_by_this_ticket": false,
+    "external_reboot_before_campaign": "Observed between native2 and native3 when uptime reset from 14 hours to 1 minute; no reboot command was issued by this ticket.",
+    "qwen35_gate_modified": false,
+    "staging": "/dev/shm only; read-only symlink farm over <board-workdir>",
+    "library_sha256_on_board": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336",
+    "runs": {
+      "P1": {
+        "positions": 6,
+        "attention_owners_per_position": 6,
+        "rows_compared": 36,
+        "byte_differences": 0,
+        "generated": [
+          11751,
+          13
+        ],
+        "golden_match": true,
+        "report_path": "scratchpad/qwen35/host_k_replay/selftest_P1.json",
+        "report_sha256": "1c31383428134aa83bc5454f48483713cba997774f774f8782f4ef6bebee1f1e"
+      },
+      "P3": {
+        "positions": 7,
+        "attention_owners_per_position": 6,
+        "rows_compared": 42,
+        "byte_differences": 0,
+        "generated": [
+          198,
+          262
+        ],
+        "golden_match": true,
+        "report_path": "scratchpad/qwen35/host_k_replay/selftest_P3.json",
+        "report_sha256": "518b477478269d80a72191d6c09e7003169941c022300bcd1b21de5f0283d432"
+      },
+      "multimodal_448px": {
+        "positions": 214,
+        "attention_owners_per_position": 6,
+        "rows_compared": 1284,
+        "byte_differences": 0,
+        "generated": [
+          760
+        ],
+        "golden_match": true,
+        "report_path": "scratchpad/qwen35/host_k_replay/selftest_MM.json",
+        "report_sha256": "5e611e4e0afa5803aea7c1ce58921bc02c803d6e319360953213bcdf71d5a23d"
+      }
+    },
+    "rows_compared_total": 1362,
+    "byte_differences_total": 0,
+    "pass": true
+  },
+  "paired_timing": {
+    "pre_registered_design": "P1/P3, six pairs each, AB/BA alternating, same runner/gate/OM/session, max-new=20, no selftest or logit readback in timing runs.",
+    "pre_registered_target_ms_per_token": -5.933,
+    "pre_registered_acceptance_mean_ms_per_token": -3.0,
+    "pre_registered_ci": "native-minus-legacy 95% CI entirely below zero",
+    "status": "PASS",
+    "accepted_pairs": 12,
+    "paired_delta_native_minus_legacy_ms_mean": -3.870994833050645,
+    "paired_delta_native_minus_legacy_ms_median": -3.893833001711755,
+    "paired_delta_native_minus_legacy_ms_95ci": [
+      -4.473405231170131,
+      -3.268584434931159
+    ],
+    "ci_entirely_below_zero": true,
+    "meets_acceptance_delta": true,
+    "all_generated_tokens_identical": true,
+    "per_prompt": {
+      "P1": {
+        "pairs": 6,
+        "mean_delta_ms": -4.186024499479875,
+        "median_delta_ms": -4.058927248479449,
+        "legacy_median_ms": 210.62289625115227,
+        "native_median_ms": 206.00519775143766
+      },
+      "P3": {
+        "pairs": 6,
+        "mean_delta_ms": -3.5559651666214145,
+        "median_delta_ms": -3.712177000124939,
+        "legacy_median_ms": 210.8274270012771,
+        "native_median_ms": 207.18859400039946
+      }
+    },
+    "raw_pairs": [
+      {
+        "prompt": "P1",
+        "round": 0,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 209.69337499991525,
+        "native_ms": 205.98727100150427,
+        "delta_ms": -3.706103998410981
+      },
+      {
+        "prompt": "P1",
+        "round": 1,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 211.65554150138632,
+        "native_ms": 205.74012500219396,
+        "delta_ms": -5.915416499192361
+      },
+      {
+        "prompt": "P1",
+        "round": 2,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 210.792792000575,
+        "native_ms": 206.86577149899676,
+        "delta_ms": -3.9270205015782267
+      },
+      {
+        "prompt": "P1",
+        "round": 3,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 210.90266700048232,
+        "native_ms": 208.35395799804246,
+        "delta_ms": -2.548709002439864
+      },
+      {
+        "prompt": "P1",
+        "round": 4,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 210.21395849675173,
+        "native_ms": 206.02312450137106,
+        "delta_ms": -4.190833995380672
+      },
+      {
+        "prompt": "P1",
+        "round": 5,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 210.45300050172955,
+        "native_ms": 205.6249375018524,
+        "delta_ms": -4.828062999877147
+      },
+      {
+        "prompt": "P3",
+        "round": 0,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 211.4761874981923,
+        "native_ms": 207.53470799900242,
+        "delta_ms": -3.9414794991898816
+      },
+      {
+        "prompt": "P3",
+        "round": 1,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 210.96183299960103,
+        "native_ms": 207.10118749775575,
+        "delta_ms": -3.8606455018452834
+      },
+      {
+        "prompt": "P3",
+        "round": 2,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 210.0163955001335,
+        "native_ms": 207.7096455032006,
+        "delta_ms": -2.306749996932922
+      },
+      {
+        "prompt": "P3",
+        "round": 3,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 210.65400000225054,
+        "native_ms": 207.24787549625034,
+        "delta_ms": -3.4061245060001966
+      },
+      {
+        "prompt": "P3",
+        "round": 4,
+        "order": [
+          "legacy",
+          "native"
+        ],
+        "legacy_ms": 211.03010400111089,
+        "native_ms": 206.77302100375528,
+        "delta_ms": -4.25708299735561
+      },
+      {
+        "prompt": "P3",
+        "round": 5,
+        "order": [
+          "native",
+          "legacy"
+        ],
+        "legacy_ms": 210.69302100295317,
+        "native_ms": 207.12931250454858,
+        "delta_ms": -3.563708498404594
+      }
+    ],
+    "why": "The final runner SHA was exercised with native as the no-flag default and --legacy-host-k-replay as the restore arm. P1/P3 each completed six AB/BA-alternating pairs in one session; all generated token sequences matched and the pre-registered mean/CI gates passed.",
+    "absolute_tok_s_publishable": false,
+    "absolute_value_qualification": "The 12-pair legacy median was 210.74290650176408 ms/token, 14.25% slower than the recorded 184.45 ms/token baseline. Only the paired delta is accepted; no absolute tok/s or arithmetic projection is published.",
+    "raw_campaign": {
+      "path": "scratchpad/qwen35/host_k_replay/board_campaign.json",
+      "sha256": "ad61fe7f79d75566691cd3c52646ebf90d354bdc3f884bbb70de160eee0d9be4",
+      "completed": true,
+      "lock_released": true,
+      "snapshot_count": 63,
+      "npu_competitors": 0,
+      "staging_cleaned": true
+    }
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q scripts/test_qwen35_host_k_replay.py scripts/test_qwen35_board_fast.py scripts/test_localize_qwen35_kcur_cache_cast.py scripts/test_qualify_qwen35_host_k_replay_board.py",
+    "tests_passed": 41,
+    "pass": true,
+    "py_compile": true,
+    "git_diff_check": true
+  },
+  "decision": {
+    "land_native_candidate_and_exactness_gates": true,
+    "make_native_default": true,
+    "keep_legacy_restore": true,
+    "change_production_cache_source": false,
+    "next": "Keep libqwen35_host_k_replay.so beside the production runner and retain --legacy-host-k-replay for diagnosis. A future stable-session baseline may publish absolute tok/s, but it is not required for this paired promotion."
+  },
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "e881a89b623a44b1d1841c0e09f3441bc1f215d84bf21c31ec56c476a0c09e40",
+    "replacement_count": 2,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}
