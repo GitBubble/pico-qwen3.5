@@ -1,0 +1,210 @@
+{
+  "schema": "pico.qwen35.vision_fixed256_delivery_qualification.v1",
+  "date": "2026-08-21",
+  "status": "GO_V0_1_0_BRINGUP",
+  "qualified": true,
+  "production_eligible": false,
+  "baseline_commit": "e6f26ff78b918b52c9e8c239382c0042990dba3a",
+  "deliverable": {
+    "path": "qwen35-pico-pipeline/release/v0.1.0/vision_encoder.om",
+    "bytes": 102864605,
+    "sha256": "d2761d635c6acd26904efc9ed7a2ac677b58d379d7ae0a2fd539e81322f45642",
+    "source": "scratchpad/qwen35/vision_fixed256/atc_work_eq_bias/inst.om",
+    "binding": "hardlink; same inode and SHA-256 verified"
+  },
+  "public_contract": {
+    "resolution": [
+      256,
+      256
+    ],
+    "grid_thw": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "input": {
+      "name": "pixel_values",
+      "shape": [
+        256,
+        1536
+      ],
+      "dtype": "FP32"
+    },
+    "output": {
+      "name": "image_embeds",
+      "shape": [
+        64,
+        1024
+      ],
+      "dtype": "FP32"
+    },
+    "meaning": "processor patch matrix to the 64 visual-merger rows consumed by image token slots"
+  },
+  "export": {
+    "script": "scripts/export_qwen35_vision_fixed.py",
+    "manifest": "scratchpad/qwen35/vision_fixed256/export_manifest.json",
+    "fixture_image": "<source-workspace>/scratchpad/coco128/coco128/images/train2017/000000000009.jpg",
+    "fixed_grid_wrapper_vs_direct_visual_byte_exact": true,
+    "onnx": {
+      "path": "scratchpad/qwen35/vision_fixed256/qwen35_vision_encoder_fixed.onnx",
+      "bytes": 402992728,
+      "sha256": "d6eb7f40daedb5f9e1bbe2ed6be413c0f5b9dccdd98bc691da104dd468d80f0d",
+      "nodes": 1172,
+      "dynamic_control_flow": 0
+    },
+    "onnxruntime_vs_torch": {
+      "passed": true,
+      "cosine": 0.9999999993708563,
+      "max_abs": 0.0004832744598388672,
+      "mean_abs": 2.4231969242352602e-06,
+      "finite": true
+    }
+  },
+  "compiler_lowerings": {
+    "patch_embedding": {
+      "reason": "PICO mapper accepts Conv2D only; the fixed patch Conv3D spans the complete 2x16x16 patch and is exactly a 1536-to-768 projection",
+      "rewrite": "Conv3D[768,3,2,16,16] -> Reshape[256,1536] -> Gemm[1536,768] -> Reshape[256,768,1,1,1]"
+    },
+    "gemm_output_channel_equalization": {
+      "count": 51,
+      "rewrite": "Gemm(X,W,b) -> Gemm(X,W/s,b/s) -> Mul(s), s=row_peak/max_row_peak",
+      "fp32_semantics": "equivalent; covered by ONNX Runtime gate and focused unit test",
+      "intent": "make mapper per-tensor S8 use the resolution of per-output S8 without splitting into thousands of Gemm nodes",
+      "scale_range": [
+        0.03887195140123367,
+        1.0
+      ],
+      "structure_gate": {
+        "cpu_nodes": 0,
+        "om_bytes": 102864605
+      }
+    }
+  },
+  "funcsim": {
+    "path": "scratchpad/qwen35/vision_fixed256/funcsim_eq_bias/result.json",
+    "cosine_vs_torch": 0.9719604996555293,
+    "max_abs_vs_torch": 1.4014428853988647,
+    "mean_abs_vs_torch": 0.02728511393640827,
+    "finite": true,
+    "output_sha256": "2c6a1de1be97faf092d9941a611af99208950abc5f2a4f9b4fc04cfd00dba54f"
+  },
+  "board": {
+    "report": "scratchpad/qwen35/vision_fixed256/board_gate_eq_bias.json",
+    "board": "<board-host>",
+    "lock_tag": "qwen35-vision-fixed256-20260821",
+    "initial_uptime": "up 6 min",
+    "initial_lock": "NO_LOCK",
+    "foreign_processes": [],
+    "runtime_input_sizes": [
+      1572864,
+      144,
+      6684672
+    ],
+    "runtime_output_sizes": [
+      262144
+    ],
+    "board_vs_funcsim_byte_exact": true,
+    "board_output_sha256": "2c6a1de1be97faf092d9941a611af99208950abc5f2a4f9b4fc04cfd00dba54f",
+    "execute_roundtrip_ms_diagnostic_only": 849.1074170160573,
+    "lock_released": true,
+    "remote_stage_removed": true,
+    "board_rebooted_by_this_task": false,
+    "qwen35_gate_touched": false
+  },
+  "multimodal_decision_gate": {
+    "path": "scratchpad/qwen35/vision_fixed256/greedy16_decision_gate_eq_bias.json",
+    "prompt": "Describe this image.",
+    "prompt_tokens": 82,
+    "image_tokens": 64,
+    "first_generated_token_equal": true,
+    "matching_greedy_prefix": 2,
+    "all_16_tokens_equal": false,
+    "gold_ids": [
+      1919,
+      2099,
+      4774,
+      264,
+      32746,
+      11,
+      1623,
+      26931,
+      14704,
+      9919,
+      303,
+      3714,
+      11840,
+      23107,
+      11,
+      4222
+    ],
+    "candidate_ids": [
+      1919,
+      2099,
+      18126,
+      264,
+      32746,
+      11,
+      60071,
+      26899,
+      14704,
+      9919,
+      303,
+      3714,
+      11840,
+      15322,
+      23107,
+      1892
+    ],
+    "gold_text": "This image shows a colorful, child-sized meal served in individual plastic containers, likely",
+    "candidate_text": "This image displays a colorful, neatly arranged meal served in individual plastic lunch containers —"
+  },
+  "negative_controls": [
+    {
+      "arm": "default IFMR",
+      "om_bytes": 102572622,
+      "funcsim_cosine": 0.3704707870227113
+    },
+    {
+      "arm": "all arithmetic high precision",
+      "om_bytes": 102551206,
+      "funcsim_cosine": 0.9536693836112147,
+      "matching_greedy_prefix": 2
+    },
+    {
+      "arm": "mode=0",
+      "om_bytes": 102563454,
+      "funcsim_cosine": -0.01649118405099249
+    },
+    {
+      "arm": "equalization with bias split out of Gemm",
+      "om_bytes": 399335560,
+      "cpu_nodes": 51,
+      "verdict": "REJECTED_STRUCTURE"
+    },
+    {
+      "arm": "equalization with W normalized to peak 1",
+      "om_bytes": 399335560,
+      "cpu_nodes": 51,
+      "funcsim_cosine": 0.9889745136596002,
+      "verdict": "REJECTED_CPU_FALLBACK"
+    }
+  ],
+  "acceptance": {
+    "v0_1_0_bringup": "GO: fixed public shape, valid loadable OM, zero mapper CPU nodes, funcsim executes finite, SS928 is byte-exact to funcsim, first generated token remains gold and the caption remains image-correct",
+    "production": "HOLD: vision embedding cosine is 0.97196 and the 16-token exact gate diverges at token 2; do not claim full multimodal numeric fidelity",
+    "next": "expand the decision corpus beyond one COCO image, then reduce activation quantization error or introduce a bounded projection-group policy only where decision margins require it"
+  },
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "a26a9a3acc3175707259d9e4b51960bfe9345934dbc4fd68f48e4c0c4f4c992b",
+    "replacement_count": 2,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

@@ -13,6 +13,7 @@ PATTERNS = (
     (re.compile(r"/Users/[^/\s]+/project/svp_nnn_enablement(?:_integration)?"),
      "<source-workspace>"),
     (re.compile(r"/root/qwen35[-A-Za-z0-9_./]*"), "<board-workdir>"),
+    (re.compile(r"/root/[A-Za-z0-9_.@+,:=/~-]+"), "<board-path>"),
     (re.compile(r"root@192\.168\.\d+\.\d+"), "<board-host>"),
     (re.compile(r"192\.168\.\d+\.\d+"), "<board-ip>"),
     (re.compile(r"fe80::[0-9a-fA-F:]+%[A-Za-z0-9_.-]+"), "<board-ipv6>"),

@@ -1,19 +1,22 @@
-# V0.2.0 release notes
+# V0.2.1 release notes
 
-V0.2.0 replaces the V0.1 physical text core with the exact-base class-C,
-quad-rs0 stack plus twelve dense-W1 attention edges. The response-first ABI
-returns only six attention K/V publication pairs per position; final hidden
-and packed recurrent states remain device-chained.
+V0.2.1 changes the two text-core model binaries. `decode.om` carries the
+position-0 text requant candidate. `prefill.om` is a distinct fixed-256 image
+row handle and differs from decode by exactly 18 read-side parameter bytes.
+LM head, token embedding, host-K replay and vision encoder remain unchanged.
 
-Correctness covers 21/21 byte-exact position-0 outputs, byte-exact LM-head
-logits, P1/P3/fixed256 silicon tokens, and monolithic versus logical PD
-export/fresh-import. Performance uses the physical V0.1 release OM as the
-control, with six AB/BA pairs for both P1 and P3.
+Added:
 
-Mean paired speedup is **35.350%**. The 95% confidence interval for the
-V0.2-V0.1 total latency delta is **[-75.516, -72.780] ms/token**. The
-observed V0.2 median was 135.574 ms/token (7.376 tok/s), which is a session
-observation rather than a cross-board SLA.
+- a 40-case FP32 reference corpus: 26 text, 8 prepared-row multimodal,
+  5 context boundaries and one context-overflow negative case;
+- a commercial-board run covering all cases, text and vision PD seams, and
+  20 independent load/run/unload stability cycles;
+- exact scope validation before the runtime accepts a production manifest;
+- conditional residency: pure text loads decode+head, prepared fixed256 loads
+  prefill+decode+head;
+- full K/V mirror seeding at decode/image physical-handle transitions; this
+  closes the multimodal cache-history gap and makes both PD seams exact;
+- synchronized English and Simplified Chinese release documentation.
 
-This is approved as a public developer release. Production/SLA eligibility
-remains false.
+The production gate is HOLD because expanded text and multimodal accuracy did
+not meet preregistered thresholds. V0.2.1 remains a public developer release.

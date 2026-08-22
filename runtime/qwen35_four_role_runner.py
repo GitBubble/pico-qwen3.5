@@ -3,10 +3,10 @@
 """Fail-closed Qwen V0.1.0 four-role board runner.
 
 Logical roles are ``vision_encoder``, ``prefill``, ``decode`` and ``lm_head``.
-The current M=1 prefill/decode artifacts are byte-identical, so the runner
-loads one physical text-core handle and changes only the phase label at the
-prompt boundary.  Text-only execution therefore uses two resident handles;
-multimodal execution uses three, never four duplicate physical handles.
+Legacy bundles alias the M=1 prefill/decode artifacts.  A V0.2.1 fixed-256
+bundle may instead bind ``prefill`` to the image-row requant handle and
+``decode`` to the text handle.  The host selects the former only for image
+tokens and carries recurrent state directly across the handle boundary.
 
 The response-first text ABI returns only the first 18 small attention rows
 (36 KiB) per position.  Final hidden chains directly to the head and packed
@@ -44,6 +44,17 @@ INPUT_ORDER = (
     "hidden", "attention_mask", "rope_cos", "rope_sin",
     "k_cache_all", "v_cache_all", "conv_state_all", "S_all")
 STATE_OUTPUTS = ("conv_new_all", "S_new_all")
+V021_PRODUCTION_SCOPE = {
+    "requests": "single",
+    "soc": "SS928/Hi3403",
+    "context_max": 1024,
+    "multimodal_resolution": [256, 256],
+    "inputs": ["token_ids", "prepared_vision_rows_f32_64x1024"],
+    "excluded": [
+        "raw-image preprocessing", "tokenizer API", "concurrent serving",
+        "wide/chunked prefill",
+    ],
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -69,8 +80,15 @@ def load_bundle(path: Path, *, multimodal: bool | None = None) -> dict:
     require(path.is_file(), f"bundle manifest missing: {path}")
     record = json.loads(path.read_text())
     require(record.get("schema") == BUNDLE_SCHEMA, "bundle schema drift")
-    require(record.get("production_eligible") is False,
-            "bring-up bundle unexpectedly production eligible")
+    production = record.get("production_eligible")
+    require(isinstance(production, bool),
+            "production_eligible must be an explicit boolean")
+    if production:
+        require(record.get("version_scope")
+                == "V0.2.1 narrow production release",
+                "production bundle version scope drift")
+        require(record.get("production_scope") == V021_PRODUCTION_SCOPE,
+                "production bundle scope drift")
     require(record.get("logical_roles") == [
         "vision_encoder", "prefill", "decode", "lm_head"],
         "logical role order drift")
@@ -106,10 +124,24 @@ def load_bundle(path: Path, *, multimodal: bool | None = None) -> dict:
                 f"{role} artifact binding drift")
     prefill = artifact_path(path, record, "prefill")
     decode = artifact_path(path, record, "decode")
-    require(record["artifacts"]["prefill"].get("byte_alias_of") == "decode"
-            and os.path.samefile(prefill, decode),
-            "prefill/decode must be one exact physical handle")
     text = record["runtime"]["text_core"]
+    modality_switch = text.get("modality_switch")
+    if modality_switch is None:
+        require(record["artifacts"]["prefill"].get("byte_alias_of") == "decode"
+                and os.path.samefile(prefill, decode),
+                "prefill/decode must be one exact physical handle")
+    else:
+        require(modality_switch == {
+            "enabled": True,
+            "image_handle_role": "prefill",
+            "text_handle_role": "decode",
+            "image_token_id": 248056,
+            "image_host_divisor": 8.0,
+            "state_frame": "shared",
+        }, "fixed256 modality-switch contract drift")
+        require(record["artifacts"]["prefill"].get("byte_alias_of") is None
+                and not os.path.samefile(prefill, decode),
+                "modality-switch prefill/decode must be distinct handles")
     require(tuple(text["input_order"]) == INPUT_ORDER,
             "text input order drift")
     if record.get("variant_schema") == V010_CONTROL_SCHEMA:
@@ -202,6 +234,17 @@ def pack_hidden_row(dense_f32: bytes, hidden: int, descriptor: dict) -> bytes:
     return bytes(result)
 
 
+def pack_scaled_hidden_row(dense_f32: bytes, hidden: int, descriptor: dict,
+                           divisor: float) -> bytes:
+    require(divisor > 0.0, "hidden row divisor must be positive")
+    require(len(dense_f32) == hidden * 4, "dense hidden row byte count drift")
+    if divisor == 1.0:
+        return pack_hidden_row(dense_f32, hidden, descriptor)
+    values = struct.unpack(f"<{hidden}f", dense_f32)
+    scaled = struct.pack(f"<{hidden}f", *(value / divisor for value in values))
+    return pack_hidden_row(scaled, hidden, descriptor)
+
+
 def embedding_hidden(stream, token: int, hidden: int, descriptor: dict) -> bytes:
     require(token >= 0, "negative token id")
     offset = token * hidden * 2
@@ -268,26 +311,54 @@ def kv_publication_writes(
     return tuple(writes)
 
 
+def needs_full_kv_seed(*, imported_first_position: bool,
+                       current_model_i: int,
+                       prior_model_i: int | None) -> bool:
+    """Return whether this invocation crosses a physical K/V owner seam.
+
+    K/V input storage belongs to a physical text handle.  Incremental row
+    publication is sufficient only while consecutive positions execute on
+    the same handle.  A PD resume starts a fresh handle, and the fixed-256
+    modality switch crosses decode->image and image->decode handles; both
+    cases must seed the complete host mirror before resuming row updates.
+    """
+    return (imported_first_position
+            or (prior_model_i is not None
+                and current_model_i != prior_model_i))
+
+
 def validate_ready(record: dict, ready: Sequence[Sequence[Sequence[int]]],
-                   multimodal: bool) -> dict[str, int]:
-    expected_models = 3 if multimodal else 2
+                   multimodal: bool, *,
+                   modality_switch_active: bool | None = None) -> dict[str, int]:
+    dual_configured = (
+        record["runtime"]["text_core"].get("modality_switch") is not None)
+    dual_text = (dual_configured if modality_switch_active is None
+                 else modality_switch_active)
+    require(not dual_text or dual_configured,
+            "cannot activate an absent modality switch")
+    expected_models = (1 if multimodal else 0) + (2 if dual_text else 1) + 1
     require(len(ready) == expected_models,
             f"runtime returned {len(ready)} models, expected {expected_models}")
-    text_i = 1 if multimodal else 0
-    head_i = text_i + 1
+    first_text_i = 1 if multimodal else 0
+    prefill_i = first_text_i if dual_text else first_text_i
+    decode_i = first_text_i + 1 if dual_text else first_text_i
+    head_i = decode_i + 1
     text = record["runtime"]["text_core"]
-    text_inputs = tuple(int(value) for value in ready[text_i][0])
-    text_outputs = tuple(int(value) for value in ready[text_i][1])
     wanted_inputs = tuple(
         text["input_descriptors"][name]["size"] for name in INPUT_ORDER)
     wanted_outputs = tuple(
         text["output_descriptors"][name]["size"]
         for name in text["output_order"])
-    require(len(text_inputs) == len(INPUT_ORDER) + 2
-            and text_inputs[:len(INPUT_ORDER)] == wanted_inputs,
-            "text runtime input descriptors drift")
-    require(text_outputs == wanted_outputs,
-            "text runtime output descriptors drift")
+    for role, model_i in (("prefill", prefill_i), ("decode", decode_i)):
+        if role == "prefill" and not dual_text:
+            continue
+        text_inputs = tuple(int(value) for value in ready[model_i][0])
+        text_outputs = tuple(int(value) for value in ready[model_i][1])
+        require(len(text_inputs) == len(INPUT_ORDER) + 2
+                and text_inputs[:len(INPUT_ORDER)] == wanted_inputs,
+                f"{role} runtime input descriptors drift")
+        require(text_outputs == wanted_outputs,
+                f"{role} runtime output descriptors drift")
     head = record["runtime"]["head"]
     head_inputs = tuple(int(value) for value in ready[head_i][0])
     head_outputs = tuple(int(value) for value in ready[head_i][1])
@@ -301,8 +372,11 @@ def validate_ready(record: dict, ready: Sequence[Sequence[Sequence[int]]],
                 and tuple(ready[0][1]) == tuple(
                     vision["runtime_output_sizes"]),
                 "vision runtime descriptor drift")
-    return {"vision": 0 if multimodal else -1,
-            "text": text_i, "head": head_i}
+    indices = {"vision": 0 if multimodal else -1,
+               "text": decode_i, "head": head_i}
+    if dual_text:
+        indices.update({"prefill": prefill_i, "decode": decode_i})
+    return indices
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -358,6 +432,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     vision_supplied = vision_resident or args.vision_rows is not None
     record = load_bundle(bundle_path, multimodal=vision_resident)
     runtime = record["runtime"]
+    modality_switch = runtime["text_core"].get("modality_switch")
+    dual_text = modality_switch is not None
     geometry = runtime["geometry"]
     hidden = int(geometry["hidden"])
     context = int(geometry["context"])
@@ -378,6 +454,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         multimodal = bool(image_positions)
     else:
         multimodal = vision_supplied
+    image_handle_active = dual_text and vision_supplied
     if vision_supplied:
         require(len(image_positions) == 64,
                 f"fixed-256 vision needs 64 image tokens, got {len(image_positions)}")
@@ -419,6 +496,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     models = []
     if vision_resident:
         models.append(artifact_path(bundle_path, record, "vision_encoder"))
+    if image_handle_active:
+        models.append(artifact_path(bundle_path, record, "prefill"))
     models.extend((artifact_path(bundle_path, record, "decode"),
                    artifact_path(bundle_path, record, "lm_head")))
     executor_args = ()
@@ -443,6 +522,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "pd_state_consumed_prompt" if imported_state is not None
             and multimodal else None),
         "image_positions": image_positions,
+        "modality_switch": modality_switch,
+        "image_handle_active": image_handle_active,
         "host_state_roundtrip": args.host_state_roundtrip,
         "host_hidden_to_head": args.host_hidden_to_head,
         "all_models_no_cache": args.all_models_no_cache,
@@ -462,7 +543,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     }
     try:
         ready = probe._read_ready(process.stdout, len(models), deadline)
-        indices = validate_ready(record, ready, vision_resident)
+        indices = validate_ready(
+            record, ready, vision_resident,
+            modality_switch_active=image_handle_active)
 
         def read(size: int) -> bytes:
             return protocol._read_exact_until(process.stdout, size, deadline)
@@ -499,9 +582,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if vision_supplied:
             hidden_descriptor = runtime["text_core"]["input_descriptors"][
                 "hidden"]
-            vision_rows = [pack_hidden_row(
+            image_divisor = (float(modality_switch["image_host_divisor"])
+                             if dual_text else 1.0)
+            vision_rows = [pack_scaled_hidden_row(
                 vision_output[row * hidden * 4:(row + 1) * hidden * 4],
-                hidden, hidden_descriptor) for row in range(64)]
+                hidden, hidden_descriptor, image_divisor)
+                for row in range(64)]
 
         text_i, head_i = indices["text"], indices["head"]
         input_slot = {name: index for index, name in enumerate(INPUT_ORDER)}
@@ -565,6 +651,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if imported_state is not None else [])
         exported_state_outputs: dict[str, bytes] | None = None
         eos_ids = set(runtime.get("eos_ids", []))
+        state_model_i: int | None = None
 
         positions = range(start_position, scheduled)
         if generated and generated[-1] in eos_ids:
@@ -578,10 +665,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 hidden_bytes = vision_rows[visual_cursor]
                 visual_cursor += 1
                 hidden_source = "vision_encoder"
+                current_text_i = (indices["prefill"]
+                                  if image_handle_active else text_i)
+                text_core_role = ("prefill_image" if image_handle_active
+                                  else "decode")
             else:
                 hidden_bytes = embedding_hidden(
                     embedding, token, hidden, hidden_descriptor)
                 hidden_source = "token_embedding"
+                current_text_i = text_i
+                text_core_role = "decode_text"
 
             mask = bytearray(struct.pack("<f", geometry["mask_negative"])
                              * context)
@@ -612,19 +705,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                         ("conv_state_all", "conv_new_all"),
                         ("S_all", "S_new_all")):
                     if state_payloads is None:
+                        require(state_model_i is not None,
+                                "resident state source is unavailable")
                         writes.append(chain(
                             input_slot[input_name],
                             text["input_descriptors"][input_name]["size"],
-                            text_i, output_slot[output_name]))
+                            state_model_i, output_slot[output_name]))
                     else:
                         writes.append(payload(
                             input_slot[input_name], state_payloads[output_name]))
-                resume_first_position = (
-                    imported_state is not None and position == start_position)
-                if resume_first_position:
-                    # The new decode process has no persistent cache history.
-                    # Seed the complete prompt K/V once; later positions only
-                    # publish the newly completed row as in monolithic mode.
+                seed_full_cache = needs_full_kv_seed(
+                    imported_first_position=(
+                        imported_state is not None
+                        and position == start_position),
+                    current_model_i=current_text_i,
+                    prior_model_i=state_model_i)
+                if seed_full_cache:
+                    # A fresh decode process or a physical text-handle seam
+                    # has no complete persistent cache history.  Seed the
+                    # host mirror once; same-handle positions return to
+                    # publishing only the newly completed row.
                     writes.extend(kv_publication_writes(
                         input_slot, k_mirror, v_mirror,
                         prior_position=position - 1, heads=heads, past=past,
@@ -642,8 +742,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             current_response_sizes = (
                 full_response_sizes if export_boundary else response_sizes)
             published = execute(
-                text_i, len(INPUT_ORDER), current_response_sizes, writes)
+                current_text_i, len(INPUT_ORDER), current_response_sizes, writes)
             text_ms = (time.perf_counter() - text_began) * 1000
+            state_model_i = current_text_i
             if args.host_state_roundtrip or export_boundary:
                 current_states = {
                     name: published[output_slot[name]]
@@ -695,7 +796,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     head_write = payload(0, published[hidden_slot])
                 else:
                     head_write = chain(
-                        0, ready[head_i][0][0], text_i, hidden_slot)
+                        0, ready[head_i][0][0], current_text_i, hidden_slot)
                 execute(head_i, 1, (), (head_write,))
                 protocol._write_all(process.stdin,
                                     protocol._PERSISTENT_REQUEST.pack(
@@ -714,6 +815,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             row = {
                 "position": position, "phase": phase,
                 "input_token": token, "hidden_source": hidden_source,
+                "text_core_role": text_core_role,
                 "argmax": best, "argmax_value": value,
                 "text_core_ms": text_ms, "head_ms": head_ms,
                 "total_ms": elapsed,

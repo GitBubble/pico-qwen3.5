@@ -1,0 +1,99 @@
+{
+  "board_hygiene": {
+    "preexisting_lock_left_untouched": true,
+    "qwen35_gate_touched": false,
+    "rebooted": false,
+    "temporary_stages_removed": true
+  },
+  "bundle": {
+    "manifest": "scratchpad/qwen35/v0.2.0/four_role_bundle/manifest.json",
+    "manifest_sha256": "3e1eb59adb6f8316eb41e991e9c0906e57df9f032d793c3d3087c51938e1dd35",
+    "physical_text_handles": [
+      "decode.om",
+      "lm_head.om"
+    ],
+    "prefill_decode_exact_alias": true,
+    "text_core_sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23",
+    "variant_schema": "pico.qwen35.v020_four_role_bundle.v1"
+  },
+  "correctness": {
+    "offline_lm_head_logits": "byte-exact",
+    "offline_position0_outputs": "21/21 byte-exact",
+    "pd_seam": "P1/P3/fixed256 semantic steps and tokens exact",
+    "silicon_tokens": {
+      "P1": [
+        11751,
+        13
+      ],
+      "P3": [
+        198,
+        262
+      ],
+      "fixed256": [
+        760,
+        9084
+      ]
+    }
+  },
+  "date": "2026-08-22",
+  "decision": {
+    "production_release": false,
+    "release_directory_promotion": false,
+    "v0_2_performance_goal": "COMPLETE"
+  },
+  "evidence": {
+    "offline": "scripts/pico_aot/qwen35_attn_dense_w1_full24_packed_qualification.json",
+    "pd": "scratchpad/qwen35/v0.2.0/four_role_new_board_pd/qualification.json",
+    "performance": "scripts/pico_aot/qwen35_v020_performance_board_qualification.json",
+    "silicon": "scratchpad/qwen35/v0.2.0/four_role_new_board/qualification.json"
+  },
+  "limitations": [
+    "prefill remains sequential M=1, not a wide/chunked prefill graph",
+    "fixed256 is the qualified multimodal resolution",
+    "the 7.376 tok/s value is an observation from this board/session, not an SLA",
+    "production_eligible remains false until release packaging and the remaining publication audit"
+  ],
+  "pass": true,
+  "performance": {
+    "absolute_timing_publishable": false,
+    "candidate": {
+      "text_core_sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23",
+      "variant_schema": "pico.qwen35.v020_four_role_bundle.v1",
+      "version": "V0.2.0"
+    },
+    "control": {
+      "text_core_sha256": "dca82617a6be1c1a0ecea4b56e22d84d0bd7f00d4f143d9522a7cb0f77f42b4d",
+      "variant_schema": "pico.qwen35.v010_control_four_role_bundle.v1",
+      "version": "V0.1.0"
+    },
+    "mean_paired_speedup_percent": 35.35042748084252,
+    "order": "P1/P3 each 6 pairs, AB/BA alternating",
+    "paired_text_core_delta_ms": {
+      "ci95_high": -72.72107911564021,
+      "ci95_low": -75.1796923843981,
+      "mean": -73.95038575001915,
+      "n": 12,
+      "stdev": 1.9347896953644197
+    },
+    "paired_total_delta_ms": {
+      "ci95_high": -72.78033447410866,
+      "ci95_low": -75.5163113598953,
+      "mean": -74.14832291700198,
+      "n": 12,
+      "stdev": 2.1530591869170026
+    },
+    "pairs": 12,
+    "publishable_claim": "same-board paired V0.2 versus physical V0.1 release; absolute tok/s remains a board/session observation",
+    "target_result": "PASS",
+    "target_speedup_percent": 10.0,
+    "v010_total_ms_median": 209.3157085000712,
+    "v020_tok_s_from_median": 7.37605007019368,
+    "v020_total_ms_median": 135.57391699941945
+  },
+  "performance_target_complete": true,
+  "production_eligible": false,
+  "qualified": true,
+  "schema": "pico.qwen35.v020_release_candidate_qualification.v1",
+  "scope": "Qwen3.5-0.8B V0.2.0 four-role performance candidate on SS928; M=1 prompt/decode, fixed256 multimodal and logical PD seam",
+  "status": "PASS_V020_PERFORMANCE_TARGET"
+}

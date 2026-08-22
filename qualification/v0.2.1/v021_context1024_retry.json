@@ -1,0 +1,122 @@
+{
+  "artifacts": [
+    {
+      "bytes": 44372,
+      "name": "manifest.json",
+      "sha256": "562f863760fd39945c5a0dd8936e9f332ed1d67b9074044ae88f7c18db1c908d"
+    },
+    {
+      "bytes": 516381232,
+      "name": "prefill.om",
+      "sha256": "449704fe975f52fd8889036193811a723400f1ba7eaf89e34f5de19e46297101"
+    },
+    {
+      "bytes": 516381232,
+      "name": "decode.om",
+      "sha256": "f3035e631170f514f35cd896d3c8d3f9720836fb5c9df9f43de26bbe9581aa91"
+    },
+    {
+      "bytes": 258284419,
+      "name": "lm_head.om",
+      "sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03"
+    },
+    {
+      "bytes": 508559360,
+      "name": "token_embedding.f16.bin",
+      "sha256": "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b"
+    },
+    {
+      "bytes": 12968,
+      "name": "libqwen35_host_k_replay.so",
+      "sha256": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336"
+    },
+    {
+      "bytes": 42731,
+      "name": "qwen35_four_role_runner.py",
+      "sha256": "c707abd01c325ee848f7c6df16bf27c970a1ffea7eb1fa9f343531d9423fdf09"
+    },
+    {
+      "bytes": 65184,
+      "name": "pico_minicpm5_split_board_runner.py",
+      "sha256": "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82"
+    },
+    {
+      "bytes": 13381,
+      "name": "probe_om_execute_latency.py",
+      "sha256": "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f"
+    },
+    {
+      "bytes": 8208,
+      "name": "qwen35_host_k_replay.py",
+      "sha256": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45"
+    },
+    {
+      "bytes": 10455,
+      "name": "qwen35_pd_state.py",
+      "sha256": "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa"
+    },
+    {
+      "bytes": 29416,
+      "name": "pico_persistent_acl_executor.resident.aarch64",
+      "sha256": "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f"
+    },
+    {
+      "bytes": 339280,
+      "name": "libsvp_acl.so",
+      "sha256": "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908"
+    },
+    {
+      "bytes": 9416,
+      "name": "context_1024.json",
+      "sha256": "cca529acc4ef9580763825bed58a0e8d9e493ff4573533de4dd3bd5404240cf8"
+    }
+  ],
+  "before": {
+    "sha256": "3ef47940787d6678c9e388952dac46553b49e2fe4cdc4abaac668fa10b7663fd",
+    "text": " 01:46:55 up  8:31,  0 users,  load average: 2.39, 2.61, 2.59\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 19922227200 38303719424  35% /\n"
+  },
+  "board": "<board-host>",
+  "board_hygiene": {
+    "owned_lock_released": true,
+    "qwen35_gate_touched": false,
+    "remote_stage_removed": true
+  },
+  "board_rebooted_by_gate": false,
+  "bundle_root": "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_modality_four_role_bundle",
+  "case": {
+    "kind": "context_boundary",
+    "name": "context_1024",
+    "prompt": "context_1024.json"
+  },
+  "date": "2026-08-22",
+  "generated": [
+    760
+  ],
+  "matching_tokens": 1,
+  "pass": true,
+  "production_eligible": false,
+  "qualified": false,
+  "qwen35_gate_touched": false,
+  "reference_ids": [
+    760
+  ],
+  "returncode": 0,
+  "run": "scripts/pico_aot/qwen35_v021_context1024_retry_board.run.json",
+  "run_sha256": "0169ae4cce3f63267e083ad6ecf0c1a3816f91fbf4cf8f1eaf260cfd8c099cc3",
+  "schema": "pico.qwen35.v021_case_board.v1",
+  "status": "PASS_DIAGNOSTIC_EXECUTION",
+  "stderr": "persistent_executor.model[0]=ready id=3 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=58 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+  "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"run.json\"\n}\n",
+  "tag": "qwen35-v021-case-context_1024-1787404884",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "255061fab3331fee409219bdc7899e588b00752f990021325a9a86ec2365b51a",
+    "replacement_count": 4,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

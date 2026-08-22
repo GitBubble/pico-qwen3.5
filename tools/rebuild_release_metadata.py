@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 def digest(path: Path) -> str:
     hasher = hashlib.sha256()
@@ -40,6 +41,11 @@ def main() -> int:
     root = args.release.resolve()
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    original_internal_sha256 = manifest.get("public_redaction", {}).get(
+        "original_sha256", digest(manifest_path))
+    if not isinstance(original_internal_sha256, str) or not re.fullmatch(
+            r"[0-9a-f]{64}", original_internal_sha256):
+        raise ValueError("sanitized manifest lacks internal SHA-256 binding")
 
     manifest["models"] = refresh_mapping(root, manifest["models"])
     manifest["fixtures"] = refresh_mapping(root, manifest["fixtures"])
@@ -63,13 +69,13 @@ def main() -> int:
     manifest["documents"] = {
         name: record(root, name, "documentation") for name in document_names
     }
+    version_key = re.sub(r"[^0-9]", "", str(manifest["version"]))
     manifest["release_gate"]["static_public_delivery_audit"] = (
-        "PASS_V020_PUBLIC_DEVELOPER_RELEASE")
+        f"PASS_V{version_key}_PUBLIC_DEVELOPER_RELEASE")
     manifest["public_redaction"] = {
         "schema": "pico.public_metadata_redaction.v1",
         "measurement_fields_modified": False,
-        "original_internal_manifest_sha256": (
-            "3d3731b2d1ef9292ce76406240d022fcbeaef5dd774e65ca4d7db66d5ba41b72"),
+        "original_internal_manifest_sha256": original_internal_sha256,
     }
 
     excluded = {manifest_path, root / "SHA256SUMS"}

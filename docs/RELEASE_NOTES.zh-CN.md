@@ -1,15 +1,21 @@
-# V0.2.0 发布说明
+# V0.2.1 发布说明
 
-V0.2.0 用 exact-base class-C、quad-rs0 栈和 12 条 dense-W1 attention edge 替换
-V0.1 的物理文本核心。新的 response-first ABI 每个位置只返回 6 对 attention K/V
-发布量，final hidden 与压缩 recurrent state 继续留在设备链中。
+V0.2.1 更新了两个 text-core 二进制：`decode.om` 携带 position-0 文本 requant
+候选；`prefill.om` 是独立的 fixed256 图像行 handle，与 decode 仅相差 18 个
+读侧参数字节。LM head、token embedding、host-K replay 和 vision encoder
+保持不变。
 
-正确性门覆盖：21/21 position-0 输出逐字节精确、LM-head logits 逐字节精确、
-P1/P3/fixed256 板端 token，以及单体运行与逻辑 PD 导出后新进程导入的一致性。
-性能门以物理 V0.1 release OM 为 control，P1 和 P3 各跑 6 组 AB/BA 配对。
+新增内容：
 
-平均配对加速为 **35.350%**；V0.2-V0.1 总延迟差的 95% 置信区间为
-**[-75.516, -72.780] ms/token**。该次 session 的 V0.2 中位数为
-135.574 ms/token（7.376 tok/s），它不是跨板 SLA。
+- 40-case FP32 参考语料：26 个文本、8 个 prepared-row 多模态、5 个 context
+  边界和 1 个越界负例；
+- 商业板全量运行、文本/视觉 PD seam、20 次独立加载/执行/卸载稳定性循环；
+- runtime 在接受生产 manifest 前逐字段核验冻结 scope；
+- 条件常驻：纯文本只加载 decode+head，prepared fixed256 加载
+  prefill+decode+head；
+- decode/image 物理 handle 切换时全量播种 K/V 镜像，补齐多模态 cache 历史，
+  并让两个 PD seam 都精确通过；
+- 同步的英文与简体中文发布文档。
 
-本版本可作为公开开发者版本发布；production/SLA 资格仍为 false。
+扩展文本和多模态准确率未达到预注册阈值，因此生产门为 HOLD；V0.2.1 仍是
+公开开发者版本。

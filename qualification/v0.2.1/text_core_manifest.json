@@ -1,0 +1,4651 @@
+{
+  "abi": {
+    "board_loadable": true,
+    "board_model_io_limit": 32,
+    "dummy_hidden_inputs": [],
+    "inputs": [
+      "hidden",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "k_cache_all",
+      "v_cache_all",
+      "conv_state_all",
+      "S_all"
+    ],
+    "logical_io": [
+      8,
+      21
+    ],
+    "outputs": [
+      "L3_k_prerope",
+      "L3_v_cur",
+      "L3_k_cur",
+      "L7_k_prerope",
+      "L7_v_cur",
+      "L7_k_cur",
+      "L11_k_prerope",
+      "L11_v_cur",
+      "L11_k_cur",
+      "L15_k_prerope",
+      "L15_v_cur",
+      "L15_k_cur",
+      "L19_k_prerope",
+      "L19_v_cur",
+      "L19_k_cur",
+      "L23_k_prerope",
+      "L23_v_cur",
+      "L23_k_cur",
+      "L23_hidden",
+      "conv_new_all",
+      "S_new_all"
+    ],
+    "seams": [
+      {
+        "consumer_leaf": 1,
+        "graph_ordinal": 115,
+        "output_index": 0,
+        "preprocess_name": "L1_hidden",
+        "producer_leaf": 0,
+        "report_name": "L0_next_hidden_report_0_2",
+        "runtime_ordinal": 115,
+        "taskinfo_index": 92
+      },
+      {
+        "consumer_leaf": 2,
+        "graph_ordinal": 230,
+        "output_index": 0,
+        "preprocess_name": "L2_hidden",
+        "producer_leaf": 1,
+        "report_name": "L1_next_hidden_report_0_2",
+        "runtime_ordinal": 230,
+        "taskinfo_index": 95
+      },
+      {
+        "consumer_leaf": 3,
+        "graph_ordinal": 345,
+        "output_index": 0,
+        "preprocess_name": "L3_hidden",
+        "producer_leaf": 2,
+        "report_name": "L2_next_hidden_report_0_2",
+        "runtime_ordinal": 345,
+        "taskinfo_index": 98
+      },
+      {
+        "consumer_leaf": 4,
+        "graph_ordinal": 427,
+        "output_index": 0,
+        "preprocess_name": "L4_hidden",
+        "producer_leaf": 3,
+        "report_name": "L3_next_hidden_report_0_3",
+        "runtime_ordinal": 427,
+        "taskinfo_index": 102
+      },
+      {
+        "consumer_leaf": 5,
+        "graph_ordinal": 542,
+        "output_index": 0,
+        "preprocess_name": "L5_hidden",
+        "producer_leaf": 4,
+        "report_name": "L4_next_hidden_report_0_2",
+        "runtime_ordinal": 542,
+        "taskinfo_index": 105
+      },
+      {
+        "consumer_leaf": 6,
+        "graph_ordinal": 657,
+        "output_index": 0,
+        "preprocess_name": "L6_hidden",
+        "producer_leaf": 5,
+        "report_name": "L5_next_hidden_report_0_2",
+        "runtime_ordinal": 657,
+        "taskinfo_index": 108
+      },
+      {
+        "consumer_leaf": 7,
+        "graph_ordinal": 772,
+        "output_index": 0,
+        "preprocess_name": "L7_hidden",
+        "producer_leaf": 6,
+        "report_name": "L6_next_hidden_report_0_2",
+        "runtime_ordinal": 772,
+        "taskinfo_index": 111
+      },
+      {
+        "consumer_leaf": 8,
+        "graph_ordinal": 854,
+        "output_index": 0,
+        "preprocess_name": "L8_hidden",
+        "producer_leaf": 7,
+        "report_name": "L7_next_hidden_report_0_3",
+        "runtime_ordinal": 854,
+        "taskinfo_index": 115
+      },
+      {
+        "consumer_leaf": 9,
+        "graph_ordinal": 969,
+        "output_index": 0,
+        "preprocess_name": "L9_hidden",
+        "producer_leaf": 8,
+        "report_name": "L8_next_hidden_report_0_2",
+        "runtime_ordinal": 969,
+        "taskinfo_index": 118
+      },
+      {
+        "consumer_leaf": 10,
+        "graph_ordinal": 1084,
+        "output_index": 0,
+        "preprocess_name": "L10_hidden",
+        "producer_leaf": 9,
+        "report_name": "L9_next_hidden_report_0_2",
+        "runtime_ordinal": 1084,
+        "taskinfo_index": 121
+      },
+      {
+        "consumer_leaf": 11,
+        "graph_ordinal": 1199,
+        "output_index": 0,
+        "preprocess_name": "L11_hidden",
+        "producer_leaf": 10,
+        "report_name": "L10_next_hidden_report_0_2",
+        "runtime_ordinal": 1199,
+        "taskinfo_index": 124
+      },
+      {
+        "consumer_leaf": 12,
+        "graph_ordinal": 1281,
+        "output_index": 0,
+        "preprocess_name": "L12_hidden",
+        "producer_leaf": 11,
+        "report_name": "L11_next_hidden_report_0_3",
+        "runtime_ordinal": 1281,
+        "taskinfo_index": 128
+      },
+      {
+        "consumer_leaf": 13,
+        "graph_ordinal": 1396,
+        "output_index": 0,
+        "preprocess_name": "L13_hidden",
+        "producer_leaf": 12,
+        "report_name": "L12_next_hidden_report_0_2",
+        "runtime_ordinal": 1396,
+        "taskinfo_index": 131
+      },
+      {
+        "consumer_leaf": 14,
+        "graph_ordinal": 1511,
+        "output_index": 0,
+        "preprocess_name": "L14_hidden",
+        "producer_leaf": 13,
+        "report_name": "L13_next_hidden_report_0_2",
+        "runtime_ordinal": 1511,
+        "taskinfo_index": 134
+      },
+      {
+        "consumer_leaf": 15,
+        "graph_ordinal": 1626,
+        "output_index": 0,
+        "preprocess_name": "L15_hidden",
+        "producer_leaf": 14,
+        "report_name": "L14_next_hidden_report_0_2",
+        "runtime_ordinal": 1626,
+        "taskinfo_index": 137
+      },
+      {
+        "consumer_leaf": 16,
+        "graph_ordinal": 1708,
+        "output_index": 0,
+        "preprocess_name": "L16_hidden",
+        "producer_leaf": 15,
+        "report_name": "L15_next_hidden_report_0_3",
+        "runtime_ordinal": 1708,
+        "taskinfo_index": 141
+      },
+      {
+        "consumer_leaf": 17,
+        "graph_ordinal": 1823,
+        "output_index": 0,
+        "preprocess_name": "L17_hidden",
+        "producer_leaf": 16,
+        "report_name": "L16_next_hidden_report_0_2",
+        "runtime_ordinal": 1823,
+        "taskinfo_index": 144
+      },
+      {
+        "consumer_leaf": 18,
+        "graph_ordinal": 1938,
+        "output_index": 0,
+        "preprocess_name": "L18_hidden",
+        "producer_leaf": 17,
+        "report_name": "L17_next_hidden_report_0_2",
+        "runtime_ordinal": 1938,
+        "taskinfo_index": 147
+      },
+      {
+        "consumer_leaf": 19,
+        "graph_ordinal": 2053,
+        "output_index": 0,
+        "preprocess_name": "L19_hidden",
+        "producer_leaf": 18,
+        "report_name": "L18_next_hidden_report_0_2",
+        "runtime_ordinal": 2053,
+        "taskinfo_index": 150
+      },
+      {
+        "consumer_leaf": 20,
+        "graph_ordinal": 2135,
+        "output_index": 0,
+        "preprocess_name": "L20_hidden",
+        "producer_leaf": 19,
+        "report_name": "L19_next_hidden_report_0_3",
+        "runtime_ordinal": 2135,
+        "taskinfo_index": 154
+      },
+      {
+        "consumer_leaf": 21,
+        "graph_ordinal": 2250,
+        "output_index": 0,
+        "preprocess_name": "L21_hidden",
+        "producer_leaf": 20,
+        "report_name": "L20_next_hidden_report_0_2",
+        "runtime_ordinal": 2250,
+        "taskinfo_index": 157
+      },
+      {
+        "consumer_leaf": 22,
+        "graph_ordinal": 2365,
+        "output_index": 0,
+        "preprocess_name": "L22_hidden",
+        "producer_leaf": 21,
+        "report_name": "L21_next_hidden_report_0_2",
+        "runtime_ordinal": 2365,
+        "taskinfo_index": 160
+      },
+      {
+        "consumer_leaf": 23,
+        "graph_ordinal": 2480,
+        "output_index": 0,
+        "preprocess_name": "L23_hidden",
+        "producer_leaf": 22,
+        "report_name": "L22_next_hidden_report_0_2",
+        "runtime_ordinal": 2480,
+        "taskinfo_index": 163
+      }
+    ],
+    "taskinfo_maps": [],
+    "taskinfo_tensor_count": 29
+  },
+  "derived_schema": "pico.qwen35.decode_prefix_packed_dnet_states.v1",
+  "family_sequence": [
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn",
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn",
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn",
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn",
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn",
+    "dnet",
+    "dnet",
+    "dnet",
+    "attn"
+  ],
+  "hidden_publication_mode": "direct_public_dstr_full_epilogue",
+  "instruction": {
+    "branches": 4374,
+    "bytes": 2834560,
+    "end_count": 1,
+    "offsets": [
+      0,
+      126336,
+      252672,
+      379008,
+      472448,
+      598784,
+      725120,
+      851456,
+      944896,
+      1071232,
+      1197568,
+      1323904,
+      1417344,
+      1543680,
+      1670016,
+      1796352,
+      1889792,
+      2016128,
+      2142464,
+      2268800,
+      2362240,
+      2488576,
+      2614912,
+      2741248
+    ],
+    "words": 354320
+  },
+  "item": {
+    "dld_roles": [
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_cache",
+      "v_cache",
+      "attention_mask",
+      "rope_cos",
+      "rope_sin"
+    ],
+    "dstr_roles": [
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "conv",
+      "state",
+      "hidden",
+      "k_prerope",
+      "v_cur",
+      "k_cur",
+      "hidden"
+    ],
+    "finite_pc_nodes": 2742,
+    "item_nodes": 2766,
+    "seams": [
+      {
+        "consumer_leaf": 1,
+        "graph_ordinal": 115,
+        "output_index": 0,
+        "preprocess_name": "L1_hidden",
+        "producer_leaf": 0,
+        "report_name": "L0_next_hidden_report_0_2",
+        "runtime_ordinal": 115,
+        "taskinfo_index": 92
+      },
+      {
+        "consumer_leaf": 2,
+        "graph_ordinal": 230,
+        "output_index": 0,
+        "preprocess_name": "L2_hidden",
+        "producer_leaf": 1,
+        "report_name": "L1_next_hidden_report_0_2",
+        "runtime_ordinal": 230,
+        "taskinfo_index": 95
+      },
+      {
+        "consumer_leaf": 3,
+        "graph_ordinal": 345,
+        "output_index": 0,
+        "preprocess_name": "L3_hidden",
+        "producer_leaf": 2,
+        "report_name": "L2_next_hidden_report_0_2",
+        "runtime_ordinal": 345,
+        "taskinfo_index": 98
+      },
+      {
+        "consumer_leaf": 4,
+        "graph_ordinal": 427,
+        "output_index": 0,
+        "preprocess_name": "L4_hidden",
+        "producer_leaf": 3,
+        "report_name": "L3_next_hidden_report_0_3",
+        "runtime_ordinal": 427,
+        "taskinfo_index": 102
+      },
+      {
+        "consumer_leaf": 5,
+        "graph_ordinal": 542,
+        "output_index": 0,
+        "preprocess_name": "L5_hidden",
+        "producer_leaf": 4,
+        "report_name": "L4_next_hidden_report_0_2",
+        "runtime_ordinal": 542,
+        "taskinfo_index": 105
+      },
+      {
+        "consumer_leaf": 6,
+        "graph_ordinal": 657,
+        "output_index": 0,
+        "preprocess_name": "L6_hidden",
+        "producer_leaf": 5,
+        "report_name": "L5_next_hidden_report_0_2",
+        "runtime_ordinal": 657,
+        "taskinfo_index": 108
+      },
+      {
+        "consumer_leaf": 7,
+        "graph_ordinal": 772,
+        "output_index": 0,
+        "preprocess_name": "L7_hidden",
+        "producer_leaf": 6,
+        "report_name": "L6_next_hidden_report_0_2",
+        "runtime_ordinal": 772,
+        "taskinfo_index": 111
+      },
+      {
+        "consumer_leaf": 8,
+        "graph_ordinal": 854,
+        "output_index": 0,
+        "preprocess_name": "L8_hidden",
+        "producer_leaf": 7,
+        "report_name": "L7_next_hidden_report_0_3",
+        "runtime_ordinal": 854,
+        "taskinfo_index": 115
+      },
+      {
+        "consumer_leaf": 9,
+        "graph_ordinal": 969,
+        "output_index": 0,
+        "preprocess_name": "L9_hidden",
+        "producer_leaf": 8,
+        "report_name": "L8_next_hidden_report_0_2",
+        "runtime_ordinal": 969,
+        "taskinfo_index": 118
+      },
+      {
+        "consumer_leaf": 10,
+        "graph_ordinal": 1084,
+        "output_index": 0,
+        "preprocess_name": "L10_hidden",
+        "producer_leaf": 9,
+        "report_name": "L9_next_hidden_report_0_2",
+        "runtime_ordinal": 1084,
+        "taskinfo_index": 121
+      },
+      {
+        "consumer_leaf": 11,
+        "graph_ordinal": 1199,
+        "output_index": 0,
+        "preprocess_name": "L11_hidden",
+        "producer_leaf": 10,
+        "report_name": "L10_next_hidden_report_0_2",
+        "runtime_ordinal": 1199,
+        "taskinfo_index": 124
+      },
+      {
+        "consumer_leaf": 12,
+        "graph_ordinal": 1281,
+        "output_index": 0,
+        "preprocess_name": "L12_hidden",
+        "producer_leaf": 11,
+        "report_name": "L11_next_hidden_report_0_3",
+        "runtime_ordinal": 1281,
+        "taskinfo_index": 128
+      },
+      {
+        "consumer_leaf": 13,
+        "graph_ordinal": 1396,
+        "output_index": 0,
+        "preprocess_name": "L13_hidden",
+        "producer_leaf": 12,
+        "report_name": "L12_next_hidden_report_0_2",
+        "runtime_ordinal": 1396,
+        "taskinfo_index": 131
+      },
+      {
+        "consumer_leaf": 14,
+        "graph_ordinal": 1511,
+        "output_index": 0,
+        "preprocess_name": "L14_hidden",
+        "producer_leaf": 13,
+        "report_name": "L13_next_hidden_report_0_2",
+        "runtime_ordinal": 1511,
+        "taskinfo_index": 134
+      },
+      {
+        "consumer_leaf": 15,
+        "graph_ordinal": 1626,
+        "output_index": 0,
+        "preprocess_name": "L15_hidden",
+        "producer_leaf": 14,
+        "report_name": "L14_next_hidden_report_0_2",
+        "runtime_ordinal": 1626,
+        "taskinfo_index": 137
+      },
+      {
+        "consumer_leaf": 16,
+        "graph_ordinal": 1708,
+        "output_index": 0,
+        "preprocess_name": "L16_hidden",
+        "producer_leaf": 15,
+        "report_name": "L15_next_hidden_report_0_3",
+        "runtime_ordinal": 1708,
+        "taskinfo_index": 141
+      },
+      {
+        "consumer_leaf": 17,
+        "graph_ordinal": 1823,
+        "output_index": 0,
+        "preprocess_name": "L17_hidden",
+        "producer_leaf": 16,
+        "report_name": "L16_next_hidden_report_0_2",
+        "runtime_ordinal": 1823,
+        "taskinfo_index": 144
+      },
+      {
+        "consumer_leaf": 18,
+        "graph_ordinal": 1938,
+        "output_index": 0,
+        "preprocess_name": "L18_hidden",
+        "producer_leaf": 17,
+        "report_name": "L17_next_hidden_report_0_2",
+        "runtime_ordinal": 1938,
+        "taskinfo_index": 147
+      },
+      {
+        "consumer_leaf": 19,
+        "graph_ordinal": 2053,
+        "output_index": 0,
+        "preprocess_name": "L19_hidden",
+        "producer_leaf": 18,
+        "report_name": "L18_next_hidden_report_0_2",
+        "runtime_ordinal": 2053,
+        "taskinfo_index": 150
+      },
+      {
+        "consumer_leaf": 20,
+        "graph_ordinal": 2135,
+        "output_index": 0,
+        "preprocess_name": "L20_hidden",
+        "producer_leaf": 19,
+        "report_name": "L19_next_hidden_report_0_3",
+        "runtime_ordinal": 2135,
+        "taskinfo_index": 154
+      },
+      {
+        "consumer_leaf": 21,
+        "graph_ordinal": 2250,
+        "output_index": 0,
+        "preprocess_name": "L21_hidden",
+        "producer_leaf": 20,
+        "report_name": "L20_next_hidden_report_0_2",
+        "runtime_ordinal": 2250,
+        "taskinfo_index": 157
+      },
+      {
+        "consumer_leaf": 22,
+        "graph_ordinal": 2365,
+        "output_index": 0,
+        "preprocess_name": "L22_hidden",
+        "producer_leaf": 21,
+        "report_name": "L21_next_hidden_report_0_2",
+        "runtime_ordinal": 2365,
+        "taskinfo_index": 160
+      },
+      {
+        "consumer_leaf": 23,
+        "graph_ordinal": 2480,
+        "output_index": 0,
+        "preprocess_name": "L23_hidden",
+        "producer_leaf": 22,
+        "report_name": "L22_next_hidden_report_0_2",
+        "runtime_ordinal": 2480,
+        "taskinfo_index": 163
+      }
+    ]
+  },
+  "leaves": [
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer00/atc_qwen35_layer0_dnet_fused/inst.om",
+      "sha256": "1915d7baf1e538cbd4e2cf1c378bcf727c99d7e7a3309ac780eb897859572182",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer01/atc_qwen35_layer1_dnet_fused/inst.om",
+      "sha256": "1ba68044803017ec0a9d39aed2803450856ec51e4a42c456d5d9952d32243341",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer02/atc_qwen35_layer2_dnet_fused/inst.om",
+      "sha256": "7e99b5c5138b8517f34e500604e131407356e5ea570e1a6c9ff4aec41923c1a0",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18752155,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 448,
+        "scheduler_tail_bytes": 456,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93440,
+      "kind": "attn",
+      "parameter_bytes": 18622864,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer03/both/atc_qwen35_layer3_gated_attn_ctx1024/inst.om",
+      "sha256": "ccbd4eecf83cc9995cf0e5c9805d5bd0128fb0bd12e0c4b6c05739926c306359",
+      "tmp_buf_size": 2750464
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer04/atc_qwen35_layer4_dnet_fused/inst.om",
+      "sha256": "f66d6c724304fdeb8e9cd3fce570ecaf86eb879e5db43e41517201dee117326e",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer05/atc_qwen35_layer5_dnet_fused/inst.om",
+      "sha256": "7332b78d817f3604edc08349eb94a2251214d60c5f918e7e60618f969f078abf",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer06/atc_qwen35_layer6_dnet_fused/inst.om",
+      "sha256": "100edff7803c23ed828509f65feb7fe00df6358d7b73afb9f4319dbf6feab581",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18751963,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 464,
+        "scheduler_tail_bytes": 472,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93440,
+      "kind": "attn",
+      "parameter_bytes": 18622672,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer07/both/atc_qwen35_layer7_gated_attn_ctx1024/inst.om",
+      "sha256": "ed7306c0c98f076e55b3a697309fc307b7a58d498e9b3166ff3f1a1da0e8b3d9",
+      "tmp_buf_size": 2750464
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer08/atc_qwen35_layer8_dnet_fused/inst.om",
+      "sha256": "d44958848133de0cf839b3caae278c4aec817f25b769290eec2ed02592fc765b",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer09/atc_qwen35_layer9_dnet_fused/inst.om",
+      "sha256": "046d9dd0cf29e2d65af5650987399687d47e89a757926c16296d4fe6f4ab194a",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer10/atc_qwen35_layer10_dnet_fused/inst.om",
+      "sha256": "4dc199fc8fcc1fc8d75e61dcea0bd019c81c514ea911ba1253498b2d069f2031",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18752347,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 480,
+        "scheduler_tail_bytes": 488,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93440,
+      "kind": "attn",
+      "parameter_bytes": 18623056,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer11/both/atc_qwen35_layer11_gated_attn_ctx1024/inst.om",
+      "sha256": "a98745c31b70dc8ca9ccf9ee1f9c79a7e2791f97f0b76ddb07df60195f7b754e",
+      "tmp_buf_size": 2750464
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer12/atc_qwen35_layer12_dnet_fused/inst.om",
+      "sha256": "3ec93aa1b85a3b1ef8224edbce1becbfab602ec1c82128590ce04ba773c5899c",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer13/atc_qwen35_layer13_dnet_fused/inst.om",
+      "sha256": "1e47e388775cef7c581320e60a68220cd3d5cb4086a95afc20fa9fefd3af46e9",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer14/atc_qwen35_layer14_dnet_fused/inst.om",
+      "sha256": "7288b5930f7e70f827b5ca5561e00e2f7b28640fbe5a42844156194e5e4f6679",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18752155,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 448,
+        "scheduler_tail_bytes": 456,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93440,
+      "kind": "attn",
+      "parameter_bytes": 18622864,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer15/both/atc_qwen35_layer15_gated_attn_ctx1024/inst.om",
+      "sha256": "862575d336493c52fae3192da0b03b59720289182236c03bd01e93d50bba806a",
+      "tmp_buf_size": 2750464
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer16/atc_qwen35_layer16_dnet_fused/inst.om",
+      "sha256": "b6025ed0bfd33eff236b949677844182a6e2fa28d0569b0f4af3e785577be9de",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer17/atc_qwen35_layer17_dnet_fused/inst.om",
+      "sha256": "3515ae405755f433b8f75906f2bd3ef280112706595888faf4fa01df30849be3",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer18/atc_qwen35_layer18_dnet_fused/inst.om",
+      "sha256": "e2ad593c42db2540c43fe53436ac1e37260f63f875d37805e3bf3163b3ad18d7",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18752539,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 464,
+        "scheduler_tail_bytes": 472,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93440,
+      "kind": "attn",
+      "parameter_bytes": 18623248,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer19/both/atc_qwen35_layer19_gated_attn_ctx1024/inst.om",
+      "sha256": "5ab5573babe120f77b4c3a0e8ef5ca412d0e4cf0b74e23ed977a76fce3b1fe77",
+      "tmp_buf_size": 2750464
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer20/atc_qwen35_layer20_dnet_fused/inst.om",
+      "sha256": "61d5d2c20c12591acd72d91e94da9e26668d8c61e373902692304dbd93067319",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer21/atc_qwen35_layer21_dnet_fused/inst.om",
+      "sha256": "6c76d0c32878ac3e7b40f3ccdd8529729e0ac63e4d227383be80a253155a9e87",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 22436794,
+      "expected": {
+        "branches": 197,
+        "direct_heap_dld_seeds": 15,
+        "direct_heap_dld_sites": 15,
+        "param_reads": 183,
+        "param_table_entries": 117,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 384,
+        "scheduler_tail_bytes": 392,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 21,
+        "trimmed_branches": 194
+      },
+      "instruction_bytes": 126336,
+      "kind": "dnet",
+      "parameter_bytes": 22257888,
+      "path": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer22/atc_qwen35_layer22_dnet_fused/inst.om",
+      "sha256": "83328f28cffd8665ea940bb9a325d4d95836fdc9383e842b8731079509d203c6",
+      "tmp_buf_size": 1966080
+    },
+    {
+      "bytes": 18752603,
+      "expected": {
+        "branches": 138,
+        "direct_heap_dld_seeds": 2,
+        "direct_heap_dld_sites": 2,
+        "param_reads": 129,
+        "param_table_entries": 94,
+        "scheduler_escape_branches": 2,
+        "scheduler_output_bytes_removed": 368,
+        "scheduler_tail_bytes": 376,
+        "taskinfo_preloads": 1,
+        "taskinfo_reads": 33,
+        "trimmed_branches": 135
+      },
+      "instruction_bytes": 93312,
+      "kind": "attn",
+      "parameter_bytes": 18623440,
+      "path": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer23/both/atc_qwen35_layer23_gated_attn_ctx1024/inst.om",
+      "sha256": "af04b0a5888a2cb722e49e2ae144fd891f7c9ceb8748efc98f15012ed6939cac",
+      "tmp_buf_size": 2750464
+    }
+  ],
+  "model_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "output": {
+    "bytes": 516381232,
+    "manifest": "<source-workspace>/scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_packed.om.manifest.json",
+    "om": "<source-workspace>/scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_packed.om",
+    "sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23"
+  },
+  "packed_dnet_states": {
+    "attention_accesses": [
+      {
+        "access": "dld",
+        "attn_ordinal": 0,
+        "leaf": 3,
+        "relative_byte_offset": 0,
+        "role": "k_cache",
+        "word": 53593
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 0,
+        "leaf": 3,
+        "relative_byte_offset": 0,
+        "role": "v_cache",
+        "word": 53686
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 1,
+        "leaf": 7,
+        "relative_byte_offset": 1047552,
+        "role": "k_cache",
+        "word": 112647
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 1,
+        "leaf": 7,
+        "relative_byte_offset": 1047552,
+        "role": "v_cache",
+        "word": 112740
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 2,
+        "leaf": 11,
+        "relative_byte_offset": 2095104,
+        "role": "k_cache",
+        "word": 171701
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 2,
+        "leaf": 11,
+        "relative_byte_offset": 2095104,
+        "role": "v_cache",
+        "word": 171794
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 3,
+        "leaf": 15,
+        "relative_byte_offset": 3142656,
+        "role": "k_cache",
+        "word": 230761
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 3,
+        "leaf": 15,
+        "relative_byte_offset": 3142656,
+        "role": "v_cache",
+        "word": 230854
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 4,
+        "leaf": 19,
+        "relative_byte_offset": 4190208,
+        "role": "k_cache",
+        "word": 289815
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 4,
+        "leaf": 19,
+        "relative_byte_offset": 4190208,
+        "role": "v_cache",
+        "word": 289908
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 5,
+        "leaf": 23,
+        "relative_byte_offset": 5237760,
+        "role": "k_cache",
+        "word": 348867
+      },
+      {
+        "access": "dld",
+        "attn_ordinal": 5,
+        "leaf": 23,
+        "relative_byte_offset": 5237760,
+        "role": "v_cache",
+        "word": 348960
+      }
+    ],
+    "attention_inputs_packed": true,
+    "attention_owners": 6,
+    "deltanet_owners": 18,
+    "descriptor_contracts": {
+      "S_all": {
+        "dims": [
+          1,
+          288,
+          128,
+          128
+        ],
+        "dtype": 0,
+        "size": 18874368,
+        "stride": 512
+      },
+      "S_new_all": {
+        "dims": [
+          1,
+          288,
+          128,
+          128
+        ],
+        "dtype": 0,
+        "size": 18874368,
+        "stride": 512
+      },
+      "attention_mask": {
+        "dims": [
+          1,
+          1,
+          1,
+          1024
+        ],
+        "dtype": 0,
+        "size": 4096,
+        "stride": 4096
+      },
+      "conv_new_all": {
+        "dims": [
+          1,
+          6144,
+          1,
+          54
+        ],
+        "dtype": 0,
+        "size": 1376256,
+        "stride": 224
+      },
+      "conv_state_all": {
+        "dims": [
+          1,
+          6144,
+          1,
+          54
+        ],
+        "dtype": 0,
+        "size": 1376256,
+        "stride": 224
+      },
+      "k_cache_all": {
+        "dims": [
+          1,
+          12,
+          1023,
+          256
+        ],
+        "dtype": 1,
+        "size": 6285312,
+        "stride": 512
+      },
+      "rope_cos": {
+        "dims": [
+          1,
+          1,
+          1,
+          64
+        ],
+        "dtype": 0,
+        "size": 256,
+        "stride": 256
+      },
+      "rope_sin": {
+        "dims": [
+          1,
+          1,
+          1,
+          64
+        ],
+        "dtype": 0,
+        "size": 256,
+        "stride": 256
+      },
+      "v_cache_all": {
+        "dims": [
+          1,
+          12,
+          1023,
+          256
+        ],
+        "dtype": 1,
+        "size": 6285312,
+        "stride": 512
+      }
+    },
+    "donor_om": "<source-workspace>/scratchpad/qwen35/merged/n24/atc_qwen35_merged24/inst.om",
+    "donor_om_sha256": "50360d9e2c3541a53fbe0a43691634e337e2186dd85c6d95ffeeaf174f6836eb",
+    "donor_tmp_buf_size": 37244928,
+    "source_manifest": "<source-workspace>/scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_shared_hidden.om.manifest.json",
+    "source_om_sha256": "f1e596121520bb8a63571dd7910d0604aae85e03e3f11cf80773580df2652b73",
+    "state_accesses": [
+      {
+        "access": "dld",
+        "dnet_ordinal": 0,
+        "leaf": 0,
+        "relative_byte_offset": 0,
+        "role": "conv",
+        "word": 2745
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 0,
+        "leaf": 0,
+        "relative_byte_offset": 0,
+        "role": "state",
+        "word": 8767
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 1,
+        "leaf": 1,
+        "relative_byte_offset": 12,
+        "role": "conv",
+        "word": 18537
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 1,
+        "leaf": 1,
+        "relative_byte_offset": 1048576,
+        "role": "state",
+        "word": 24559
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 2,
+        "leaf": 2,
+        "relative_byte_offset": 24,
+        "role": "conv",
+        "word": 34329
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 2,
+        "leaf": 2,
+        "relative_byte_offset": 2097152,
+        "role": "state",
+        "word": 40351
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 3,
+        "leaf": 4,
+        "relative_byte_offset": 36,
+        "role": "conv",
+        "word": 61801
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 3,
+        "leaf": 4,
+        "relative_byte_offset": 3145728,
+        "role": "state",
+        "word": 67823
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 4,
+        "leaf": 5,
+        "relative_byte_offset": 48,
+        "role": "conv",
+        "word": 77593
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 4,
+        "leaf": 5,
+        "relative_byte_offset": 4194304,
+        "role": "state",
+        "word": 83615
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 5,
+        "leaf": 6,
+        "relative_byte_offset": 60,
+        "role": "conv",
+        "word": 93385
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 5,
+        "leaf": 6,
+        "relative_byte_offset": 5242880,
+        "role": "state",
+        "word": 99407
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 6,
+        "leaf": 8,
+        "relative_byte_offset": 72,
+        "role": "conv",
+        "word": 120857
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 6,
+        "leaf": 8,
+        "relative_byte_offset": 6291456,
+        "role": "state",
+        "word": 126879
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 7,
+        "leaf": 9,
+        "relative_byte_offset": 84,
+        "role": "conv",
+        "word": 136649
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 7,
+        "leaf": 9,
+        "relative_byte_offset": 7340032,
+        "role": "state",
+        "word": 142671
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 8,
+        "leaf": 10,
+        "relative_byte_offset": 96,
+        "role": "conv",
+        "word": 152441
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 8,
+        "leaf": 10,
+        "relative_byte_offset": 8388608,
+        "role": "state",
+        "word": 158463
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 9,
+        "leaf": 12,
+        "relative_byte_offset": 108,
+        "role": "conv",
+        "word": 179913
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 9,
+        "leaf": 12,
+        "relative_byte_offset": 9437184,
+        "role": "state",
+        "word": 185935
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 10,
+        "leaf": 13,
+        "relative_byte_offset": 120,
+        "role": "conv",
+        "word": 195705
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 10,
+        "leaf": 13,
+        "relative_byte_offset": 10485760,
+        "role": "state",
+        "word": 201727
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 11,
+        "leaf": 14,
+        "relative_byte_offset": 132,
+        "role": "conv",
+        "word": 211497
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 11,
+        "leaf": 14,
+        "relative_byte_offset": 11534336,
+        "role": "state",
+        "word": 217519
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 12,
+        "leaf": 16,
+        "relative_byte_offset": 144,
+        "role": "conv",
+        "word": 238969
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 12,
+        "leaf": 16,
+        "relative_byte_offset": 12582912,
+        "role": "state",
+        "word": 244991
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 13,
+        "leaf": 17,
+        "relative_byte_offset": 156,
+        "role": "conv",
+        "word": 254761
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 13,
+        "leaf": 17,
+        "relative_byte_offset": 13631488,
+        "role": "state",
+        "word": 260783
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 14,
+        "leaf": 18,
+        "relative_byte_offset": 168,
+        "role": "conv",
+        "word": 270553
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 14,
+        "leaf": 18,
+        "relative_byte_offset": 14680064,
+        "role": "state",
+        "word": 276575
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 15,
+        "leaf": 20,
+        "relative_byte_offset": 180,
+        "role": "conv",
+        "word": 298025
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 15,
+        "leaf": 20,
+        "relative_byte_offset": 15728640,
+        "role": "state",
+        "word": 304047
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 16,
+        "leaf": 21,
+        "relative_byte_offset": 192,
+        "role": "conv",
+        "word": 313817
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 16,
+        "leaf": 21,
+        "relative_byte_offset": 16777216,
+        "role": "state",
+        "word": 319839
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 17,
+        "leaf": 22,
+        "relative_byte_offset": 204,
+        "role": "conv",
+        "word": 329609
+      },
+      {
+        "access": "dld",
+        "dnet_ordinal": 17,
+        "leaf": 22,
+        "relative_byte_offset": 17825792,
+        "role": "state",
+        "word": 335631
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 0,
+        "leaf": 0,
+        "relative_byte_offset": 0,
+        "role": "conv",
+        "word": 3019
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 0,
+        "leaf": 0,
+        "relative_byte_offset": 0,
+        "role": "state",
+        "word": 11308
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 1,
+        "leaf": 1,
+        "relative_byte_offset": 12,
+        "role": "conv",
+        "word": 18811
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 1,
+        "leaf": 1,
+        "relative_byte_offset": 1048576,
+        "role": "state",
+        "word": 27100
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 2,
+        "leaf": 2,
+        "relative_byte_offset": 24,
+        "role": "conv",
+        "word": 34603
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 2,
+        "leaf": 2,
+        "relative_byte_offset": 2097152,
+        "role": "state",
+        "word": 42892
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 3,
+        "leaf": 4,
+        "relative_byte_offset": 36,
+        "role": "conv",
+        "word": 62075
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 3,
+        "leaf": 4,
+        "relative_byte_offset": 3145728,
+        "role": "state",
+        "word": 70364
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 4,
+        "leaf": 5,
+        "relative_byte_offset": 48,
+        "role": "conv",
+        "word": 77867
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 4,
+        "leaf": 5,
+        "relative_byte_offset": 4194304,
+        "role": "state",
+        "word": 86156
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 5,
+        "leaf": 6,
+        "relative_byte_offset": 60,
+        "role": "conv",
+        "word": 93659
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 5,
+        "leaf": 6,
+        "relative_byte_offset": 5242880,
+        "role": "state",
+        "word": 101948
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 6,
+        "leaf": 8,
+        "relative_byte_offset": 72,
+        "role": "conv",
+        "word": 121131
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 6,
+        "leaf": 8,
+        "relative_byte_offset": 6291456,
+        "role": "state",
+        "word": 129420
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 7,
+        "leaf": 9,
+        "relative_byte_offset": 84,
+        "role": "conv",
+        "word": 136923
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 7,
+        "leaf": 9,
+        "relative_byte_offset": 7340032,
+        "role": "state",
+        "word": 145212
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 8,
+        "leaf": 10,
+        "relative_byte_offset": 96,
+        "role": "conv",
+        "word": 152715
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 8,
+        "leaf": 10,
+        "relative_byte_offset": 8388608,
+        "role": "state",
+        "word": 161004
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 9,
+        "leaf": 12,
+        "relative_byte_offset": 108,
+        "role": "conv",
+        "word": 180187
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 9,
+        "leaf": 12,
+        "relative_byte_offset": 9437184,
+        "role": "state",
+        "word": 188476
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 10,
+        "leaf": 13,
+        "relative_byte_offset": 120,
+        "role": "conv",
+        "word": 195979
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 10,
+        "leaf": 13,
+        "relative_byte_offset": 10485760,
+        "role": "state",
+        "word": 204268
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 11,
+        "leaf": 14,
+        "relative_byte_offset": 132,
+        "role": "conv",
+        "word": 211771
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 11,
+        "leaf": 14,
+        "relative_byte_offset": 11534336,
+        "role": "state",
+        "word": 220060
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 12,
+        "leaf": 16,
+        "relative_byte_offset": 144,
+        "role": "conv",
+        "word": 239243
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 12,
+        "leaf": 16,
+        "relative_byte_offset": 12582912,
+        "role": "state",
+        "word": 247532
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 13,
+        "leaf": 17,
+        "relative_byte_offset": 156,
+        "role": "conv",
+        "word": 255035
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 13,
+        "leaf": 17,
+        "relative_byte_offset": 13631488,
+        "role": "state",
+        "word": 263324
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 14,
+        "leaf": 18,
+        "relative_byte_offset": 168,
+        "role": "conv",
+        "word": 270827
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 14,
+        "leaf": 18,
+        "relative_byte_offset": 14680064,
+        "role": "state",
+        "word": 279116
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 15,
+        "leaf": 20,
+        "relative_byte_offset": 180,
+        "role": "conv",
+        "word": 298299
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 15,
+        "leaf": 20,
+        "relative_byte_offset": 15728640,
+        "role": "state",
+        "word": 306588
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 16,
+        "leaf": 21,
+        "relative_byte_offset": 192,
+        "role": "conv",
+        "word": 314091
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 16,
+        "leaf": 21,
+        "relative_byte_offset": 16777216,
+        "role": "state",
+        "word": 322380
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 17,
+        "leaf": 22,
+        "relative_byte_offset": 204,
+        "role": "conv",
+        "word": 329883
+      },
+      {
+        "access": "dstr",
+        "dnet_ordinal": 17,
+        "leaf": 22,
+        "relative_byte_offset": 17825792,
+        "role": "state",
+        "word": 338172
+      }
+    ],
+    "state_outputs_last": true,
+    "status": "static_pack_complete",
+    "taskinfo_preloads_resized": 24,
+    "taskinfo_reads_rebased": 574
+  },
+  "parameter": {
+    "bytes": 512380128
+  },
+  "production_eligible": false,
+  "qualification": {
+    "board_load_preflight": "fail",
+    "board_numeric": "not_run",
+    "full_24_layer_decode": "not_built",
+    "funcsim_byte_gate": "not_run",
+    "static_link": "pass",
+    "static_preflight": "pass"
+  },
+  "qualified": false,
+  "rewrite": [
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 0,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 21864352,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21864384,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21864416,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21897184,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21929952,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21962720,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 21995488,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22028256,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22061024,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22093792,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22126560,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22159328,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22192096,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 22224864,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 22257632,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 22257888,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 44122240,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44122272,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44122304,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44155072,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44187840,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44220608,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44253376,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44286144,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44318912,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44351680,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44384448,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44417216,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44449984,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 44482752,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 44515520,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 44515776,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 66380128,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66380160,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66380192,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66412960,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66445728,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66478496,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66511264,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66544032,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66576800,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66609568,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66642336,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66675104,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66707872,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 66740640,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 66773408,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 66773664,
+        "parameter_bytes": 18622864,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 85395504,
+            "seed_imm": 18621840,
+            "seed_word": 2830,
+            "site_word": 2869
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 85396016,
+            "seed_imm": 18622352,
+            "seed_word": 5082,
+            "site_word": 5121
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 85396528,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 107260880,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107260912,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107260944,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107293712,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107326480,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107359248,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107392016,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107424784,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107457552,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107490320,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107523088,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107555856,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107588624,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 107621392,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 107654160,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 107654416,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 129518768,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129518800,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129518832,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129551600,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129584368,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129617136,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129649904,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129682672,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129715440,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129748208,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129780976,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129813744,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129846512,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 129879280,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 129912048,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 129912304,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 151776656,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151776688,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151776720,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151809488,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151842256,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151875024,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151907792,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151940560,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 151973328,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 152006096,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 152038864,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 152071632,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 152104400,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 152137168,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 152169936,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 152170192,
+        "parameter_bytes": 18622672,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 170791840,
+            "seed_imm": 18621648,
+            "seed_word": 2830,
+            "site_word": 2869
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 170792352,
+            "seed_imm": 18622160,
+            "seed_word": 5080,
+            "site_word": 5119
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 170792864,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 192657216,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192657248,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192657280,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192690048,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192722816,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192755584,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192788352,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192821120,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192853888,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192886656,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192919424,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192952192,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 192984960,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 193017728,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 193050496,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 193050752,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 214915104,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 214915136,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 214915168,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 214947936,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 214980704,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215013472,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215046240,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215079008,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215111776,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215144544,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215177312,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215210080,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215242848,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 215275616,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 215308384,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 215308640,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 237172992,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237173024,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237173056,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237205824,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237238592,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237271360,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237304128,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237336896,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237369664,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237402432,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237435200,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237467968,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237500736,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 237533504,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 237566272,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 237566528,
+        "parameter_bytes": 18623056,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 256188560,
+            "seed_imm": 18622032,
+            "seed_word": 2830,
+            "site_word": 2869
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 256189072,
+            "seed_imm": 18622544,
+            "seed_word": 5078,
+            "site_word": 5117
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 256189584,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 278053936,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278053968,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278054000,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278086768,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278119536,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278152304,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278185072,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278217840,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278250608,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278283376,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278316144,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278348912,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278381680,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 278414448,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 278447216,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 278447472,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 300311824,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300311856,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300311888,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300344656,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300377424,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300410192,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300442960,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300475728,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300508496,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300541264,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300574032,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300606800,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300639568,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 300672336,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 300705104,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 300705360,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 322569712,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322569744,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322569776,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322602544,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322635312,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322668080,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322700848,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322733616,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322766384,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322799152,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322831920,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322864688,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322897456,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 322930224,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 322962992,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 322963248,
+        "parameter_bytes": 18622864,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 341585088,
+            "seed_imm": 18621840,
+            "seed_word": 2826,
+            "site_word": 2865
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 341585600,
+            "seed_imm": 18622352,
+            "seed_word": 5076,
+            "site_word": 5115
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 341586112,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 363450464,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363450496,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363450528,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363483296,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363516064,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363548832,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363581600,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363614368,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363647136,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363679904,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363712672,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363745440,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363778208,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 363810976,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 363843744,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 363844000,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 385708352,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385708384,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385708416,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385741184,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385773952,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385806720,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385839488,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385872256,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385905024,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385937792,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 385970560,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 386003328,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 386036096,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 386068864,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 386101632,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 386101888,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 407966240,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 407966272,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 407966304,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 407999072,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408031840,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408064608,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408097376,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408130144,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408162912,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408195680,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408228448,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408261216,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408293984,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 408326752,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 408359520,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 408359776,
+        "parameter_bytes": 18623248,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 426982000,
+            "seed_imm": 18622224,
+            "seed_word": 2826,
+            "site_word": 2865
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 426982512,
+            "seed_imm": 18622736,
+            "seed_word": 5078,
+            "site_word": 5117
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 426983024,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 448847376,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448847408,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448847440,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448880208,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448912976,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448945744,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 448978512,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449011280,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449044048,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449076816,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449109584,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449142352,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449175120,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 449207888,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 449240656,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 449240912,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 471105264,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471105296,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471105328,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471138096,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471170864,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471203632,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471236400,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471269168,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471301936,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471334704,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471367472,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471400240,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471433008,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 471465776,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 471498544,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 197,
+      "direct_heap_dld": {
+        "distinct_seeds": 15,
+        "parameter_base": 471498800,
+        "parameter_bytes": 22257888,
+        "sites": 15,
+        "trace": [
+          {
+            "register_hops": 4,
+            "relocated_imm": 493363152,
+            "seed_imm": 21864352,
+            "seed_word": 2026,
+            "site_word": 2092
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493363184,
+            "seed_imm": 21864384,
+            "seed_word": 2406,
+            "site_word": 2472
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493363216,
+            "seed_imm": 21864416,
+            "seed_word": 3314,
+            "site_word": 3380
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493395984,
+            "seed_imm": 21897184,
+            "seed_word": 3411,
+            "site_word": 3477
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493428752,
+            "seed_imm": 21929952,
+            "seed_word": 3603,
+            "site_word": 3669
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493461520,
+            "seed_imm": 21962720,
+            "seed_word": 3795,
+            "site_word": 3861
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493494288,
+            "seed_imm": 21995488,
+            "seed_word": 5609,
+            "site_word": 5675
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493527056,
+            "seed_imm": 22028256,
+            "seed_word": 5706,
+            "site_word": 5772
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493559824,
+            "seed_imm": 22061024,
+            "seed_word": 5898,
+            "site_word": 5964
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493592592,
+            "seed_imm": 22093792,
+            "seed_word": 6090,
+            "site_word": 6156
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493625360,
+            "seed_imm": 22126560,
+            "seed_word": 7890,
+            "site_word": 7956
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493658128,
+            "seed_imm": 22159328,
+            "seed_word": 7987,
+            "site_word": 8053
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493690896,
+            "seed_imm": 22192096,
+            "seed_word": 8179,
+            "site_word": 8245
+          },
+          {
+            "register_hops": 4,
+            "relocated_imm": 493723664,
+            "seed_imm": 22224864,
+            "seed_word": 8371,
+            "site_word": 8437
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 493756432,
+            "seed_imm": 22257632,
+            "seed_word": 13351,
+            "site_word": 13390
+          }
+        ]
+      },
+      "end_count": 0,
+      "param_reads": 183,
+      "param_table_entries": 117,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 21
+    },
+    {
+      "branches": 138,
+      "direct_heap_dld": {
+        "distinct_seeds": 2,
+        "parameter_base": 493756688,
+        "parameter_bytes": 18623440,
+        "sites": 2,
+        "trace": [
+          {
+            "register_hops": 1,
+            "relocated_imm": 512379104,
+            "seed_imm": 18622416,
+            "seed_word": 2826,
+            "site_word": 2865
+          },
+          {
+            "register_hops": 1,
+            "relocated_imm": 512379616,
+            "seed_imm": 18622928,
+            "seed_word": 5074,
+            "site_word": 5113
+          }
+        ]
+      },
+      "end_count": 1,
+      "param_reads": 129,
+      "param_table_entries": 94,
+      "pipe_drain": null,
+      "scheduler_escape_branches": 0,
+      "scheduler_output_bytes_removed": 0,
+      "scheduler_tail_bytes": 0,
+      "taskinfo_preloads": 1,
+      "taskinfo_reads": 33
+    }
+  ],
+  "schema": "pico.qwen35.decode_prefix_fp32_link.v1",
+  "shared_public_hidden": {
+    "dstr_dld_arena_changed": false,
+    "final_hidden_output_slot_after": 54,
+    "final_hidden_output_slot_before": 77,
+    "final_hidden_taskinfo_slot_after": 121,
+    "input_hidden_slots_aliased": [
+      3,
+      6,
+      9,
+      15,
+      18,
+      21,
+      24,
+      30,
+      33,
+      36,
+      39,
+      45,
+      48,
+      51,
+      54,
+      60,
+      63,
+      66,
+      69,
+      75,
+      78,
+      81,
+      84
+    ],
+    "instruction_bytes_unchanged": 2834560,
+    "output_hidden_slots_aliased": [
+      2,
+      5,
+      8,
+      12,
+      15,
+      18,
+      21,
+      25,
+      28,
+      31,
+      34,
+      38,
+      41,
+      44,
+      47,
+      51,
+      54,
+      57,
+      60,
+      64,
+      67,
+      70,
+      73
+    ],
+    "policy": "all intermediate direct-public hidden DSTR/DLD sites reuse final hidden output TaskInfo slot",
+    "producer_contract": "direct Vector DSTR + complete drain epilogue preserved byte-for-byte",
+    "source_manifest": "<source-workspace>/scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_full_epilogue_linked.om.manifest.json",
+    "source_manifest_sha256": "49c34f0b1f899927ea65da42e697c70d1ab0087bd5c469837b005262f357393b",
+    "source_om": "<source-workspace>/scratchpad/qwen35/shipping_no_round/attn_dense_w1_full24/attn_dense_w1_full_epilogue_linked.om",
+    "source_om_sha256": "4a6d5e85fe4db58712b652cfbdd7f1ef93559d26fa3d1ff8bb2beeeead15c3f4",
+    "status": "static_alias_complete",
+    "taskinfo_after": 122,
+    "taskinfo_before": 168,
+    "taskinfo_preloads_resized": 24,
+    "taskinfo_reads_rebased": 566,
+    "tmp_buf_size_unchanged": 2750464
+  },
+  "status": "static_link_complete",
+  "tmp_buf_size": 2750464,
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "67a117e14f8cba8225db7db7bc495d3aef4abee96d3941692bdcabe08294de79",
+    "replacement_count": 30,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

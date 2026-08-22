@@ -1,0 +1,485 @@
+{
+  "acceptance": {
+    "all_outputs_byte_exact": true,
+    "outputs": 21,
+    "seams": 23
+  },
+  "drift_root": "<source-workspace>/scratchpad/qwen35/selffed_p2_v2",
+  "leaves": [
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/image_full24/layer00_image.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer01/atc_qwen35_layer1_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer02/atc_qwen35_layer2_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer03/both/atc_qwen35_layer3_gated_attn_ctx1024/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer04/atc_qwen35_layer4_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer05/atc_qwen35_layer5_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer06/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer07/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer08/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer09/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer10/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer11/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer12/atc_qwen35_layer12_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer13/atc_qwen35_layer13_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer14/atc_qwen35_layer14_dnet_fused/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer15/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer16/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer17/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer18/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer19/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer20/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer21/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer22/inst.om",
+    "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer23/inst.om"
+  ],
+  "linked_om": "<source-workspace>/scratchpad/qwen35/v0.2.1/image_full24/image_packed.om",
+  "linked_om_sha256": "449704fe975f52fd8889036193811a723400f1ba7eaf89e34f5de19e46297101",
+  "manifest": "<source-workspace>/scratchpad/qwen35/v0.2.1/image_full24/image_packed.om.manifest.json",
+  "manifest_sha256": "d04770597877e5ad1fc3783415fc75e2fc3875336cfb5e3d9ec03e00d6951aed",
+  "model_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "pass": true,
+  "position": 0,
+  "production_eligible": false,
+  "qualification_scope": "local_funcsim_byte_equivalence_only",
+  "qualified": false,
+  "report": "<source-workspace>/scratchpad/qwen35/v0.2.1/image_full24/funcsim_gate_pos0.json",
+  "schema": "pico.qwen35.decode_prefix_fp32_funcsim_gate.v1",
+  "status": "pass",
+  "tensors": [
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "b6a92cbb9dfda2763f7e77f8442675777a1bb7e40f46b57d614b9236c9993883",
+      "name": "L3_k_prerope",
+      "reference_sha256": "b6a92cbb9dfda2763f7e77f8442675777a1bb7e40f46b57d614b9236c9993883",
+      "slot": 0
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "d617be6c7e90a0517b5034dd86ca5824aef0897c28ccb99e2e0c7e1acd2183dc",
+      "name": "L3_v_cur",
+      "reference_sha256": "d617be6c7e90a0517b5034dd86ca5824aef0897c28ccb99e2e0c7e1acd2183dc",
+      "slot": 1
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "52d381e34b12e42bb7f22d29a3e68ae15c40981e026b36507f0dbd2bcfbb35b4",
+      "name": "L3_k_cur",
+      "reference_sha256": "52d381e34b12e42bb7f22d29a3e68ae15c40981e026b36507f0dbd2bcfbb35b4",
+      "slot": 2
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "ffccd60f0a7f7b2ae4d8907150e5e73551c2c0a489b0f66718e404d0038458a2",
+      "name": "L7_k_prerope",
+      "reference_sha256": "ffccd60f0a7f7b2ae4d8907150e5e73551c2c0a489b0f66718e404d0038458a2",
+      "slot": 3
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "bcc464fa39b9c1f3e63f4007d3ae8d1f2100489a22b052c5249222c614798606",
+      "name": "L7_v_cur",
+      "reference_sha256": "bcc464fa39b9c1f3e63f4007d3ae8d1f2100489a22b052c5249222c614798606",
+      "slot": 4
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "bcf8802402857a9c1a884ffec06f9221fcd00953a2309cc9e24b61b0ee7bd1df",
+      "name": "L7_k_cur",
+      "reference_sha256": "bcf8802402857a9c1a884ffec06f9221fcd00953a2309cc9e24b61b0ee7bd1df",
+      "slot": 5
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "48f4d6d56aa6811a7b68fe62512124edb8787f53547434b30a2dfe0571b9d118",
+      "name": "L11_k_prerope",
+      "reference_sha256": "48f4d6d56aa6811a7b68fe62512124edb8787f53547434b30a2dfe0571b9d118",
+      "slot": 6
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "2c62ab0e827f471f4a5d7f11534060fb639025cd3ee4f71a203c9efe2f1d8a43",
+      "name": "L11_v_cur",
+      "reference_sha256": "2c62ab0e827f471f4a5d7f11534060fb639025cd3ee4f71a203c9efe2f1d8a43",
+      "slot": 7
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "8ef18af2e0a1c84998d379d6ccaf5f382da16ce48dc55b53a04ef1654f72383e",
+      "name": "L11_k_cur",
+      "reference_sha256": "8ef18af2e0a1c84998d379d6ccaf5f382da16ce48dc55b53a04ef1654f72383e",
+      "slot": 8
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0000000000000002,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "7fe5c4986ac57036b36b30571ce7e584460a85b1b05c4bcee9b25cadddfce4a0",
+      "name": "L15_k_prerope",
+      "reference_sha256": "7fe5c4986ac57036b36b30571ce7e584460a85b1b05c4bcee9b25cadddfce4a0",
+      "slot": 9
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "7dca486f520d032b58c982bd6fb6a2caca24a27f0fad0080de6f1214687d8a27",
+      "name": "L15_v_cur",
+      "reference_sha256": "7dca486f520d032b58c982bd6fb6a2caca24a27f0fad0080de6f1214687d8a27",
+      "slot": 10
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0000000000000002,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "f6896a3949d8b1fe3fdab9a5f466f182d460ba4cff599175f6cdfde69d0dc402",
+      "name": "L15_k_cur",
+      "reference_sha256": "f6896a3949d8b1fe3fdab9a5f466f182d460ba4cff599175f6cdfde69d0dc402",
+      "slot": 11
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "ca912f393899014857de9e875cc5b060cb237e49a483734d57701289796cbfab",
+      "name": "L19_k_prerope",
+      "reference_sha256": "ca912f393899014857de9e875cc5b060cb237e49a483734d57701289796cbfab",
+      "slot": 12
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "51e64655bd09ca72f823ef222e8971a35b789856f1fa6a83db9d4f734230f59a",
+      "name": "L19_v_cur",
+      "reference_sha256": "51e64655bd09ca72f823ef222e8971a35b789856f1fa6a83db9d4f734230f59a",
+      "slot": 13
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "9bf9396cd78954fdad1b6fdacef50f41fbb2707a274b29b01098391c12888de3",
+      "name": "L19_k_cur",
+      "reference_sha256": "9bf9396cd78954fdad1b6fdacef50f41fbb2707a274b29b01098391c12888de3",
+      "slot": 14
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "74de830cce145fba827b73e1e65b35dcd26638a334c483b0669c40415a40af85",
+      "name": "L23_k_prerope",
+      "reference_sha256": "74de830cce145fba827b73e1e65b35dcd26638a334c483b0669c40415a40af85",
+      "slot": 15
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "04a3f254ad27c268e996b7b796988fa24959cfc50b127b23c6e35b7cb4c20ed7",
+      "name": "L23_v_cur",
+      "reference_sha256": "04a3f254ad27c268e996b7b796988fa24959cfc50b127b23c6e35b7cb4c20ed7",
+      "slot": 16
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0,
+      "descriptor": {
+        "dims": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "dtype": 0,
+        "size": 2048,
+        "stride": 1024
+      },
+      "linked_sha256": "b16d97a9d56dc53a1f06cb12b5f32897b31b7b281781fae10e91255a15f9a61b",
+      "name": "L23_k_cur",
+      "reference_sha256": "b16d97a9d56dc53a1f06cb12b5f32897b31b7b281781fae10e91255a15f9a61b",
+      "slot": 17
+    },
+    {
+      "byte_exact": true,
+      "cosine": 0.9999999999999999,
+      "descriptor": {
+        "dims": [
+          1,
+          1024,
+          1,
+          1
+        ],
+        "dtype": 0,
+        "size": 16384,
+        "stride": 16
+      },
+      "linked_sha256": "1b6f2fa60d05fc9629cf503c6a0f9f1b45ce2acd5863c8d4b33fa5002334fd7a",
+      "name": "L23_hidden",
+      "reference_sha256": "1b6f2fa60d05fc9629cf503c6a0f9f1b45ce2acd5863c8d4b33fa5002334fd7a",
+      "slot": 18
+    },
+    {
+      "byte_exact": true,
+      "cosine": 0.9999999999999999,
+      "descriptor": {
+        "dims": [
+          1,
+          6144,
+          1,
+          54
+        ],
+        "dtype": 0,
+        "size": 1376256,
+        "stride": 224
+      },
+      "linked_sha256": "94c44ff06b21e62cd030af321cf57168d9263b7de1d0fed99fca9609075dc3f1",
+      "name": "conv_new_all",
+      "reference_sha256": "94c44ff06b21e62cd030af321cf57168d9263b7de1d0fed99fca9609075dc3f1",
+      "slot": 19
+    },
+    {
+      "byte_exact": true,
+      "cosine": 1.0000000000000002,
+      "descriptor": {
+        "dims": [
+          1,
+          288,
+          128,
+          128
+        ],
+        "dtype": 0,
+        "size": 18874368,
+        "stride": 512
+      },
+      "linked_sha256": "9513399df71f193a2d387264bb657419b2d8c8473d039cba0b00ecb7962ae48e",
+      "name": "S_new_all",
+      "reference_sha256": "9513399df71f193a2d387264bb657419b2d8c8473d039cba0b00ecb7962ae48e",
+      "slot": 20
+    }
+  ],
+  "work": "<source-workspace>/scratchpad/qwen35/v0.2.1/image_full24/funcsim_gate_pos0",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "234b93fd3efd74b9c5c571e3232330cb42d8b340e6ce37fbd6709f1ab5f1f08c",
+    "replacement_count": 29,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

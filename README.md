@@ -5,56 +5,56 @@
 Qwen3.5-0.8B compiler enablement and a hash-bound multimodal developer
 release for PICO / SVP_NNN on SS928 (Hi3403).
 
-> Status: **V0.2.0 public developer release**. The payload is runnable on a
+> Status: **V0.2.1 scoped public developer release**. The payload is runnable on a
 > matched SS928 vendor runtime, but `production_eligible=false`; no
 > cross-board throughput or service SLA is claimed.
 
 ## Delivery
 
-V0.2.0 exposes four logical roles backed by three unique physical OM blobs:
+V0.2.1 exposes four logical roles backed by four unique physical OM blobs:
 
 | Logical role | Physical artifact | Notes |
 |---|---|---|
-| Vision prefill | `vision_encoder.om` | Qualified fixed 256×256 path |
-| Text prefill | `prefill.om` | Hard link of `decode.om`; sequential M=1 |
-| Text decode | `decode.om` | 24-layer response-first text core |
+| Vision encoder | `vision_encoder.om` | Developer artifact; production fidelity is outside scope |
+| Image-row prefill | `prefill.om` | Fixed256 image requant handle; sequential M=1 |
+| Text prefill/decode | `decode.om` | Position-0 text requant handle; sequential M=1 |
 | LM head | `lm_head.om` | A16W8 head |
 
 The Release archive also contains the FP16 token embedding table, native
 host-K replay, persistent AArch64 executor, Python runtime, qualified
 fixtures, manifests and qualification records.
 
-## Qualified V0.2.0 result
+## Qualified V0.2.1 result
 
 | Gate | Result |
 |---|---|
-| P1 silicon tokens | `[11751, 13]` |
-| P3 silicon tokens | `[198, 262]` |
-| fixed256 multimodal tokens | `[760, 9084]` |
-| position-0 text outputs | 21/21 byte-exact |
-| LM-head logits | byte-exact |
-| PD export + fresh import | exact on P1/P3/fixed256 |
-| V0.2 vs physical V0.1 | **35.350% paired speedup** |
-| paired total delta | **-74.148 ms/token**, 95% CI `[-75.516, -72.780]` |
-| V0.2 session observation | **135.574 ms/token · 7.376 tok/s** |
+| Packed text/image handles | 21/21 outputs byte-exact to sequential owners |
+| Handle delta | exactly 18 intended read-side parameter bytes |
+| Expanded text corpus | first 17/26; aligned 84/208; exact 5/26 — **HOLD** |
+| Prepared fixed256 vision corpus | first 1/8; aligned 15/64; exact 0/8 — **HOLD** |
+| Context boundaries | 4/5 exact; context 1025 rejects fail-closed |
+| PD export + fresh import | semantic steps and tokens exact on text and vision seams |
+| Reload stability | 20/20 generated sequences exact; 0 runner failures |
+| V0.2 text-only paired result | inherited **35.350%** speedup vs physical V0.1 |
 
-The relative result comes from 12 same-board AB/BA pairs, six each for P1
-and P3. The absolute number is a session observation, not a cross-board SLA.
+The V0.2 text-only relative result came from 12 same-board AB/BA pairs. V0.2.1
+adds no new paired multimodal performance claim; absolute timing remains a
+session observation, not a cross-board SLA.
 
 ## Download and verify
 
 Large model artifacts are GitHub Release assets rather than Git objects:
 
 ```bash
-gh release download v0.2.0 -R GitBubble/pico-qwen3.5
-shasum -a 256 -c pico-qwen3.5-v0.2.0.tar.zst.sha256
-zstd -d --stdout pico-qwen3.5-v0.2.0.tar.zst | tar -xf -
-cd pico-qwen3.5-v0.2.0
+gh release download v0.2.1 -R GitBubble/pico-qwen3.5
+shasum -a 256 -c pico-qwen3.5-v0.2.1.tar.zst.sha256
+zstd -d --stdout pico-qwen3.5-v0.2.1.tar.zst | tar -xf -
+cd pico-qwen3.5-v0.2.1
 shasum -a 256 -c SHA256SUMS
 ```
 
-`prefill.om` and `decode.om` are one hard-linked payload entry. Extract with
-a tar implementation that preserves hard links when possible.
+`prefill.om` and `decode.om` are intentionally distinct. The runtime loads the
+image handle only when prepared vision rows are supplied.
 
 ## Board smoke test
 
@@ -62,7 +62,7 @@ The board must provide `/dev/svp_npu` and matched vendor libraries under
 `/opt/lib/svp_npu` and `/opt/lib`. Vendor libraries are not redistributed.
 
 ```bash
-cd pico-qwen3.5-v0.2.0
+cd pico-qwen3.5-v0.2.1
 python3 runtime/qwen35_four_role_runner.py \
   --bundle runtime_manifest.json \
   --executor bin/pico_persistent_acl_executor.aarch64 \
@@ -84,10 +84,11 @@ final hidden -> lm_head.om -> first generated token
 generated token -> text core -> lm_head.om -> next token
 ```
 
-V0.2 uses a response-first 8-input/21-output ABI. Six attention K/V pairs
+V0.2.1 uses a response-first 8-input/21-output ABI. Six attention K/V pairs
 cross the response pipe; final hidden and packed recurrent state stay
 device-chained. Logical PD separation uses a fail-closed state container of
-roughly 32.8 MB.
+roughly 32.8 MB. The runtime seeds the complete host K/V mirror at physical
+decode/image handle transitions, closing the handle-private cache gap.
 
 ## Source layout
 
@@ -97,8 +98,8 @@ executor/                persistent SVP_ACL executor source
 native/host_k_replay/    exact native host K-cache replay
 qwen35pico/              compiler-enablement helpers
 specs/                   model geometry
-qualification/v0.2.0/    public, path-redacted evidence
-release/v0.2.0/          release metadata and checksums
+qualification/v0.2.1/    public, path-redacted evidence
+release/v0.2.1/          release metadata and checksums
 docs/                    recipe and bilingual release notes
 ```
 
@@ -115,10 +116,13 @@ release; the vendor SDK/DDK remains an external dependency.
 
 ## Boundaries
 
-- Text prefill remains sequential M=1, not wide or chunked prefill.
-- Fixed 256×256 is the only bundled, qualified multimodal resolution.
+- One request at a time on the fixed, hash-bound SS928 software stack.
+- Total scheduled positions must be at most 1024.
+- Text and image-row prefill remain sequential M=1, not wide or chunked prefill.
+- Fixed 256×256 is the only evaluated multimodal geometry.
 - Runtime input is token IDs plus prepared vision rows; raw-image processing,
   tokenizer UI and a serving API are not bundled.
+- The bundled vision encoder is a developer artifact, not a production-fidelity claim.
 - Public qualification JSON retains measurements and hashes while replacing
   local paths, private board addresses and ephemeral work directories. Each
   redacted record carries its original SHA256.

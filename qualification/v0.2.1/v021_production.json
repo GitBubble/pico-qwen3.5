@@ -1,0 +1,2478 @@
+{
+  "acceptance": {
+    "context_1025_fail_closed": true,
+    "context_boundaries_exact": true,
+    "foreign_processes": 0,
+    "repeat_cycles": 20,
+    "repeat_outputs_byte_exact": true,
+    "runner_failures": 0,
+    "text_aligned_token_agreement_at_least": 0.9,
+    "text_exact_sequence_fraction_at_least": 0.75,
+    "text_first_token_agreement_at_least": 0.95,
+    "vision_aligned_token_agreement_at_least": 0.6,
+    "vision_exact_sequence_fraction_at_least": 0.25,
+    "vision_first_token_agreement_at_least": 0.75
+  },
+  "after": {
+    "sha256": "24610e542c83cca4314be76f4b5cd9adc585034521b7f3b62d48f1329d1adca6",
+    "text": " 17:25:26 up 9 min,  0 users,  load average: 3.16, 2.44, 1.30\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 20139511808 38086434816  35% /\n   4370       00:07 bash -c python3 <board-path> --prompt code_064.ids.json --first-layer 0 --output-dir /dev/shm/s32_code064_integrated_l00 --strict-control > /dev/shm/s32_code064_integrated_l00.stdout.json\n   4372       00:07 /usr/bin/python3 <board-path> --repo-root <board-path> --profile <board-path> --live-token-ids <board-path> --embedding <board-path> --start 1 --head <board-path> --head-sha256 fd6675f4aad9d7244471afc637f4964c79a7504b2c73a350985f2d807105330e --allow-native-s32-live --dynamic-native-s32-prompt --bootstrap <board-path> --bootstrap-sha256 fea09d294513839ccab846050193def475859f4352e2cb3fad7c2f8f1dfa4536 --decode <board-path> --decode-sha256 dac2d0ac27cda5375419d5aa89effe52872ccf56001c30a9eea2c327574ee4bd --require-decode-context 16384 --reserved-generation-tokens 2 --resident-attention-kv --resident-boundary-only --uncached-prefill-models --executor <board-path> --output-dir /dev/shm/s32_code064_integrated_l00 --timeout 1800.0 --strict-s1-live-control --native-s32-repair-leaf 0=<board-path> --native-s32-repair-leaf 1=<board-path> --native-s32-repair-leaf 2=<board-path> --native-s32-repair-leaf 3=<board-path> --native-s32-repair-leaf 4=<board-path> --native-s32-repair-leaf 5=<board-path> --native-s32-repair-leaf 6=<board-path> --native-s32-repair-leaf 7=<board-path> --native-s32-repair-leaf 8=<board-path> --native-s32-repair-leaf 9=<board-path> --native-s32-repair-leaf 10=<board-path> --native-s32-repair-leaf 11=<board-path> --native-s32-repair-leaf 12=<board-path> --native-s32-repair-leaf 13=<board-path> --native-s32-repair-leaf 14=<board-path> --native-s32-repair-leaf 15=<board-path> --native-s32-repair-leaf 16=<board-path> --native-s32-repair-leaf 17=<board-path> --native-s32-repair-leaf 18=<board-path> --native-s32-repair-leaf 19=<board-path> --native-s32-repair-leaf 20=<board-path> --native-s32-repair-leaf 21=<board-path> --native-s32-repair-leaf 22=<board-path> --native-s32-repair-leaf 23=<board-path>\n"
+  },
+  "application_artifacts": [
+    {
+      "bytes": 44372,
+      "name": "manifest.json",
+      "sha256": "562f863760fd39945c5a0dd8936e9f332ed1d67b9074044ae88f7c18db1c908d"
+    },
+    {
+      "bytes": 516381232,
+      "name": "prefill.om",
+      "sha256": "449704fe975f52fd8889036193811a723400f1ba7eaf89e34f5de19e46297101"
+    },
+    {
+      "bytes": 516381232,
+      "name": "decode.om",
+      "sha256": "f3035e631170f514f35cd896d3c8d3f9720836fb5c9df9f43de26bbe9581aa91"
+    },
+    {
+      "bytes": 258284419,
+      "name": "lm_head.om",
+      "sha256": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03"
+    },
+    {
+      "bytes": 508559360,
+      "name": "token_embedding.f16.bin",
+      "sha256": "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b"
+    },
+    {
+      "bytes": 12968,
+      "name": "libqwen35_host_k_replay.so",
+      "sha256": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336"
+    },
+    {
+      "bytes": 42731,
+      "name": "qwen35_four_role_runner.py",
+      "sha256": "c707abd01c325ee848f7c6df16bf27c970a1ffea7eb1fa9f343531d9423fdf09"
+    },
+    {
+      "bytes": 65184,
+      "name": "pico_minicpm5_split_board_runner.py",
+      "sha256": "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82"
+    },
+    {
+      "bytes": 13381,
+      "name": "probe_om_execute_latency.py",
+      "sha256": "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f"
+    },
+    {
+      "bytes": 8208,
+      "name": "qwen35_host_k_replay.py",
+      "sha256": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45"
+    },
+    {
+      "bytes": 10455,
+      "name": "qwen35_pd_state.py",
+      "sha256": "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa"
+    },
+    {
+      "bytes": 29416,
+      "name": "pico_persistent_acl_executor.resident.aarch64",
+      "sha256": "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f"
+    },
+    {
+      "bytes": 339280,
+      "name": "libsvp_acl.so",
+      "sha256": "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908"
+    },
+    {
+      "bytes": 5821,
+      "name": "corpus.json",
+      "sha256": "65b21959a6f9987173c95a8ec5e87ce475ea48a87c2234bffe2f18684fe7c0d1"
+    },
+    {
+      "bytes": 325,
+      "name": "raw_p1.json",
+      "sha256": "1303d7a2a5998d0900ea8c4de640ac95319d3affd0efd95aacc38755e9894839"
+    },
+    {
+      "bytes": 322,
+      "name": "raw_p3.json",
+      "sha256": "2452fbe18f21ea5ace29f50a9c2edb73b070d389e11629ccd945bd514b7ef013"
+    },
+    {
+      "bytes": 378,
+      "name": "en_capital_japan.json",
+      "sha256": "7a6df4a1fa54566bdf09214d75393395bbbdbb9fb579f30393b6e63b6337396d"
+    },
+    {
+      "bytes": 372,
+      "name": "en_week.json",
+      "sha256": "5d7bcfa5c754dd319a989191d0639c260d7db23ff480f55f6efa7093f09b00bc"
+    },
+    {
+      "bytes": 328,
+      "name": "en_arithmetic.json",
+      "sha256": "1e7b629a2259bcc96109c4445d61a885a9a3b46c9139c9bebbd803678174450b"
+    },
+    {
+      "bytes": 373,
+      "name": "en_sequence.json",
+      "sha256": "bcc1d95f42436cb01d5b2dc9f3fb23611edb3c142b5a88b411c75dafe076be98"
+    },
+    {
+      "bytes": 354,
+      "name": "en_opposite.json",
+      "sha256": "840166d6d8e82a1b794bc392932b21a4088b02f5abbb6d06533da9caf5d47cf1"
+    },
+    {
+      "bytes": 334,
+      "name": "en_water.json",
+      "sha256": "7becb467468fddb242bb409702063a88eb1ab555a5ea86e947cb67fb8c2af5ac"
+    },
+    {
+      "bytes": 363,
+      "name": "en_planet.json",
+      "sha256": "507b478243f62647ac429d3c640957f64224bae257eeddb605844a98be638499"
+    },
+    {
+      "bytes": 372,
+      "name": "en_color.json",
+      "sha256": "be930dce605c9f23409648274d342d4544d04bf32c38243c949595803773e593"
+    },
+    {
+      "bytes": 370,
+      "name": "zh_capital.json",
+      "sha256": "4e109baea817cceb523c6cb7b7acb3251e1d032e3b4310670158498b4b026b51"
+    },
+    {
+      "bytes": 370,
+      "name": "zh_arithmetic.json",
+      "sha256": "ed400f46c4e371605c836ddfe7590eae5cd5d8947c4ad802dcd4812f3ff16f48"
+    },
+    {
+      "bytes": 407,
+      "name": "zh_week.json",
+      "sha256": "a4c643041120f45ac3240dc6130270cd83eeb3ce5b18c8591bcb22c6208b94e7"
+    },
+    {
+      "bytes": 365,
+      "name": "zh_opposite.json",
+      "sha256": "ba67939219c45ead23c3e115e933fe26e799e15ea663fde00109d574b6d3c91b"
+    },
+    {
+      "bytes": 396,
+      "name": "zh_translate.json",
+      "sha256": "5c360995c96f60bac14d53e306bd9f799e7a165fc34165a28166f0155f13a745"
+    },
+    {
+      "bytes": 381,
+      "name": "zh_poem.json",
+      "sha256": "6811ede183fcac909308efcab6c793337ab98acfd6e42c9f1a9a6ce1059dd795"
+    },
+    {
+      "bytes": 340,
+      "name": "zh_season.json",
+      "sha256": "9aea1083b78484f6dae84fb23591e62e941bafad0feb9d083752065d7e45fd39"
+    },
+    {
+      "bytes": 409,
+      "name": "zh_color.json",
+      "sha256": "ed4dbc0e383748a688df41635a8d9d614c7704bf538992132c104e08ae5f507b"
+    },
+    {
+      "bytes": 408,
+      "name": "code_return.json",
+      "sha256": "60919cb8f2535c894e8cf836d3e3324479b13b3288f7300c222a2d7ca5ffa80d"
+    },
+    {
+      "bytes": 419,
+      "name": "code_list.json",
+      "sha256": "147300d907e5d17b0d4c009a2a690b8edb0079d879f5449a91c8eaaf7e912216"
+    },
+    {
+      "bytes": 380,
+      "name": "code_bool.json",
+      "sha256": "d586a4e9410a2b8c783bab07b6b24d5ac7b8ee8cf4ee0cd15847a42bbe7001a6"
+    },
+    {
+      "bytes": 391,
+      "name": "code_json.json",
+      "sha256": "0c1b80b9281bea63ff32113adae2ad49c247adaa43e827fc25adfc8c03a468ff"
+    },
+    {
+      "bytes": 403,
+      "name": "code_loop.json",
+      "sha256": "ee5479be2b6469ad0285acf567824f5d896b71d695db8b7de3051d3b41427dff"
+    },
+    {
+      "bytes": 366,
+      "name": "mixed_translate.json",
+      "sha256": "086171306cccc0b2baf95b44a8b9200e31d3841f2c23005b791511bf2ce5f772"
+    },
+    {
+      "bytes": 353,
+      "name": "format_csv.json",
+      "sha256": "d01eea264036e55e7cba25fa5488039b7f9ce245f1f469ee8d7d4298d7d9595d"
+    },
+    {
+      "bytes": 390,
+      "name": "short_summary.json",
+      "sha256": "f1f4ef6eab44b29e1b950beaf3999ad209ab0bb9a3f613fbb2c448637ce9a237"
+    },
+    {
+      "bytes": 1606,
+      "name": "vision_00.json",
+      "sha256": "dab458a6a8d9d4653c6b0ea57915a21dc50171a5cf16b07aa139c07cfdb6f94e"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_00.rows.f32.bin",
+      "sha256": "9be4d3eeb48a603a449c3f8b777a0b83581c15d9216affd1eccf567a41d5577f"
+    },
+    {
+      "bytes": 1608,
+      "name": "vision_01.json",
+      "sha256": "ce67aed13878fa8c3159258d33439381c8a156d7c438dc747414d2c809d9ea80"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_01.rows.f32.bin",
+      "sha256": "815500ca997974595a3a5a46096be46a05417a9ea9eaab25c04cdc183994173b"
+    },
+    {
+      "bytes": 1613,
+      "name": "vision_02.json",
+      "sha256": "86a1b9b3667b1c462ebbd1b383c7e369a02833e661a726028d415fd3509d9124"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_02.rows.f32.bin",
+      "sha256": "8b339e3b880c484f039b4b54de98bd22135a26bba0cee6ec82ed5f9e41d04ee1"
+    },
+    {
+      "bytes": 1594,
+      "name": "vision_03.json",
+      "sha256": "fa8e5f80dbfc390dbe57e4ce82041535e8d9e2f60b4d521e90248d63f59d7fd0"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_03.rows.f32.bin",
+      "sha256": "bb78f443571ba1f4e2348094a30149c903e1681dcb1f87369e76dcdbb1be366f"
+    },
+    {
+      "bytes": 1613,
+      "name": "vision_04.json",
+      "sha256": "1330884b732ac7e498c4ea958ac33c663ebe8b2df1e3088e33c99cffbc79466a"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_04.rows.f32.bin",
+      "sha256": "5bd8720a2baac58de21b882ac2dd425c7d12e55e4de95310cbc5b794f8ef2ae2"
+    },
+    {
+      "bytes": 1597,
+      "name": "vision_05.json",
+      "sha256": "b0401fe50181c7ce56047bd773ff2f2575ba86230b8a5fcf6e94c86b9589c34d"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_05.rows.f32.bin",
+      "sha256": "8caf737f27d4db0c35f2e51dd9cc9d00ef3536bc66f4ca112b8212f63e34a203"
+    },
+    {
+      "bytes": 1613,
+      "name": "vision_06.json",
+      "sha256": "b22a30653d37a31567444e7c22d080493371b73a36bc59302d39c3b79f0d1f60"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_06.rows.f32.bin",
+      "sha256": "b8680f561b5e42899dca8ff112aa139aefb82f7c5cc05b27d8afc20d025c6d03"
+    },
+    {
+      "bytes": 1596,
+      "name": "vision_07.json",
+      "sha256": "835e186cf67b4dac4af2d5478fc555f60e62ae20cdf5e170e42f0dd509a406c2"
+    },
+    {
+      "bytes": 262144,
+      "name": "vision_07.rows.f32.bin",
+      "sha256": "5c8825563c9d7464a04bfe9faca517ebde6ee48c1fd3a65d349b5ef67dd7c3ed"
+    },
+    {
+      "bytes": 217,
+      "name": "context_0001.json",
+      "sha256": "dcc0e40019546b38172661c844390b16a733dc76cf8b284477ea6217633c7e90"
+    },
+    {
+      "bytes": 488,
+      "name": "context_0032.json",
+      "sha256": "262a7d6f12cc6b7e941ae970b66e299efcbd54ba00aa401a63c03682e85ebb97"
+    },
+    {
+      "bytes": 1352,
+      "name": "context_0128.json",
+      "sha256": "6ed1e9e3344e7b30dc5bfabc4cad1079cf25580dca2f1869ec60f034bfe10c52"
+    },
+    {
+      "bytes": 4808,
+      "name": "context_0512.json",
+      "sha256": "784dd832a32dba3e194509538de7d45d2eeab55abda78be4490a386160215aa1"
+    },
+    {
+      "bytes": 9416,
+      "name": "context_1024.json",
+      "sha256": "cca529acc4ef9580763825bed58a0e8d9e493ff4573533de4dd3bd5404240cf8"
+    },
+    {
+      "bytes": 9443,
+      "name": "context_1025_guard.json",
+      "sha256": "f8397eb8fc707760a5eb7871a3481580fa0336bc28307a074c1295cbb79d9624"
+    }
+  ],
+  "before": {
+    "sha256": "101166722294b21aa405ea34912c4b122aee8ad93b3761aa8eaa3933831ca00d",
+    "text": " 17:19:24 up 3 min,  0 users,  load average: 2.13, 1.20, 0.50\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 20110823424 38115123200  35% /\n"
+  },
+  "board": "<board-host>",
+  "board_hygiene": {
+    "owned_lock_released": true,
+    "qwen35_gate_touched": false,
+    "remote_stage_removed": true
+  },
+  "board_rebooted_by_gate": false,
+  "bundle_root": "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_modality_four_role_bundle",
+  "cases": [
+    {
+      "aligned_token_agreement": 0.5,
+      "aligned_token_matches": 4,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        1919,
+        2099,
+        4774,
+        264,
+        3160,
+        5072,
+        1593,
+        314
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_00",
+      "name": "vision_00",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        4774,
+        264,
+        32746,
+        11,
+        1623,
+        26931
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_00.json",
+      "report_sha256": "d08360396821afc5cc36c9925254d82163bf88e5be69f6ff0ed8a9d74957062d",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=19 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=18 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=17 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    1919,\n    2099,\n    4774,\n    264,\n    3160,\n    5072,\n    1593,\n    314\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_00.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 8,
+      "aligned_token_total": 8,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        11751,
+        13,
+        198,
+        760,
+        6511,
+        314,
+        9338,
+        369
+      ],
+      "kind": "text",
+      "label": "case_raw_p1",
+      "name": "raw_p1",
+      "positions": 12,
+      "reference_ids": [
+        11751,
+        13,
+        198,
+        760,
+        6511,
+        314,
+        9338,
+        369
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_raw_p1.json",
+      "report_sha256": "008476ba39252a70c5265b8033a67be8854d40e57cf38ae95bc611220da022d1",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=39 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=38 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    11751,\n    13,\n    198,\n    760,\n    6511,\n    314,\n    9338,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"case_raw_p1.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 8,
+      "aligned_token_total": 8,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        198,
+        262,
+        460,
+        264,
+        478,
+        292,
+        271,
+        727
+      ],
+      "kind": "text",
+      "label": "case_raw_p3",
+      "name": "raw_p3",
+      "positions": 13,
+      "reference_ids": [
+        198,
+        262,
+        460,
+        264,
+        478,
+        292,
+        271,
+        727
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_raw_p3.json",
+      "report_sha256": "796dea7ab342fe27b8422798f1b85220d2baf9b68587efc07cd49947380fec13",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=33 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=32 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    198,\n    262,\n    460,\n    264,\n    478,\n    292,\n    271,\n    727\n  ],\n  \"token_match\": null,\n  \"report\": \"case_raw_p3.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 8,
+      "aligned_token_total": 8,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        25358,
+        13,
+        198,
+        760,
+        6511,
+        314,
+        6124,
+        369
+      ],
+      "kind": "text",
+      "label": "case_en_capital_japan",
+      "name": "en_capital_japan",
+      "positions": 12,
+      "reference_ids": [
+        25358,
+        13,
+        198,
+        760,
+        6511,
+        314,
+        6124,
+        369
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_capital_japan.json",
+      "report_sha256": "00fe5ad23326dc6a9e2a554508630aa784602064c22b58146f074f17a95157df",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=31 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=30 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    25358,\n    13,\n    198,\n    760,\n    6511,\n    314,\n    6124,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_capital_japan.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        6796,
+        13,
+        198,
+        760,
+        1834,
+        1238,
+        279,
+        1834
+      ],
+      "kind": "text",
+      "label": "case_en_week",
+      "name": "en_week",
+      "positions": 12,
+      "reference_ids": [
+        264,
+        7348,
+        13,
+        198,
+        760,
+        1834,
+        1238,
+        7348
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_week.json",
+      "report_sha256": "d42a82459c11a204a85a9851f068426e56b6692a344cff41c10a3c6b545e2fd7",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=29 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=53 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    6796,\n    13,\n    198,\n    760,\n    1834,\n    1238,\n    279,\n    1834\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_week.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.375,
+      "aligned_token_matches": 3,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        220,
+        19,
+        198,
+        19,
+        220,
+        19,
+        220,
+        19
+      ],
+      "kind": "text",
+      "label": "case_en_arithmetic",
+      "name": "en_arithmetic",
+      "positions": 12,
+      "reference_ids": [
+        220,
+        19,
+        198,
+        17,
+        478,
+        220,
+        17,
+        283
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_arithmetic.json",
+      "report_sha256": "334b57b9aafa41d2086ede9b7cd70435e208af9443c634b671ae23abd82079c9",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=54 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=57 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    220,\n    19,\n    198,\n    19,\n    220,\n    19,\n    220,\n    19\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_arithmetic.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.875,
+      "aligned_token_matches": 7,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        220,
+        20,
+        11,
+        220,
+        21,
+        11,
+        220,
+        21
+      ],
+      "kind": "text",
+      "label": "case_en_sequence",
+      "name": "en_sequence",
+      "positions": 18,
+      "reference_ids": [
+        220,
+        20,
+        11,
+        220,
+        21,
+        11,
+        220,
+        22
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_sequence.json",
+      "report_sha256": "d32ab82c554934cd87c97f0a2d8288ca05db8f3c444184bd54c63803c5c6d311",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=56 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=61 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    220,\n    20,\n    11,\n    220,\n    21,\n    11,\n    220,\n    21\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_sequence.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        1092,
+        30,
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        760
+      ],
+      "kind": "text",
+      "label": "case_en_opposite",
+      "name": "en_opposite",
+      "positions": 12,
+      "reference_ids": [
+        8981,
+        13,
+        198,
+        32,
+        13,
+        2912,
+        198,
+        33
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_opposite.json",
+      "report_sha256": "36381ab3afb76ba03cbe32ec162e4dcc429361b22aa226d31d850ccd7b0a9b25",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=60 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=59 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    1092,\n    30,\n    271,\n    248068,\n    271,\n    248069,\n    271,\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_opposite.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.25,
+      "aligned_token_matches": 2,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        393,
+        15,
+        61,
+        34521,
+        41868,
+        92,
+        1088,
+        88396
+      ],
+      "kind": "text",
+      "label": "case_en_water",
+      "name": "en_water",
+      "positions": 10,
+      "reference_ids": [
+        393,
+        15,
+        24094,
+        41868,
+        1088,
+        1272,
+        90,
+        34
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_water.json",
+      "report_sha256": "23035366e173a46d2a2a78284accfaae928445554b0f382b8b37a1241af95945",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=58 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=3 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    393,\n    15,\n    61,\n    34521,\n    41868,\n    92,\n    1088,\n    88396\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_water.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.25,
+      "aligned_token_matches": 2,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        279,
+        11247,
+        421,
+        369,
+        279,
+        11247,
+        421,
+        369
+      ],
+      "kind": "text",
+      "label": "case_en_planet",
+      "name": "en_planet",
+      "positions": 11,
+      "reference_ids": [
+        279,
+        8964,
+        13,
+        198,
+        760,
+        7526,
+        11247,
+        369
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_planet.json",
+      "report_sha256": "e751c429c440a08e33c3dd4b81989514a2224e7eda0c54454987587743db9251",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=13 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=45 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    279,\n    11247,\n    421,\n    369,\n    279,\n    11247,\n    421,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_planet.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.875,
+      "aligned_token_matches": 7,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        1669,
+        303,
+        279,
+        7201,
+        314,
+        279,
+        5819,
+        13
+      ],
+      "kind": "text",
+      "label": "case_en_color",
+      "name": "en_color",
+      "positions": 12,
+      "reference_ids": [
+        1669,
+        303,
+        279,
+        7201,
+        314,
+        279,
+        13383,
+        13
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_en_color.json",
+      "report_sha256": "97cccbf376311983dd8d960aaf368fea21f9c381e9bcb4f204e958bd9226be10",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=46 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=47 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    1669,\n    303,\n    279,\n    7201,\n    314,\n    279,\n    5819,\n    13\n  ],\n  \"token_match\": null,\n  \"report\": \"case_en_color.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        98116,
+        3709,
+        98116,
+        95761,
+        108733,
+        101857,
+        110785,
+        10992
+      ],
+      "kind": "text",
+      "label": "case_zh_capital",
+      "name": "zh_capital",
+      "positions": 10,
+      "reference_ids": [
+        101857,
+        97035,
+        10992,
+        198,
+        96328,
+        102357,
+        96878,
+        332
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_capital.json",
+      "report_sha256": "a5f84c0bd91e91af85833eb0ee233d37df606ff852cfd8a742c2601a1bf7d9df",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=62 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=63 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    98116,\n    3709,\n    98116,\n    95761,\n    108733,\n    101857,\n    110785,\n    10992\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_capital.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.25,
+      "aligned_token_matches": 2,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        96125,
+        98179,
+        10992,
+        198,
+        32,
+        13,
+        220,
+        16
+      ],
+      "kind": "text",
+      "label": "case_zh_arithmetic",
+      "name": "zh_arithmetic",
+      "positions": 10,
+      "reference_ids": [
+        137945,
+        98179,
+        10992,
+        62,
+        102425,
+        198,
+        137945,
+        95744
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_arithmetic.json",
+      "report_sha256": "bf33c7d25068a2fb7b4916c4c7ba0c02eca9ce46954935334e51c996c0b80e48",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=0 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=42 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    96125,\n    98179,\n    10992,\n    198,\n    32,\n    13,\n    220,\n    16\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_arithmetic.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        98484,
+        96370,
+        10992,
+        198,
+        32,
+        13,
+        220,
+        125474
+      ],
+      "kind": "text",
+      "label": "case_zh_week",
+      "name": "zh_week",
+      "positions": 12,
+      "reference_ids": [
+        130613,
+        3709,
+        128350,
+        95726,
+        98005,
+        95913,
+        95761,
+        128379
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_week.json",
+      "report_sha256": "01ecf94b4a9ca61bf974c94be7606da07341d118b8f342384f81e3841bda46b5",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=43 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=28 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    98484,\n    96370,\n    10992,\n    198,\n    32,\n    13,\n    220,\n    125474\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_week.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.375,
+      "aligned_token_matches": 3,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        2062,
+        548,
+        1710,
+        198,
+        32,
+        13,
+        220,
+        99472
+      ],
+      "kind": "text",
+      "label": "case_zh_opposite",
+      "name": "zh_opposite",
+      "positions": 10,
+      "reference_ids": [
+        2062,
+        548,
+        1710,
+        271,
+        248068,
+        271,
+        248069,
+        271
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_opposite.json",
+      "report_sha256": "b86c0803688b84ada5ab4f9f3051a71146e11fead940db3504337c9cd568015f",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=12 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=11 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    2062,\n    548,\n    1710,\n    198,\n    32,\n    13,\n    220,\n    99472\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_opposite.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.25,
+      "aligned_token_matches": 2,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        198,
+        16,
+        13,
+        220,
+        16,
+        13,
+        220,
+        16
+      ],
+      "kind": "text",
+      "label": "case_zh_translate",
+      "name": "zh_translate",
+      "positions": 13,
+      "reference_ids": [
+        198,
+        9419,
+        11,
+        220,
+        109266,
+        3709,
+        109266,
+        3709
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_translate.json",
+      "report_sha256": "7af108556b6826f365e2349e543c21832e57962fe6aea9328ba3b9161ffb1dab",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=10 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=9 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    198,\n    16,\n    13,\n    220,\n    16,\n    13,\n    220,\n    16\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_translate.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        111058,
+        111058,
+        111058,
+        111058,
+        111058,
+        111058,
+        111058,
+        111058
+      ],
+      "kind": "text",
+      "label": "case_zh_poem",
+      "name": "zh_poem",
+      "positions": 12,
+      "reference_ids": [
+        96899,
+        95761,
+        100741,
+        99760,
+        1710,
+        198,
+        111058,
+        96565
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_poem.json",
+      "report_sha256": "8be35192c479969a5bb812a773ed523dc06d6f991705dc0a64e7459fc6e12457",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=8 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=7 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    111058,\n    111058,\n    111058,\n    111058,\n    111058,\n    111058,\n    111058,\n    111058\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_poem.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        2062,
+        548,
+        1710,
+        198,
+        32,
+        13,
+        220,
+        96715
+      ],
+      "kind": "text",
+      "label": "case_zh_season",
+      "name": "zh_season",
+      "positions": 10,
+      "reference_ids": [
+        2062,
+        1710,
+        198,
+        32,
+        13,
+        220,
+        96715,
+        198
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_season.json",
+      "report_sha256": "c66e20fc8a7d939aeb8c7a7963721f11902d51266a695d8360e2e9654411b690",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=6 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=5 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    2062,\n    548,\n    1710,\n    198,\n    32,\n    13,\n    220,\n    96715\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_season.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        101850,
+        96875,
+        101850,
+        95761,
+        116981,
+        1710,
+        198,
+        32
+      ],
+      "kind": "text",
+      "label": "case_zh_color",
+      "name": "zh_color",
+      "positions": 12,
+      "reference_ids": [
+        98035,
+        114053,
+        103933,
+        2062,
+        548,
+        1710,
+        271,
+        248068
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_zh_color.json",
+      "report_sha256": "09ab31a5f908d3ef59748c315640f3f32854dd2ea0af07d8a2a6dd29a68f6fed",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=1 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=2 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    101850,\n    96875,\n    101850,\n    95761,\n    116981,\n    1710,\n    198,\n    32\n  ],\n  \"token_match\": null,\n  \"report\": \"case_zh_color.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.875,
+      "aligned_token_matches": 7,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        264,
+        348,
+        292,
+        271,
+        727,
+        884,
+        2784,
+        11
+      ],
+      "kind": "text",
+      "label": "case_code_return",
+      "name": "code_return",
+      "positions": 16,
+      "reference_ids": [
+        264,
+        348,
+        292,
+        271,
+        727,
+        21078,
+        2784,
+        11
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_code_return.json",
+      "report_sha256": "61f58e69820fdbdb66189e12aeaf5d2151db447bc956e4f0602c6c8a5ba12b3e",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=55 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=44 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    264,\n    348,\n    292,\n    271,\n    727,\n    884,\n    2784,\n    11\n  ],\n  \"token_match\": null,\n  \"report\": \"case_code_return.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.5,
+      "aligned_token_matches": 4,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        16,
+        478,
+        220,
+        17,
+        8,
+        198,
+        1302,
+        7
+      ],
+      "kind": "text",
+      "label": "case_code_list",
+      "name": "code_list",
+      "positions": 21,
+      "reference_ids": [
+        16,
+        478,
+        220,
+        17,
+        478,
+        220,
+        18,
+        8
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_code_list.json",
+      "report_sha256": "a2607eaf1721a68430a4522e5748dd3cd0927629393a4f0b9a54e86808639f40",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=14 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=48 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    16,\n    478,\n    220,\n    17,\n    8,\n    198,\n    1302,\n    7\n  ],\n  \"token_match\": null,\n  \"report\": \"case_code_list.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        2912,
+        11,
+        694,
+        1510,
+        2554,
+        7,
+        15,
+        44646
+      ],
+      "kind": "text",
+      "label": "case_code_bool",
+      "name": "code_bool",
+      "positions": 15,
+      "reference_ids": [
+        2912,
+        321,
+        1744,
+        7,
+        16,
+        8,
+        369,
+        3439
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_code_bool.json",
+      "report_sha256": "cfeeb98561e70e3901abb6a45a7bb1997652b3cfff101674bb7d31572e053376",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=49 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=50 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    2912,\n    11,\n    694,\n    1510,\n    2554,\n    7,\n    15,\n    44646\n  ],\n  \"token_match\": null,\n  \"report\": \"case_code_bool.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": true,
+      "generated": [
+        264,
+        4566,
+        1576,
+        13,
+        198,
+        760,
+        2614,
+        369
+      ],
+      "kind": "text",
+      "label": "case_code_json",
+      "name": "code_json",
+      "positions": 13,
+      "reference_ids": [
+        264,
+        3074,
+        14458,
+        27718,
+        18173,
+        8,
+        321,
+        10029
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_code_json.json",
+      "report_sha256": "3372241a3f4938f3ac02450f3ea2d04bf46572f9e0a29a2b8f1e919250f66869",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=51 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=52 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    264,\n    4566,\n    1576,\n    13,\n    198,\n    760,\n    2614,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"case_code_json.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 8,
+      "aligned_token_total": 8,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        16,
+        8,
+        198,
+        262,
+        1133,
+        7,
+        17,
+        8
+      ],
+      "kind": "text",
+      "label": "case_code_loop",
+      "name": "code_loop",
+      "positions": 18,
+      "reference_ids": [
+        16,
+        8,
+        198,
+        262,
+        1133,
+        7,
+        17,
+        8
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_code_loop.json",
+      "report_sha256": "295e4119c662042a816fe272a41b7496864878733276e28e61fc3bfa986cd2c7",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=27 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=26 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    16,\n    8,\n    198,\n    262,\n    1133,\n    7,\n    17,\n    8\n  ],\n  \"token_match\": null,\n  \"report\": \"case_code_loop.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 8,
+      "aligned_token_total": 8,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        198,
+        1,
+        198,
+        1,
+        198,
+        1,
+        198,
+        1
+      ],
+      "kind": "text",
+      "label": "case_mixed_translate",
+      "name": "mixed_translate",
+      "positions": 13,
+      "reference_ids": [
+        198,
+        1,
+        198,
+        1,
+        198,
+        1,
+        198,
+        1
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_mixed_translate.json",
+      "report_sha256": "d734d155fa6a1d6ee3307bfc5b5f236f1caf3b2ac1e0af076916b15443056cae",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=25 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=24 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    198,\n    1,\n    198,\n    1,\n    198,\n    1,\n    198,\n    1\n  ],\n  \"token_match\": null,\n  \"report\": \"case_mixed_translate.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        264,
+        3050,
+        913,
+        314,
+        795,
+        421,
+        369,
+        3428
+      ],
+      "kind": "text",
+      "label": "case_format_csv",
+      "name": "format_csv",
+      "positions": 10,
+      "reference_ids": [
+        1092,
+        30,
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        332
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_format_csv.json",
+      "report_sha256": "9a4fedc238ced99f026e70213794c6d86da2315aab645d4d6a915363ea790679",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=23 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=22 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    264,\n    3050,\n    913,\n    314,\n    795,\n    421,\n    369,\n    3428\n  ],\n  \"token_match\": null,\n  \"report\": \"case_format_csv.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        279,
+        6797,
+        13,
+        198,
+        760,
+        6797,
+        369,
+        279
+      ],
+      "kind": "text",
+      "label": "case_short_summary",
+      "name": "short_summary",
+      "positions": 12,
+      "reference_ids": [
+        4649,
+        13,
+        271,
+        248068,
+        271,
+        248069,
+        271,
+        9175
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_short_summary.json",
+      "report_sha256": "b31313fcb58b92f37f4937deee63cad45e3330a63179130583e7e6a06b317f3d",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=21 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=20 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    279,\n    6797,\n    13,\n    198,\n    760,\n    6797,\n    369,\n    279\n  ],\n  \"token_match\": null,\n  \"report\": \"case_short_summary.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.125,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        760,
+        2099,
+        4774,
+        264,
+        8476,
+        321,
+        43361,
+        5918
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_01",
+      "name": "vision_01",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        38823,
+        449,
+        18324,
+        4299,
+        314,
+        378
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_01.json",
+      "report_sha256": "fe2d2296134805cfc44783c822b3426b8bd089d980065c09498acda24d725c4d",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=19 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=18 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=17 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    2099,\n    4774,\n    264,\n    8476,\n    321,\n    43361,\n    5918\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_01.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        27775,
+        383,
+        279,
+        8851,
+        2144,
+        314,
+        279,
+        2099
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_02",
+      "name": "vision_02",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        38823,
+        264,
+        91491,
+        321,
+        55350,
+        42943
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_02.json",
+      "report_sha256": "6190983405179518c979b3f5d226100373087fe2861809245a9b2a52abd34618",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=16 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=15 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=4 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    27775,\n    383,\n    279,\n    8851,\n    2144,\n    314,\n    279,\n    2099\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_02.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        760,
+        2099,
+        4774,
+        264,
+        91491,
+        321,
+        91491,
+        91491
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_03",
+      "name": "vision_03",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        369,
+        264,
+        11012,
+        11,
+        6797,
+        1676,
+        52159
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_03.json",
+      "report_sha256": "b4881be4211c12074ee1b7c31c6bb7eecb7f568575c0e53d8368ecd47043becb",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=41 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=40 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=39 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    2099,\n    4774,\n    264,\n    91491,\n    321,\n    91491,\n    91491\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_03.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.375,
+      "aligned_token_matches": 3,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        760,
+        2099,
+        18126,
+        264,
+        8476,
+        321,
+        31883,
+        5918
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_04",
+      "name": "vision_04",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        38823,
+        264,
+        8476,
+        15325,
+        5918,
+        506
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_04.json",
+      "report_sha256": "3b3f4ee789fa85b38f3a4e7335009a482f16a211bbb1233e50b42a0d8dfd47bb",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=38 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=37 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=36 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    2099,\n    18126,\n    264,\n    8476,\n    321,\n    31883,\n    5918\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_04.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        27775,
+        383,
+        279,
+        8851,
+        2144,
+        314,
+        279,
+        2099
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_05",
+      "name": "vision_05",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        369,
+        264,
+        2526,
+        11,
+        52010,
+        290,
+        9488
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_05.json",
+      "report_sha256": "4934baee4dace48ec7f0164e24c1166e27acad3a696dca5f263fa3a7968dfa4e",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=35 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=34 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=33 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    27775,\n    383,\n    279,\n    8851,\n    2144,\n    314,\n    279,\n    2099\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_05.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.25,
+      "aligned_token_matches": 2,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        760,
+        2099,
+        4774,
+        264,
+        5918,
+        314,
+        264,
+        3349
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_06",
+      "name": "vision_06",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        38823,
+        264,
+        46569,
+        15325,
+        5918,
+        383
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_06.json",
+      "report_sha256": "91d3baf34d178fa66b9ea3cfa725c266ff558fa033ef76d683d52e74afa79ce6",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=12 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=11 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=10 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    2099,\n    4774,\n    264,\n    5918,\n    314,\n    264,\n    3349\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_06.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.625,
+      "aligned_token_matches": 5,
+      "aligned_token_total": 8,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        760,
+        2099,
+        4774,
+        264,
+        41025,
+        11,
+        41025,
+        41025
+      ],
+      "kind": "vision_prepared_rows",
+      "label": "case_vision_07",
+      "name": "vision_07",
+      "positions": 89,
+      "reference_ids": [
+        1919,
+        2099,
+        4774,
+        264,
+        41025,
+        11,
+        1575,
+        2759
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_vision_07.json",
+      "report_sha256": "930a9f05f5001ef4138ed4dd19fd3d15543ae84aefdf13672c26488d55636fc2",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=9 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=8 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=7 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760,\n    2099,\n    4774,\n    264,\n    41025,\n    11,\n    41025,\n    41025\n  ],\n  \"token_match\": null,\n  \"report\": \"case_vision_07.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 0.0,
+      "aligned_token_matches": 0,
+      "aligned_token_total": 1,
+      "exact_sequence": false,
+      "first_token_match": false,
+      "generated": [
+        220
+      ],
+      "kind": "context_boundary",
+      "label": "case_context_0001",
+      "name": "context_0001",
+      "positions": 1,
+      "reference_ids": [
+        2614
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_context_0001.json",
+      "report_sha256": "c1f4b189a4433e4d315716aec95a9ddad1d8d5c3b3b1c48ee45c099f26cd05d0",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=6 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=5 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    220\n  ],\n  \"token_match\": null,\n  \"report\": \"case_context_0001.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 1,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        760
+      ],
+      "kind": "context_boundary",
+      "label": "case_context_0032",
+      "name": "context_0032",
+      "positions": 32,
+      "reference_ids": [
+        760
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_context_0032.json",
+      "report_sha256": "d283df7145183d2ce0e62659711bb4adb04e34d24ed8d491bd5dbf3d97276ed4",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=1 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=2 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"case_context_0032.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 1,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        760
+      ],
+      "kind": "context_boundary",
+      "label": "case_context_0128",
+      "name": "context_0128",
+      "positions": 128,
+      "reference_ids": [
+        760
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_context_0128.json",
+      "report_sha256": "925dcbd4d40b3c1a3856f9035cfd4387cbbd444856609fdff4d111b003bb8c18",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=55 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=44 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"case_context_0128.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 1,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        760
+      ],
+      "kind": "context_boundary",
+      "label": "case_context_0512",
+      "name": "context_0512",
+      "positions": 512,
+      "reference_ids": [
+        760
+      ],
+      "report": "scratchpad/qwen35/v0.2.1/production_board/case_context_0512.json",
+      "report_sha256": "d5c82d6dc851b697356f08b7122d8f45b8305350eeb09013e9b7c45b4be7812b",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=14 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=48 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"case_context_0512.json\"\n}\n"
+    },
+    {
+      "aligned_token_agreement": 1.0,
+      "aligned_token_matches": 1,
+      "aligned_token_total": 1,
+      "exact_sequence": true,
+      "first_token_match": true,
+      "generated": [
+        760
+      ],
+      "kind": "context_boundary",
+      "label": "case_context_1024",
+      "name": "context_1024",
+      "positions": 1024,
+      "reference_ids": [
+        760
+      ],
+      "report": "scripts/pico_aot/qwen35_v021_context1024_retry_board.run.json",
+      "report_sha256": "0169ae4cce3f63267e083ad6ecf0c1a3816f91fbf4cf8f1eaf260cfd8c099cc3",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=3 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=58 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    760\n  ],\n  \"token_match\": null,\n  \"report\": \"run.json\"\n}\n",
+      "supplemental_qualification": "scripts/pico_aot/qwen35_v021_context1024_retry_board.json",
+      "supplemental_qualification_sha256": "255061fab3331fee409219bdc7899e588b00752f990021325a9a86ec2365b51a"
+    },
+    {
+      "expected_error": "sequence uses 1025 positions, context limit is 1024",
+      "expected_error_seen": true,
+      "fail_closed": true,
+      "kind": "negative_guard",
+      "label": "case_context_1025_guard",
+      "name": "context_1025_guard",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<board-workdir>\", line 904, in <module>\n    raise SystemExit(main())\n  File \"<board-workdir>\", line 488, in main\n    total, start_position, scheduled = pd_position_plan(\n  File \"<board-workdir>\", line 204, in pd_position_plan\n    total = check_sequence_bound(prompt_tokens, max_new, context)\n  File \"<board-workdir>\", line 193, in check_sequence_bound\n    require(total <= context,\n  File \"<board-workdir>\", line 62, in require\n    raise ValueError(f\"FAIL-CLOSED: {message}\")\nValueError: FAIL-CLOSED: sequence uses 1025 positions, context limit is 1024\n",
+      "stdout": ""
+    }
+  ],
+  "corpus_sha256": "65b21959a6f9987173c95a8ec5e87ce475ea48a87c2234bffe2f18684fe7c0d1",
+  "date": "2026-08-22",
+  "disk_preflight": {
+    "available_bytes": 38115123200,
+    "required_bytes": 2339194356
+  },
+  "environment": "Linux localhost.localdomain 4.19.90 #4 SMP Thu Aug 14 19:02:06 CST 2025 aarch64 aarch64 aarch64 GNU/Linux\nPRETTY_NAME=\"Ubuntu 22.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.1 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "error": "RuntimeError: FAIL-CLOSED: expanded text corpus acceptance failed",
+  "executor_ldd": "\tlinux-vdso.so.1 (0x0000007f87ccd000)\n\tlibsvp_acl.so => <board-workdir> (0x0000007f87c20000)\n\tlibsvp_aicpu.so => /opt/lib/svp_npu/libsvp_aicpu.so (0x0000007f87bd0000)\n\tlibprotobuf-c.so.1 => /opt/lib/svp_npu/libprotobuf-c.so.1 (0x0000007f87bb0000)\n\tlibsecurec.so => /opt/lib/libsecurec.so (0x0000007f87b80000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000007f87b50000)\n\tlibdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000007f87b30000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007f87a90000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007f878e0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007f87c94000)\n",
+  "logical_roles": [
+    "prefill",
+    "decode",
+    "lm_head"
+  ],
+  "memory_after_cleanup": {
+    "sha256": "b6f1b57a7b77985c0c34eea4e987fdfeeb7fc406b439b9bd7e6d879f872347d7",
+    "text": " 17:25:27 up 9 min,  0 users,  load average: 3.16, 2.44, 1.30\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 20139511808 38086434816  35% /\ntmpfs           2574327808     6213632  2568114176   1% /dev/shm\nMemFree:         1851376 kB\nMemAvailable:    4838924 kB\nSlab:              70140 kB\nCmaFree:            3124 kB\n   4372       00:07 /usr/bin/python3 <board-path> --repo-root <board-path> --profile <board-path> --live-token-ids <board-path> --embedding <board-path> --start 1 --head <board-path> --head-sha256 fd6675f4aad9d7244471afc637f4964c79a7504b2c73a350985f2d807105330e --allow-native-s32-live --dynamic-native-s32-prompt --bootstrap <board-path> --bootstrap-sha256 fea09d294513839ccab846050193def475859f4352e2cb3fad7c2f8f1dfa4536 --decode <board-path> --decode-sha256 dac2d0ac27cda5375419d5aa89effe52872ccf56001c30a9eea2c327574ee4bd --require-decode-context 16384 --reserved-generation-tokens 2 --resident-attention-kv --resident-boundary-only --uncached-prefill-models --executor <board-path> --output-dir /dev/shm/s32_code064_integrated_l00 --timeout 1800.0 --strict-s1-live-control --native-s32-repair-leaf 0=<board-path> --native-s32-repair-leaf 1=<board-path> --native-s32-repair-leaf 2=<board-path> --native-s32-repair-leaf 3=<board-path> --native-s32-repair-leaf 4=<board-path> --native-s32-repair-leaf 5=<board-path> --native-s32-repair-leaf 6=<board-path> --native-s32-repair-leaf 7=<board-path> --native-s32-repair-leaf 8=<board-path> --native-s32-repair-leaf 9=<board-path> --native-s32-repair-leaf 10=<board-path> --native-s32-repair-leaf 11=<board-path> --native-s32-repair-leaf 12=<board-path> --native-s32-repair-leaf 13=<board-path> --native-s32-repair-leaf 14=<board-path> --native-s32-repair-leaf 15=<board-path> --native-s32-repair-leaf 16=<board-path> --native-s32-repair-leaf 17=<board-path> --native-s32-repair-leaf 18=<board-path> --native-s32-repair-leaf 19=<board-path> --native-s32-repair-leaf 20=<board-path> --native-s32-repair-leaf 21=<board-path> --native-s32-repair-leaf 22=<board-path> --native-s32-repair-leaf 23=<board-path>\n"
+  },
+  "memory_before": {
+    "sha256": "f0c2bed51dd6268094ac40f2f08604c38c4b87941814ba11ddb5bf8dbe347810",
+    "text": " 17:19:25 up 3 min,  0 users,  load average: 2.13, 1.20, 0.50\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 20110823424 38115123200  35% /\ntmpfs           2574327808           0  2574327808   0% /dev/shm\nMemFree:          485556 kB\nMemAvailable:    4868896 kB\nSlab:              74008 kB\nCmaFree:            3136 kB\n"
+  },
+  "metrics": {
+    "context_1025_fail_closed": true,
+    "context_boundaries_exact": false,
+    "context_cases": 5,
+    "text": {
+      "aligned_token_agreement": 0.40384615384615385,
+      "cases": 26,
+      "exact_sequence_fraction": 0.19230769230769232,
+      "first_token_agreement": 0.6538461538461539
+    },
+    "text_pass": false,
+    "vision_pass": false,
+    "vision_prepared_rows": {
+      "aligned_token_agreement": 0.234375,
+      "cases": 8,
+      "exact_sequence_fraction": 0.0,
+      "first_token_agreement": 0.125
+    }
+  },
+  "pass": false,
+  "pd_seams": {
+    "raw_p1": {
+      "export": {
+        "generated": [
+          11751
+        ],
+        "label": "pd_raw_p1_export",
+        "positions": 5,
+        "report": "scratchpad/qwen35/v0.2.1/production_board/pd_raw_p1_export.json",
+        "report_sha256": "ee85b1db4d9e8668442030fd4daffb93c43703b8d045d12b94cf558b99f009af",
+        "returncode": 0,
+        "stderr": "persistent_executor.model[0]=ready id=37 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=36 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+        "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    11751\n  ],\n  \"token_match\": null,\n  \"report\": \"pd_raw_p1_export.json\"\n}\n"
+      },
+      "generated_exact": true,
+      "import": {
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "label": "pd_raw_p1_import",
+        "positions": 7,
+        "report": "scratchpad/qwen35/v0.2.1/production_board/pd_raw_p1_import.json",
+        "report_sha256": "d7a527d9542294d09ee0d921fe5ce740f77a6a0ebb94a37118d22b526522d12b",
+        "returncode": 0,
+        "stderr": "persistent_executor.model[0]=ready id=35 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=34 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+        "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    11751,\n    13,\n    198,\n    760,\n    6511,\n    314,\n    9338,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"pd_raw_p1_import.json\"\n}\n"
+      },
+      "semantic_steps_exact": true,
+      "state_bytes": 32822078,
+      "state_sha256": "64b99e077744423b09a527bc0c75cbc8a98000576d6784f2a3fe602502d2c330"
+    },
+    "vision_00": {
+      "export": {
+        "generated": [
+          1919
+        ],
+        "label": "pd_vision_00_export",
+        "positions": 82,
+        "report": "scratchpad/qwen35/v0.2.1/production_board/pd_vision_00_export.json",
+        "report_sha256": "f536dda03172e32bd7bdb1ed7f377c30267761d3aaa70f59a3966ed5d891a4fc",
+        "returncode": 0,
+        "stderr": "persistent_executor.model[0]=ready id=16 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=15 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[2]=ready id=4 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=3 cached=1 om_bytes=1291046883\n",
+        "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    1919\n  ],\n  \"token_match\": null,\n  \"report\": \"pd_vision_00_export.json\"\n}\n"
+      },
+      "generated_exact": true,
+      "import": {
+        "generated": [
+          1919,
+          2099,
+          4774,
+          264,
+          3160,
+          5072,
+          1593,
+          314
+        ],
+        "label": "pd_vision_00_import",
+        "positions": 7,
+        "report": "scratchpad/qwen35/v0.2.1/production_board/pd_vision_00_import.json",
+        "report_sha256": "0176856f0e855cd771023844d2e437b67ab3975d594466c0fbddf9d8b9e6f48f",
+        "returncode": 0,
+        "stderr": "persistent_executor.model[0]=ready id=41 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=40 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+        "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    1919,\n    2099,\n    4774,\n    264,\n    3160,\n    5072,\n    1593,\n    314\n  ],\n  \"token_match\": null,\n  \"report\": \"pd_vision_00_import.json\"\n}\n"
+      },
+      "semantic_steps_exact": true,
+      "state_bytes": 32822079,
+      "state_sha256": "8484fdadbfbee291fd45862fa3106bbca98456afdefa2ed4483c89b8a963b814"
+    }
+  },
+  "performance_sla_eligible": false,
+  "physical_handles": [
+    "prefill.om",
+    "decode.om",
+    "lm_head.om"
+  ],
+  "prefill_decode_inode_alias": false,
+  "production_eligible": false,
+  "qualified": false,
+  "qwen35_gate_touched": false,
+  "remote_sha256": {
+    "code_bool.json": "d586a4e9410a2b8c783bab07b6b24d5ac7b8ee8cf4ee0cd15847a42bbe7001a6",
+    "code_json.json": "0c1b80b9281bea63ff32113adae2ad49c247adaa43e827fc25adfc8c03a468ff",
+    "code_list.json": "147300d907e5d17b0d4c009a2a690b8edb0079d879f5449a91c8eaaf7e912216",
+    "code_loop.json": "ee5479be2b6469ad0285acf567824f5d896b71d695db8b7de3051d3b41427dff",
+    "code_return.json": "60919cb8f2535c894e8cf836d3e3324479b13b3288f7300c222a2d7ca5ffa80d",
+    "context_0001.json": "dcc0e40019546b38172661c844390b16a733dc76cf8b284477ea6217633c7e90",
+    "context_0032.json": "262a7d6f12cc6b7e941ae970b66e299efcbd54ba00aa401a63c03682e85ebb97",
+    "context_0128.json": "6ed1e9e3344e7b30dc5bfabc4cad1079cf25580dca2f1869ec60f034bfe10c52",
+    "context_0512.json": "784dd832a32dba3e194509538de7d45d2eeab55abda78be4490a386160215aa1",
+    "context_1024.json": "cca529acc4ef9580763825bed58a0e8d9e493ff4573533de4dd3bd5404240cf8",
+    "context_1025_guard.json": "f8397eb8fc707760a5eb7871a3481580fa0336bc28307a074c1295cbb79d9624",
+    "corpus.json": "65b21959a6f9987173c95a8ec5e87ce475ea48a87c2234bffe2f18684fe7c0d1",
+    "decode.om": "f3035e631170f514f35cd896d3c8d3f9720836fb5c9df9f43de26bbe9581aa91",
+    "en_arithmetic.json": "1e7b629a2259bcc96109c4445d61a885a9a3b46c9139c9bebbd803678174450b",
+    "en_capital_japan.json": "7a6df4a1fa54566bdf09214d75393395bbbdbb9fb579f30393b6e63b6337396d",
+    "en_color.json": "be930dce605c9f23409648274d342d4544d04bf32c38243c949595803773e593",
+    "en_opposite.json": "840166d6d8e82a1b794bc392932b21a4088b02f5abbb6d06533da9caf5d47cf1",
+    "en_planet.json": "507b478243f62647ac429d3c640957f64224bae257eeddb605844a98be638499",
+    "en_sequence.json": "bcc1d95f42436cb01d5b2dc9f3fb23611edb3c142b5a88b411c75dafe076be98",
+    "en_water.json": "7becb467468fddb242bb409702063a88eb1ab555a5ea86e947cb67fb8c2af5ac",
+    "en_week.json": "5d7bcfa5c754dd319a989191d0639c260d7db23ff480f55f6efa7093f09b00bc",
+    "format_csv.json": "d01eea264036e55e7cba25fa5488039b7f9ce245f1f469ee8d7d4298d7d9595d",
+    "libqwen35_host_k_replay.so": "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336",
+    "libsvp_acl.so": "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908",
+    "lm_head.om": "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03",
+    "manifest.json": "562f863760fd39945c5a0dd8936e9f332ed1d67b9074044ae88f7c18db1c908d",
+    "mixed_translate.json": "086171306cccc0b2baf95b44a8b9200e31d3841f2c23005b791511bf2ce5f772",
+    "pico_minicpm5_split_board_runner.py": "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82",
+    "pico_persistent_acl_executor.resident.aarch64": "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f",
+    "prefill.om": "449704fe975f52fd8889036193811a723400f1ba7eaf89e34f5de19e46297101",
+    "probe_om_execute_latency.py": "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f",
+    "qwen35_four_role_runner.py": "c707abd01c325ee848f7c6df16bf27c970a1ffea7eb1fa9f343531d9423fdf09",
+    "qwen35_host_k_replay.py": "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45",
+    "qwen35_pd_state.py": "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa",
+    "raw_p1.json": "1303d7a2a5998d0900ea8c4de640ac95319d3affd0efd95aacc38755e9894839",
+    "raw_p3.json": "2452fbe18f21ea5ace29f50a9c2edb73b070d389e11629ccd945bd514b7ef013",
+    "short_summary.json": "f1f4ef6eab44b29e1b950beaf3999ad209ab0bb9a3f613fbb2c448637ce9a237",
+    "token_embedding.f16.bin": "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b",
+    "vision_00.json": "dab458a6a8d9d4653c6b0ea57915a21dc50171a5cf16b07aa139c07cfdb6f94e",
+    "vision_00.rows.f32.bin": "9be4d3eeb48a603a449c3f8b777a0b83581c15d9216affd1eccf567a41d5577f",
+    "vision_01.json": "ce67aed13878fa8c3159258d33439381c8a156d7c438dc747414d2c809d9ea80",
+    "vision_01.rows.f32.bin": "815500ca997974595a3a5a46096be46a05417a9ea9eaab25c04cdc183994173b",
+    "vision_02.json": "86a1b9b3667b1c462ebbd1b383c7e369a02833e661a726028d415fd3509d9124",
+    "vision_02.rows.f32.bin": "8b339e3b880c484f039b4b54de98bd22135a26bba0cee6ec82ed5f9e41d04ee1",
+    "vision_03.json": "fa8e5f80dbfc390dbe57e4ce82041535e8d9e2f60b4d521e90248d63f59d7fd0",
+    "vision_03.rows.f32.bin": "bb78f443571ba1f4e2348094a30149c903e1681dcb1f87369e76dcdbb1be366f",
+    "vision_04.json": "1330884b732ac7e498c4ea958ac33c663ebe8b2df1e3088e33c99cffbc79466a",
+    "vision_04.rows.f32.bin": "5bd8720a2baac58de21b882ac2dd425c7d12e55e4de95310cbc5b794f8ef2ae2",
+    "vision_05.json": "b0401fe50181c7ce56047bd773ff2f2575ba86230b8a5fcf6e94c86b9589c34d",
+    "vision_05.rows.f32.bin": "8caf737f27d4db0c35f2e51dd9cc9d00ef3536bc66f4ca112b8212f63e34a203",
+    "vision_06.json": "b22a30653d37a31567444e7c22d080493371b73a36bc59302d39c3b79f0d1f60",
+    "vision_06.rows.f32.bin": "b8680f561b5e42899dca8ff112aa139aefb82f7c5cc05b27d8afc20d025c6d03",
+    "vision_07.json": "835e186cf67b4dac4af2d5478fc555f60e62ae20cdf5e170e42f0dd509a406c2",
+    "vision_07.rows.f32.bin": "5c8825563c9d7464a04bfe9faca517ebde6ee48c1fd3a65d349b5ef67dd7c3ed",
+    "zh_arithmetic.json": "ed400f46c4e371605c836ddfe7590eae5cd5d8947c4ad802dcd4812f3ff16f48",
+    "zh_capital.json": "4e109baea817cceb523c6cb7b7acb3251e1d032e3b4310670158498b4b026b51",
+    "zh_color.json": "ed4dbc0e383748a688df41635a8d9d614c7704bf538992132c104e08ae5f507b",
+    "zh_opposite.json": "ba67939219c45ead23c3e115e933fe26e799e15ea663fde00109d574b6d3c91b",
+    "zh_poem.json": "6811ede183fcac909308efcab6c793337ab98acfd6e42c9f1a9a6ce1059dd795",
+    "zh_season.json": "9aea1083b78484f6dae84fb23591e62e941bafad0feb9d083752065d7e45fd39",
+    "zh_translate.json": "5c360995c96f60bac14d53e306bd9f799e7a165fc34165a28166f0155f13a745",
+    "zh_week.json": "a4c643041120f45ac3240dc6130270cd83eeb3ce5b18c8591bcb22c6208b94e7"
+  },
+  "resume_evidence": {
+    "interrupted_error": "RuntimeError: FAIL-CLOSED: case_context_1024 runner failed",
+    "interrupted_report": "scripts/pico_aot/qwen35_v021_production_qualification.interrupted.json",
+    "interrupted_report_sha256": "3e1ee7bc23524d6e36e7207b9d92cb265b42ac7423d6290e418db184dd665362",
+    "interrupted_tag": "qwen35-v021-prod-1787404012",
+    "reused_case_count": 38,
+    "reused_pd_seams": [
+      "raw_p1",
+      "vision_00"
+    ],
+    "supplemental_cases": [
+      {
+        "name": "context_1024",
+        "qualification": "scripts/pico_aot/qwen35_v021_context1024_retry_board.json",
+        "qualification_sha256": "255061fab3331fee409219bdc7899e588b00752f990021325a9a86ec2365b51a",
+        "run": "scripts/pico_aot/qwen35_v021_context1024_retry_board.run.json",
+        "run_sha256": "0169ae4cce3f63267e083ad6ecf0c1a3816f91fbf4cf8f1eaf260cfd8c099cc3"
+      }
+    ]
+  },
+  "runtime_profile": "commercial-ss928-sha-bound",
+  "schema": "pico.qwen35.v021_narrow_production_qualification.v1",
+  "scope": {
+    "context_max": 1024,
+    "excluded": [
+      "raw-image preprocessing",
+      "tokenizer API",
+      "concurrent serving",
+      "wide/chunked prefill"
+    ],
+    "inputs": [
+      "token_ids",
+      "prepared_vision_rows_f32_64x1024"
+    ],
+    "multimodal_resolution": [
+      256,
+      256
+    ],
+    "requests": "single",
+    "soc": "SS928/Hi3403"
+  },
+  "scope_note": "prepared vision rows are the production boundary; raw-image preprocessing and vision_encoder.om are outside this claim",
+  "stability": {
+    "absolute_timing_note": "single-session observation; V0.2.1 defines no cross-board SLA",
+    "absolute_timing_publishable": false,
+    "all_outputs_exact": true,
+    "cycles": [
+      {
+        "cycle": 0,
+        "decode_total_ms": [
+          135.41812500000106,
+          135.48054199998205,
+          135.48425000004727,
+          135.43370799999366,
+          137.29491700001972,
+          135.41087499999094,
+          135.49624999996013
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_00.json",
+        "report_sha256": "12eaedb14a9c0044c3f1a79af8ddaf31eb33acc1a43baf9e0e2bbf1e45752df1"
+      },
+      {
+        "cycle": 1,
+        "decode_total_ms": [
+          135.37233300002072,
+          135.3893329999778,
+          135.38233299999547,
+          135.52162499996712,
+          136.85641699998996,
+          135.3055000000154,
+          135.44825000002447
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_01.json",
+        "report_sha256": "3402d2e6083164df391a7052c46d11fb62125b5a0a662802653945e4ca282b8b"
+      },
+      {
+        "cycle": 2,
+        "decode_total_ms": [
+          135.40583299999298,
+          135.58312499998237,
+          135.53274999998166,
+          135.61816700001827,
+          137.30095800002573,
+          135.49433399998634,
+          135.68337499998506
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_02.json",
+        "report_sha256": "129b3d0945a69cdff21da8a929e14393a7c7f3bc1474b2145feac27b9574628a"
+      },
+      {
+        "cycle": 3,
+        "decode_total_ms": [
+          135.85566700004392,
+          136.57395899997482,
+          136.20883300001196,
+          135.94258299997364,
+          138.0745000000161,
+          136.16070900002342,
+          135.98595799999202
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_03.json",
+        "report_sha256": "c615b13990116d3f5d28d5a2bbc5a466e3864b4c16459c7e09b7fb2b4303e36d"
+      },
+      {
+        "cycle": 4,
+        "decode_total_ms": [
+          135.60699999999315,
+          136.00987500001338,
+          135.64341599999352,
+          136.27629199999092,
+          137.24816600000622,
+          135.70712500001036,
+          136.4820839999652
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_04.json",
+        "report_sha256": "d4444c01e691800fd52132ac155dcdf8be1d8facfce1c55c029c3218c28b0ab5"
+      },
+      {
+        "cycle": 5,
+        "decode_total_ms": [
+          135.28858299997637,
+          135.8879999999658,
+          135.27666599998156,
+          135.79454199998509,
+          137.09987499998988,
+          135.27737499998693,
+          135.92849999997725
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_05.json",
+        "report_sha256": "f1602ca16964fc24db1c11e877fa92df534c7931621f534184e73ef982f95fa8"
+      },
+      {
+        "cycle": 6,
+        "decode_total_ms": [
+          135.37312500000098,
+          135.38941699999896,
+          135.24741699995957,
+          135.26020799997696,
+          136.97633299995005,
+          135.1948750000247,
+          135.2761250000185
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_06.json",
+        "report_sha256": "3866a1fea71701b41c36055fd2a66ed1c6ceebd77f1d6f989153ff30679a9e91"
+      },
+      {
+        "cycle": 7,
+        "decode_total_ms": [
+          135.23787500002982,
+          135.23562500000708,
+          135.308125999984,
+          135.28562499999452,
+          136.89637499999208,
+          135.23620899997013,
+          135.27750000002925
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_07.json",
+        "report_sha256": "0bbc54ae298b351838b3619c19cf3583e6aa8ed72832a8eee0231d41526ca0a3"
+      },
+      {
+        "cycle": 8,
+        "decode_total_ms": [
+          135.0635420000117,
+          135.42787500000486,
+          135.24549999999635,
+          135.53429199998845,
+          137.108000000012,
+          135.319791000029,
+          135.42008300004227
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_08.json",
+        "report_sha256": "32413bd0ab1cbcf71162023cec1d50be3764163f818f6e5746ee15e64de12d33"
+      },
+      {
+        "cycle": 9,
+        "decode_total_ms": [
+          135.148417000039,
+          135.28491699997858,
+          135.25516700002527,
+          135.37720800002262,
+          136.6689999999835,
+          135.30483400001003,
+          135.21983300000784
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_09.json",
+        "report_sha256": "7f285fe98bffbbd4ab1b876692770d59371fe9c672225fa8b7ebbf9afd90870a"
+      },
+      {
+        "cycle": 10,
+        "decode_total_ms": [
+          135.09987500003717,
+          135.34616699996604,
+          135.1496670000074,
+          135.36066700004312,
+          136.59762499997896,
+          135.25741699999116,
+          135.16674999999623
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_10.json",
+        "report_sha256": "95fa85c0b8df091f88e0243f1a791c6482dd7a267a4fafa3f05ff983fd11cfe5"
+      },
+      {
+        "cycle": 11,
+        "decode_total_ms": [
+          135.37908299997525,
+          135.39495800000623,
+          135.26608300003318,
+          135.39970800002266,
+          136.69058400000722,
+          135.31250000005457,
+          135.30683400006183
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_11.json",
+        "report_sha256": "b358b15b092f8103ac7ad3c744c2b393a8948ffbd94adaae420d239a1ac7d083"
+      },
+      {
+        "cycle": 12,
+        "decode_total_ms": [
+          135.4143749999821,
+          135.52008299996032,
+          135.3967919999377,
+          135.54641700000047,
+          137.17545800000153,
+          135.49883399991813,
+          135.51733300005253
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_12.json",
+        "report_sha256": "a7f553555b8c903a80d1e2ddf7b5d5c90c0c389ffa797840ebcfe6994a8c55b0"
+      },
+      {
+        "cycle": 13,
+        "decode_total_ms": [
+          135.35604200001217,
+          135.55112500000632,
+          135.39570800003276,
+          135.57862499999374,
+          137.1214590000136,
+          135.39279100007207,
+          135.5877920000239
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_13.json",
+        "report_sha256": "809339875072b39501e6dfbe4c8ab04287e7475f45ad2ad1abdbe393bd61fcb2"
+      },
+      {
+        "cycle": 14,
+        "decode_total_ms": [
+          135.36470899998676,
+          135.6481249999888,
+          135.2034580000918,
+          135.41320900003484,
+          136.87691699999505,
+          135.18658299994968,
+          135.37062499995045
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_14.json",
+        "report_sha256": "9f1e5011ce10d9c7aed622e0cc1da2d940fb7d250cb807c5708eec26b6cd29e4"
+      },
+      {
+        "cycle": 15,
+        "decode_total_ms": [
+          135.47604200005026,
+          135.55754200001502,
+          135.50291699993977,
+          135.6014169999753,
+          137.28054199998496,
+          135.52249999997912,
+          135.64512499999637
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_15.json",
+        "report_sha256": "739692c6f032bb2d8f020c3409395c1ffb9ea4f9cc94064a0f91ea7cb7bbdecf"
+      },
+      {
+        "cycle": 16,
+        "decode_total_ms": [
+          135.6966260000263,
+          135.5370830000311,
+          135.52387499998986,
+          135.52562500001386,
+          137.32000000004518,
+          135.66954199995962,
+          135.56199999993623
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_16.json",
+        "report_sha256": "8a5e982a881606a6321c6a546e000efa86b3747233ac7599ac7e215e62f835e3"
+      },
+      {
+        "cycle": 17,
+        "decode_total_ms": [
+          135.16483299997617,
+          135.3639999999814,
+          135.25304199993116,
+          135.26212500005386,
+          136.6357080000853,
+          135.24474999996983,
+          135.29749999997875
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_17.json",
+        "report_sha256": "1b879b69cb7413dd18b3033adae459468f8e4b9300cd416986ffcd01ff09d104"
+      },
+      {
+        "cycle": 18,
+        "decode_total_ms": [
+          135.27237499999956,
+          135.28816600000937,
+          135.25229200001831,
+          135.43445899995277,
+          136.64975000006052,
+          135.34041599996272,
+          135.191500000019
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_18.json",
+        "report_sha256": "751a58e63189598bcd1f465c7802bbe2b92e8512103dd891d76127e9184c58bd"
+      },
+      {
+        "cycle": 19,
+        "decode_total_ms": [
+          139.8516250000057,
+          139.97154200001205,
+          140.6670840000288,
+          141.2348750000092,
+          142.68975000004502,
+          140.47179099998175,
+          140.84216599997035
+        ],
+        "exact_to_warmup": true,
+        "generated": [
+          11751,
+          13,
+          198,
+          760,
+          6511,
+          314,
+          9338,
+          369
+        ],
+        "report": "scratchpad/qwen35/v0.2.1/production_board/stability_19.json",
+        "report_sha256": "d789b103a5e95369d96622f435f1a07c6d999f628a3a85b9cda881738eda1b5c"
+      }
+    ],
+    "decode_samples": 140,
+    "decode_tok_s_from_median": 7.381256327027512,
+    "decode_total_ms_median": 135.47829200001615,
+    "decode_total_ms_p95": 138.0745000000161,
+    "runner_failures": 0,
+    "warmup": {
+      "generated": [
+        11751,
+        13,
+        198,
+        760,
+        6511,
+        314,
+        9338,
+        369
+      ],
+      "label": "stability_warmup",
+      "positions": 12,
+      "report": "scratchpad/qwen35/v0.2.1/production_board/stability_warmup.json",
+      "report_sha256": "42c4483573ee4513cace72e452495c3a1a8436ac19c1777eb4f0441a4618a7db",
+      "returncode": 0,
+      "stderr": "persistent_executor.model[0]=ready id=29 inputs=10 outputs=21 bytes=516381232 path=<board-workdir>\npersistent_executor.model[1]=ready id=30 inputs=3 outputs=1 bytes=258284419 path=<board-workdir>\npersistent_executor=ready models=2 cached=1 om_bytes=774665651\n",
+      "stdout": "{\n  \"status\": \"pass\",\n  \"generated\": [\n    11751,\n    13,\n    198,\n    760,\n    6511,\n    314,\n    9338,\n    369\n  ],\n  \"token_match\": null,\n  \"report\": \"stability_warmup.json\"\n}\n"
+    }
+  },
+  "status": "HOLD_V021_PRODUCTION_GATE",
+  "system_runtime_sha256": {
+    "/opt/lib/libsecurec.so": "dcda6e8370056302f04fbbd0bc4414a2fe9be6efc53e6b97b7aa8fb84ddfce1f",
+    "/opt/lib/svp_npu/libprotobuf-c.so.1": "65bf7aeb0997f4a13be0cf625eaea26f78fe2d5bd8b1ec9b8f04dab39fa1857e",
+    "/opt/lib/svp_npu/libsvp_acl.so": "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908",
+    "/opt/lib/svp_npu/libsvp_aicpu.so": "1f4485249cc3757d78a3d24d82786925500dadea80002016c5269433f113bc0d"
+  },
+  "tag": "qwen35-v021-prod-1787405524",
+  "vision_encoder_production_eligible": false,
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "b5c384da8f0b26f5409e9dd2bf0f701f9ff738211fdbd24f36c5730b35193030",
+    "replacement_count": 172,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

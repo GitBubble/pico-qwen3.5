@@ -1,0 +1,867 @@
+{
+  "base": "V0.2.1 position-0 text-core candidate",
+  "date": "2026-08-22",
+  "host_input_divisor": 8.0,
+  "image_recipe": "scratchpad/qwen35/recal/recipe_l0.json",
+  "image_recipe_sha256": "ce97c584476427599fd723c557ec6996af5c5ee707af770fdb22ef4cb14cf440",
+  "layer0_patch": {
+    "audit": "scratchpad/qwen35/v0.2.1/image_full24/layer00_image_affine_audit.json",
+    "audit_sha256": "4279ed5de1208861edefddc9faac849284baac8f4d52d3ff9514f67ade1d6283",
+    "differing_bytes": 18,
+    "layer": 0,
+    "output_sha256": "5c21c0b5719398c7119cd1a5c56de71f58c5bcde73869cf4ecbdf259d8cd2bbe",
+    "source_sha256": "1915d7baf1e538cbd4e2cf1c378bcf727c99d7e7a3309ac780eb897859572182"
+  },
+  "next_gate": "fixed256 prepared-row end-to-end board corpus",
+  "owner_roster": [
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "image_affine_differing_bytes": 18,
+      "layer": 0,
+      "path": "scratchpad/qwen35/v0.2.1/image_full24/layer00_image.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "5c21c0b5719398c7119cd1a5c56de71f58c5bcde73869cf4ecbdf259d8cd2bbe",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer00/atc_qwen35_layer0_dnet_fused/inst.om",
+      "source_sha256": "1915d7baf1e538cbd4e2cf1c378bcf727c99d7e7a3309ac780eb897859572182",
+      "variant": "classc_quad_rs0+fixed256_image_requant"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 1,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer01/atc_qwen35_layer1_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "1ba68044803017ec0a9d39aed2803450856ec51e4a42c456d5d9952d32243341",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer01/atc_qwen35_layer1_dnet_fused/inst.om",
+      "source_sha256": "1ba68044803017ec0a9d39aed2803450856ec51e4a42c456d5d9952d32243341",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 2,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer02/atc_qwen35_layer2_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "7e99b5c5138b8517f34e500604e131407356e5ea570e1a6c9ff4aec41923c1a0",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer02/atc_qwen35_layer2_dnet_fused/inst.om",
+      "source_sha256": "7e99b5c5138b8517f34e500604e131407356e5ea570e1a6c9ff4aec41923c1a0",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 18752155,
+      "family": "attn",
+      "layer": 3,
+      "path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer03/both/atc_qwen35_layer3_gated_attn_ctx1024/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "ccbd4eecf83cc9995cf0e5c9805d5bd0128fb0bd12e0c4b6c05739926c306359",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer03/both/atc_qwen35_layer3_gated_attn_ctx1024/inst.om",
+      "source_sha256": "ccbd4eecf83cc9995cf0e5c9805d5bd0128fb0bd12e0c4b6c05739926c306359",
+      "variant": "dense_w1_attention"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 4,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer04/atc_qwen35_layer4_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "f66d6c724304fdeb8e9cd3fce570ecaf86eb879e5db43e41517201dee117326e",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer04/atc_qwen35_layer4_dnet_fused/inst.om",
+      "source_sha256": "f66d6c724304fdeb8e9cd3fce570ecaf86eb879e5db43e41517201dee117326e",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 5,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer05/atc_qwen35_layer5_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "7332b78d817f3604edc08349eb94a2251214d60c5f918e7e60618f969f078abf",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer05/atc_qwen35_layer5_dnet_fused/inst.om",
+      "source_sha256": "7332b78d817f3604edc08349eb94a2251214d60c5f918e7e60618f969f078abf",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 6,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer06/inst.om",
+      "projection_requant": {
+        "K": 2048,
+        "channels": 1024,
+        "chunk_widths": [
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          16
+        ],
+        "compensation_matches_donor": 1024,
+        "diff_is_subset_of_intended": true,
+        "differing_byte_count": 8196,
+        "donor": "<source-workspace>/scratchpad/qwen35/v021_pos0_recal/l06_mix078/atc_qwen35_layer6_dnet_fused/inst.om",
+        "donor_qrec_site": "0x14d7b10",
+        "donor_sha256": "8a7dccdc0aeb0e53142f79cfc68ace118aff7786b67b1794d49ff7dfac701887",
+        "input_domain": {
+          "source_multiplier": 1517.12646,
+          "source_zero_point": -311,
+          "target_multiplier": 739.138,
+          "target_zero_point": 898
+        },
+        "instruction_item_region_byte_identical": true,
+        "output": "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer06/projection.om",
+        "output_sha256": "ec49624932108bb3153fe90889d9ce70f9d91daee0273200ab22162f3f052bf0",
+        "parameter_base": 32,
+        "parameter_bytes": 22384224,
+        "projection": "out_proj",
+        "projection_param_offset": "0x828200",
+        "qrec_bytes_copied": 16,
+        "requant_codec": "duplicated_fp16_bits",
+        "requant_value_max": 0.0241546630859375,
+        "requant_value_min": 0.0014562606811523438,
+        "schema": "pico.qwen35.projection_input_requant_patch.v1",
+        "source": "<source-workspace>/scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer06/atc_qwen35_layer6_dnet_fused/inst.om",
+        "source_output_domain_preserved": true,
+        "source_qrec_site": "0x14d7b10",
+        "source_sha256": "100edff7803c23ed828509f65feb7fe00df6358d7b73afb9f4319dbf6feab581",
+        "weight_values_byte_identical": 2097152
+      },
+      "rms_edits": [
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "1eb37b6b0bb44c155d895c498543e501fb3e39d3e7717288068ab1868c723641",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer06/atc_qwen35_layer6_dnet_fused/inst.om",
+      "source_sha256": "100edff7803c23ed828509f65feb7fe00df6358d7b73afb9f4319dbf6feab581",
+      "variant": "classc_quad_rs0+position0_requant+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 18751963,
+      "family": "attn",
+      "layer": 7,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer07/inst.om",
+      "projection_requant": {
+        "K": 2048,
+        "channels": 1024,
+        "chunk_widths": [
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          16
+        ],
+        "compensation_matches_donor": 1024,
+        "diff_is_subset_of_intended": true,
+        "differing_byte_count": 8193,
+        "donor": "<source-workspace>/scratchpad/qwen35/v021_pos0_recal/l7_mix093/atc_qwen35_layer7_gated_attn_ctx1024/inst.om",
+        "donor_qrec_site": "0x11bff80",
+        "donor_sha256": "521b3349c09b8cf2bc29667633e2270b1d4a01b5a5a8749743ad3fd1ea227198",
+        "input_domain": {
+          "source_multiplier": 2606.29175,
+          "source_zero_point": 700,
+          "target_multiplier": 1758.30969,
+          "target_zero_point": -121
+        },
+        "instruction_item_region_byte_identical": true,
+        "output": "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer07/projection.om",
+        "output_sha256": "5066535b4aaf875890068da2bec8228e97e3fc6f932544b1fc0b57e8d75f2c6f",
+        "parameter_base": 32,
+        "parameter_bytes": 18716112,
+        "projection": "o_proj",
+        "projection_param_offset": "0x514000",
+        "qrec_bytes_copied": 16,
+        "requant_codec": "duplicated_fp16_bits",
+        "requant_value_max": 0.01374053955078125,
+        "requant_value_min": 0.0012340545654296875,
+        "schema": "pico.qwen35.projection_input_requant_patch.v1",
+        "source": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer07/both/atc_qwen35_layer7_gated_attn_ctx1024/inst.om",
+        "source_output_domain_preserved": true,
+        "source_qrec_site": "0x11c0130",
+        "source_sha256": "ed7306c0c98f076e55b3a697309fc307b7a58d498e9b3166ff3f1a1da0e8b3d9",
+        "weight_values_byte_identical": 2097152
+      },
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 4.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "45e024f8d6c0b5ef987e9465ad4607b8eaedb626ac4580090053f819d24e5785",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer07/both/atc_qwen35_layer7_gated_attn_ctx1024/inst.om",
+      "source_sha256": "ed7306c0c98f076e55b3a697309fc307b7a58d498e9b3166ff3f1a1da0e8b3d9",
+      "variant": "dense_w1_attention+position0_requant+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 8,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer08/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "620ebea24338a7789aea64b5a74da82989570a706e52b74f2ea9dc6842af4163",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer08/atc_qwen35_layer8_dnet_fused/inst.om",
+      "source_sha256": "d44958848133de0cf839b3caae278c4aec817f25b769290eec2ed02592fc765b",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 9,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer09/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "20582e77cf35a040b27dca127c959a68f5967df8eaa44a324208f82b7cc00e5b",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer09/atc_qwen35_layer9_dnet_fused/inst.om",
+      "source_sha256": "046d9dd0cf29e2d65af5650987399687d47e89a757926c16296d4fe6f4ab194a",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 10,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer10/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "519792af308cba7190feb98d1c3bb93cb12bceb40b1f3dc40475e6e0e98736e1",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer10/atc_qwen35_layer10_dnet_fused/inst.om",
+      "source_sha256": "4dc199fc8fcc1fc8d75e61dcea0bd019c81c514ea911ba1253498b2d069f2031",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 18752347,
+      "family": "attn",
+      "layer": 11,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer11/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "621c10a3ef0cc2fcd5260a7b3a8b107ee71aa5ae3a050db352a7d3ffd2a9d058",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer11/both/atc_qwen35_layer11_gated_attn_ctx1024/inst.om",
+      "source_sha256": "a98745c31b70dc8ca9ccf9ee1f9c79a7e2791f97f0b76ddb07df60195f7b754e",
+      "variant": "dense_w1_attention+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 12,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer12/atc_qwen35_layer12_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "3ec93aa1b85a3b1ef8224edbce1becbfab602ec1c82128590ce04ba773c5899c",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer12/atc_qwen35_layer12_dnet_fused/inst.om",
+      "source_sha256": "3ec93aa1b85a3b1ef8224edbce1becbfab602ec1c82128590ce04ba773c5899c",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 13,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer13/atc_qwen35_layer13_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "1e47e388775cef7c581320e60a68220cd3d5cb4086a95afc20fa9fefd3af46e9",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer13/atc_qwen35_layer13_dnet_fused/inst.om",
+      "source_sha256": "1e47e388775cef7c581320e60a68220cd3d5cb4086a95afc20fa9fefd3af46e9",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 0,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 14,
+      "path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer14/atc_qwen35_layer14_dnet_fused/inst.om",
+      "projection_requant": null,
+      "rms_edits": [],
+      "sha256": "7288b5930f7e70f827b5ca5561e00e2f7b28640fbe5a42844156194e5e4f6679",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer14/atc_qwen35_layer14_dnet_fused/inst.om",
+      "source_sha256": "7288b5930f7e70f827b5ca5561e00e2f7b28640fbe5a42844156194e5e4f6679",
+      "variant": "classc_quad_rs0"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 18752155,
+      "family": "attn",
+      "layer": 15,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer15/inst.om",
+      "projection_requant": {
+        "K": 2048,
+        "channels": 1024,
+        "chunk_widths": [
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          16
+        ],
+        "compensation_matches_donor": 1024,
+        "diff_is_subset_of_intended": true,
+        "differing_byte_count": 6705,
+        "donor": "<source-workspace>/scratchpad/qwen35/v021_pos0_recal/l15_mix084/atc_qwen35_layer15_gated_attn_ctx1024/inst.om",
+        "donor_qrec_site": "0x11c0100",
+        "donor_sha256": "bc1bbb352d199a74abb2c30b747ea5f2e157d247128cba746c11e4364d9fb0c2",
+        "input_domain": {
+          "source_multiplier": 1307.33948,
+          "source_zero_point": -42,
+          "target_multiplier": 935.14624,
+          "target_zero_point": -102
+        },
+        "instruction_item_region_byte_identical": true,
+        "output": "<source-workspace>/scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer15/projection.om",
+        "output_sha256": "61fc8ab5296a036eb0e07e754985dabef0481c144ce7c7adb932a93fa36e6171",
+        "parameter_base": 32,
+        "parameter_bytes": 18716304,
+        "projection": "o_proj",
+        "projection_param_offset": "0x514000",
+        "qrec_bytes_copied": 16,
+        "requant_codec": "duplicated_fp16_bits",
+        "requant_value_max": 0.01152801513671875,
+        "requant_value_min": 0.0008721351623535156,
+        "schema": "pico.qwen35.projection_input_requant_patch.v1",
+        "source": "<source-workspace>/scratchpad/qwen35/attn_dense_w1_exactbase/layer15/both/atc_qwen35_layer15_gated_attn_ctx1024/inst.om",
+        "source_output_domain_preserved": true,
+        "source_qrec_site": "0x11c01f0",
+        "source_sha256": "862575d336493c52fae3192da0b03b59720289182236c03bd01e93d50bba806a",
+        "weight_values_byte_identical": 2097152
+      },
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 4.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "f2f6f9bb8108cbb3ea5944dbbd13f058afe37f0cbba5d9e06411471c8eea02bc",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer15/both/atc_qwen35_layer15_gated_attn_ctx1024/inst.om",
+      "source_sha256": "862575d336493c52fae3192da0b03b59720289182236c03bd01e93d50bba806a",
+      "variant": "dense_w1_attention+position0_requant+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 16,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer16/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "c5cd381d6e3422ce508c9b53c58ab8b82d8a65b17542a6433033954553925bb4",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer16/atc_qwen35_layer16_dnet_fused/inst.om",
+      "source_sha256": "b6025ed0bfd33eff236b949677844182a6e2fa28d0569b0f4af3e785577be9de",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 17,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer17/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "1a2d8b0a9ef9ead643e22e2b3b336e86117135bc245f9283c7694927700e67f0",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer17/atc_qwen35_layer17_dnet_fused/inst.om",
+      "source_sha256": "3515ae405755f433b8f75906f2bd3ef280112706595888faf4fa01df30849be3",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 18,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer18/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "7b45086e8fb605edaaf1060cf25a35be3b44194aba50085e590f1765848b494c",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer18/atc_qwen35_layer18_dnet_fused/inst.om",
+      "source_sha256": "e2ad593c42db2540c43fe53436ac1e37260f63f875d37805e3bf3163b3ad18d7",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 12,
+      "bytes": 18752539,
+      "family": "attn",
+      "layer": 19,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer19/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.25,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 4.0,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "post_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "post_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "4eeecf5d675ec2c5f4e970b3b5fda8f36aaa50bbf39437a54199d6631c5f9c32",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer19/both/atc_qwen35_layer19_gated_attn_ctx1024/inst.om",
+      "source_sha256": "5ab5573babe120f77b4c3a0e8ef5ca412d0e4cf0b74e23ed977a76fce3b1fe77",
+      "variant": "dense_w1_attention+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 20,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer20/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "9f1539006d72e803e15874287d7c9a408f9d6b0f1ca9f9abafe098cacb0789f6",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer20/atc_qwen35_layer20_dnet_fused/inst.om",
+      "source_sha256": "61d5d2c20c12591acd72d91e94da9e26668d8c61e373902692304dbd93067319",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 21,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer21/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "887781173b06c21193fb708b55b066e4b096b3591ada82ee4c0ff0a45ce7b799",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer21/atc_qwen35_layer21_dnet_fused/inst.om",
+      "source_sha256": "6c76d0c32878ac3e7b40f3ccdd8529729e0ac63e4d227383be80a253155a9e87",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 22436794,
+      "family": "dnet",
+      "layer": 22,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer22/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "facd27162932e0245bd480ba90ca74373465fe119a4fd10307acbefca61cd31c",
+      "source_path": "scratchpad/qwen35/classc_proto/quad_rs0_ccb1hs1/layer22/atc_qwen35_layer22_dnet_fused/inst.om",
+      "source_sha256": "83328f28cffd8665ea940bb9a325d4d95836fdc9383e842b8731079509d203c6",
+      "variant": "classc_quad_rs0+position0_rms"
+    },
+    {
+      "affine_differing_bytes": 6,
+      "bytes": 18752603,
+      "family": "attn",
+      "layer": 23,
+      "path": "scratchpad/qwen35/v0.2.1/position0_full24/leaves/layer23/inst.om",
+      "projection_requant": null,
+      "rms_edits": [
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 0
+        },
+        {
+          "consumer": "in_rms_square",
+          "gain": 0.5,
+          "input_index": 1
+        },
+        {
+          "consumer": "in_rms_divide",
+          "gain": 2.0,
+          "input_index": 1
+        }
+      ],
+      "sha256": "2a9cbc3b61323a3d9c2b7ea8e004ac03efc3797d765e3d29f1846dc4255a5554",
+      "source_path": "scratchpad/qwen35/attn_dense_w1_exactbase/layer23/both/atc_qwen35_layer23_gated_attn_ctx1024/inst.om",
+      "source_sha256": "af04b0a5888a2cb722e49e2ae144fd891f7c9ceb8748efc98f15012ed6939cac",
+      "variant": "dense_w1_attention+position0_rms"
+    }
+  ],
+  "production_eligible": false,
+  "qualified": false,
+  "schema": "pico.qwen35.v021_image_full24_packed_build.v1",
+  "stages": {
+    "packed": {
+      "bytes": 516381232,
+      "logical_io": [
+        8,
+        21
+      ],
+      "manifest": "scratchpad/qwen35/v0.2.1/image_full24/image_packed.om.manifest.json",
+      "manifest_sha256": "d04770597877e5ad1fc3783415fc75e2fc3875336cfb5e3d9ec03e00d6951aed",
+      "path": "scratchpad/qwen35/v0.2.1/image_full24/image_packed.om",
+      "sha256": "449704fe975f52fd8889036193811a723400f1ba7eaf89e34f5de19e46297101",
+      "taskinfo_tensor_count": 29
+    }
+  },
+  "status": "static_build_complete_full_chain_gate_pending",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "586e1de2b6b585e257c5f025c6f02fae541bbc6493b1cc430fb2f3a087eb085e",
+    "replacement_count": 9,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}

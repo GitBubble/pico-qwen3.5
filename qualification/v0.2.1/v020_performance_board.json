@@ -1,0 +1,693 @@
+{
+  "absolute_timing_note": "relative release A/B is primary; absolute publication remains separate from the historical 184.45 ms control",
+  "absolute_timing_publishable": false,
+  "acceptance": {
+    "correctness": "both variants exact on P1/P3",
+    "mean_paired_speedup_percent_at_least": 10.0,
+    "order": "AB/BA alternating",
+    "paired_total_ms_ci95_high_below": 0.0,
+    "pairs_per_prompt": 6,
+    "prompts": {
+      "P1": [
+        11751,
+        13
+      ],
+      "P3": [
+        198,
+        262
+      ]
+    }
+  },
+  "after": {
+    "sha256": "61a10413e07ff63180e941c8236816bcd8ce5ce743fd2e920edd6e93195d7bfc",
+    "text": " 03:47:19 up 10:31,  0 users,  load average: 3.03, 2.64, 2.32\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17419534336 40806412288  30% /\n"
+  },
+  "before": {
+    "sha256": "93ab2086d90afcccb0ecb7e604757011d338ebcd3826afe516928891f101d8b9",
+    "text": " 03:41:16 up 10:25,  0 users,  load average: 2.03, 2.10, 2.08\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17407098880 40818847744  30% /\n"
+  },
+  "board": "<board-host>",
+  "board_hygiene": {
+    "board_rebooted": false,
+    "foreign_lock_left_untouched": true,
+    "qwen35_gate_touched": false,
+    "remote_stage_removed": true
+  },
+  "candidate": {
+    "text_core_sha256": "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23",
+    "variant_schema": "pico.qwen35.v020_four_role_bundle.v1",
+    "version": "V0.2.0"
+  },
+  "control": {
+    "text_core_sha256": "dca82617a6be1c1a0ecea4b56e22d84d0bd7f00d4f143d9522a7cb0f77f42b4d",
+    "variant_schema": "pico.qwen35.v010_control_four_role_bundle.v1",
+    "version": "V0.1.0"
+  },
+  "date": "2026-08-22",
+  "disk_preflight": {
+    "available_bytes": 40818847744,
+    "required_bytes": 2068671569
+  },
+  "environment": "Linux localhost.localdomain 4.19.90 #4 SMP Thu Aug 14 19:02:06 CST 2025 aarch64 aarch64 aarch64 GNU/Linux\n 03:41:16 up 10:25,  0 users,  load average: 2.03, 2.10, 2.08\nFilesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/root      60804763648 17407098880 40818847744  30% /\ntmpfs           2574327808   151216128  2423111680   6% /dev/shm\n",
+  "existing_lock": {
+    "bypass_authority": "explicit user coordination",
+    "left_untouched": true,
+    "owner": "minicpm5-new-board-mmz-reboot-20260821"
+  },
+  "pairs": [
+    {
+      "delta_text_core_ms": -73.21333300205879,
+      "delta_total_ms": -73.36804100486916,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 0,
+      "prompt": "P1",
+      "speedup_percent": 35.11480567689903,
+      "v010_total_ms": 208.93762500054436,
+      "v020_total_ms": 135.5695839956752
+    },
+    {
+      "delta_text_core_ms": -71.81116699939594,
+      "delta_total_ms": -72.22175000060815,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 1,
+      "prompt": "P1",
+      "speedup_percent": 34.743821327829394,
+      "v010_total_ms": 207.86933400086127,
+      "v020_total_ms": 135.64758400025312
+    },
+    {
+      "delta_text_core_ms": -75.48700000188546,
+      "delta_total_ms": -75.8786250007688,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 2,
+      "prompt": "P1",
+      "speedup_percent": 35.94816605056958,
+      "v010_total_ms": 211.07787499931874,
+      "v020_total_ms": 135.19924999854993
+    },
+    {
+      "delta_text_core_ms": -74.25133400101913,
+      "delta_total_ms": -74.11554199643433,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 3,
+      "prompt": "P1",
+      "speedup_percent": 35.344652452360826,
+      "v010_total_ms": 209.69379199959803,
+      "v020_total_ms": 135.5782500031637
+    },
+    {
+      "delta_text_core_ms": -74.50416700157803,
+      "delta_total_ms": -75.05633300024783,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 4,
+      "prompt": "P1",
+      "speedup_percent": 35.68572738342667,
+      "v010_total_ms": 210.32591599941952,
+      "v020_total_ms": 135.2695829991717
+    },
+    {
+      "delta_text_core_ms": -72.61558400205104,
+      "delta_total_ms": -72.6216659968486,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 5,
+      "prompt": "P1",
+      "speedup_percent": 34.863308432352945,
+      "v010_total_ms": 208.3039999997709,
+      "v020_total_ms": 135.6823340029223
+    },
+    {
+      "delta_text_core_ms": -75.27341700188117,
+      "delta_total_ms": -75.7883749975008,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 0,
+      "prompt": "P3",
+      "speedup_percent": 35.89079321118465,
+      "v010_total_ms": 211.16383399930783,
+      "v020_total_ms": 135.37545900180703
+    },
+    {
+      "delta_text_core_ms": -72.52170799620217,
+      "delta_total_ms": -72.98924900533166,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 1,
+      "prompt": "P3",
+      "speedup_percent": 35.037761727993136,
+      "v010_total_ms": 208.31595799973002,
+      "v020_total_ms": 135.32670899439836
+    },
+    {
+      "delta_text_core_ms": -72.11295900197001,
+      "delta_total_ms": -71.80075100040995,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 2,
+      "prompt": "P3",
+      "speedup_percent": 34.581286671365675,
+      "v010_total_ms": 207.62891699996544,
+      "v020_total_ms": 135.8281659995555
+    },
+    {
+      "delta_text_core_ms": -78.1970009993529,
+      "delta_total_ms": -78.62020899483468,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 3,
+      "prompt": "P3",
+      "speedup_percent": 36.59759011484598,
+      "v010_total_ms": 214.82345899858046,
+      "v020_total_ms": 136.20325000374578
+    },
+    {
+      "delta_text_core_ms": -75.46908299991628,
+      "delta_total_ms": -75.9511670039501,
+      "order": [
+        "v010",
+        "v020"
+      ],
+      "pair": 4,
+      "prompt": "P3",
+      "speedup_percent": 35.94294269903405,
+      "v010_total_ms": 211.31037500163075,
+      "v020_total_ms": 135.35920799768064
+    },
+    {
+      "delta_text_core_ms": -71.94787599291885,
+      "delta_total_ms": -71.3681670022197,
+      "order": [
+        "v020",
+        "v010"
+      ],
+      "pair": 5,
+      "prompt": "P3",
+      "speedup_percent": 34.45427402224831,
+      "v010_total_ms": 207.13879200047813,
+      "v020_total_ms": 135.77062499825843
+    }
+  ],
+  "pass": true,
+  "performance_qualified": true,
+  "production_eligible": false,
+  "qualified": false,
+  "remote_sha256": [
+    "20cad13c82b44034755c657c28256207e505e6ffc66180d9a5bb8d7b90884336  libqwen35_host_k_replay.so",
+    "2346049c2f6a7646254d2d5c4cf2421bcd84092aa0801b90bc2e21a6aa832908  libsvp_acl.so",
+    "db28cd068a2d939188bf5372b860274a309a233aa79ad2053f900b9305fe9f03  lm_head.om",
+    "ff289001ab441e09e6a1562b87078c848939d4714b8a5aef35b5a52cfeb5a43c  p1_prompt.json",
+    "1a742a3772110e950d7aa16130bcad6b90d4832c55d53ea719ead86320a8f30d  p3_prompt.json",
+    "8bb1266c89cec85c9f969a1f8fb832e084ab3636221a2c0214b607e10fa85a82  pico_minicpm5_split_board_runner.py",
+    "992af1aead92568e89eaf454a992ad3da4848890ce3573e3200ea1ff95c87c6f  pico_persistent_acl_executor.resident.aarch64",
+    "360fee411c0e8bf3b017889a3be509a80a3edbdb2e00b578952424b52d0f534f  probe_om_execute_latency.py",
+    "ac60c08a23faedb2fc3f33cfe3cc426e3a3d4b00cfc96458b6a8d9748ecbc316  qwen35_four_role_runner.py",
+    "d4396b331de956286dced8479aaefce9ff7fb4d7a8e232bd404d3756cb19cc45  qwen35_host_k_replay.py",
+    "a55a1304834fed7aa3999ef4c4ff8156eb58d0c5b3eaff379e1a5f765ee21aaa  qwen35_pd_state.py",
+    "24375b3c4ceac14cb5a66efa63545eae9ca0f37a6b57ea7a713797784249771b  token_embedding.f16.bin",
+    "dca82617a6be1c1a0ecea4b56e22d84d0bd7f00d4f143d9522a7cb0f77f42b4d  v010_decode.om",
+    "3ba90ec90360c5e048b2eb476464cd6298f624066a85eec8f0d42fa11b8a5047  v010_manifest.json",
+    "caad9c7543a57398506dc80aa2566e8bbb791e39ca69fb16633a735c1fe6fb23  v020_decode.om",
+    "3e1eb59adb6f8316eb41e991e9c0906e57df9f032d793c3d3087c51938e1dd35  v020_manifest.json"
+  ],
+  "runs": [
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.817750002606772,
+      "label": "warm_p1_v010",
+      "measured": false,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/warm_p1_v010.json",
+      "report_sha256": "9264f102a4fc9101b7de018af604b87ddf75ea695a1e6932ad9960c2b11f5ac6",
+      "text_core_ms": 177.94341699482175,
+      "total_ms": 206.6706260011415,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.7677500002319,
+      "label": "warm_p1_v020",
+      "measured": false,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/warm_p1_v020.json",
+      "report_sha256": "1077afc0b391bd0b91b9ea4d377937183df4c2dcdbb40cbf3548d8c2b5ff1e4a",
+      "text_core_ms": 106.7947909978102,
+      "total_ms": 135.26995800202712,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.849958003964275,
+      "label": "warm_p3_v010",
+      "measured": false,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/warm_p3_v010.json",
+      "report_sha256": "166dba16df289b0954b0696b5953e8a767987148aaf02c3033c9889349d8198e",
+      "text_core_ms": 178.36529199848883,
+      "total_ms": 207.11900100286584,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.785957996849902,
+      "label": "warm_p3_v020",
+      "measured": false,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/warm_p3_v020.json",
+      "report_sha256": "e82f76879f3559d79c1d8579ad64e4c325ddecd99ac08ee5e199cabf594ec1e6",
+      "text_core_ms": 106.86408299807226,
+      "total_ms": 135.32600000326056,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.8438340050634,
+      "label": "pair_p1_0_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_0_v010.json",
+      "report_sha256": "d359106d066da03ec19230a1239d14ee25762935453dd09230cc95f9f6f8f821",
+      "text_core_ms": 180.05341599928215,
+      "total_ms": 208.93762500054436,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.78412499395199,
+      "label": "pair_p1_0_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_0_v020.json",
+      "report_sha256": "ca915d621872a9fa3ca34f68ce1fb6f699389ee720260d0ed44c09b94a920b52",
+      "text_core_ms": 106.84008299722336,
+      "total_ms": 135.5695839956752,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.81200000247918,
+      "label": "pair_p1_1_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_1_v020.json",
+      "report_sha256": "119c3a08e56516477e51cc05007217c552acb7a050ad91c94a9341b3e0519955",
+      "text_core_ms": 106.99545799434418,
+      "total_ms": 135.64758400025312,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.79566699831048,
+      "label": "pair_p1_1_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_1_v010.json",
+      "report_sha256": "08a2782afb5241e47210c2afff0d900abdb92a203762648c9a6ffe58c59cd322",
+      "text_core_ms": 178.80662499374012,
+      "total_ms": 207.86933400086127,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.85862500098301,
+      "label": "pair_p1_2_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_2_v010.json",
+      "report_sha256": "2d032b60279ec65f6881647cb56fb03f0a2f1c15f089b2ec4e8afb4d6447b6e4",
+      "text_core_ms": 182.20829100027913,
+      "total_ms": 211.07787499931874,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.768916998349596,
+      "label": "pair_p1_2_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_2_v020.json",
+      "report_sha256": "f9f1e91f6e1c6047f8cceb99ab0660ed3bf43766e20f31b27dcf053acb93cdcd",
+      "text_core_ms": 106.72129099839367,
+      "total_ms": 135.19924999854993,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.782792002137285,
+      "label": "pair_p1_3_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_3_v020.json",
+      "report_sha256": "79ae3f21d663dcb0850b5894f91d01554cd992d99505be6361bedc087b7e89f2",
+      "text_core_ms": 106.84966699773213,
+      "total_ms": 135.5782500031637,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.875209003861528,
+      "label": "pair_p1_3_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_3_v010.json",
+      "report_sha256": "cdcb4ba7c9cde7389e30b91df152a95903d6426b8556d20034e6c04d636f8767",
+      "text_core_ms": 181.10100099875126,
+      "total_ms": 209.69379199959803,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.803708997846115,
+      "label": "pair_p1_4_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_4_v010.json",
+      "report_sha256": "692cd3fbdfb9dd42dd151ebecdd5574aea1424ae5822e38cac8d9a74ab8d09e7",
+      "text_core_ms": 181.518875004258,
+      "total_ms": 210.32591599941952,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.668999997724313,
+      "label": "pair_p1_4_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_4_v020.json",
+      "report_sha256": "f06fcf901227835e78f490c073765b2bd646b16b0363e800b232905bec40a295",
+      "text_core_ms": 107.01470800267998,
+      "total_ms": 135.2695829991717,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.972541002265643,
+      "label": "pair_p1_5_v020",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_5_v020.json",
+      "report_sha256": "95e98c4e1892b548d979159c43a8b1959ecb4034c41c22bf86846700ec524025",
+      "text_core_ms": 106.72329099907074,
+      "total_ms": 135.6823340029223,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        11751,
+        13
+      ],
+      "head_ms": 20.84554199973354,
+      "label": "pair_p1_5_v010",
+      "measured": true,
+      "prompt": "P1",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p1_5_v010.json",
+      "report_sha256": "0144b7537395bf237be25de53fc07287e56b6eeeb9e074fbacc9c68055452e0e",
+      "text_core_ms": 179.33887500112178,
+      "total_ms": 208.3039999997709,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.853415997407865,
+      "label": "pair_p3_0_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_0_v010.json",
+      "report_sha256": "678551883f10c0efae7fac6a63c0a8dbeaeefc5f31678f426d25208174deb4cb",
+      "text_core_ms": 182.3357079993002,
+      "total_ms": 211.16383399930783,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.76308299729135,
+      "label": "pair_p3_0_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_0_v020.json",
+      "report_sha256": "0b2aee8e1fa26e60d42c113338d615876957a75aa2f728be900908e2857d303b",
+      "text_core_ms": 107.06229099741904,
+      "total_ms": 135.37545900180703,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.788667003216688,
+      "label": "pair_p3_1_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_1_v020.json",
+      "report_sha256": "b9d5d155f76433d04a0555f60dc6295d0af9354f685377cb752630af86a16351",
+      "text_core_ms": 106.75616699882085,
+      "total_ms": 135.32670899439836,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.838750002440065,
+      "label": "pair_p3_1_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_1_v010.json",
+      "report_sha256": "525e7fb5ad9a5822c6ebf48075bf05566a3bfd245b51ddf29b5ef17d67d43696",
+      "text_core_ms": 179.277874995023,
+      "total_ms": 208.31595799973002,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.815208001295105,
+      "label": "pair_p3_2_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_2_v010.json",
+      "report_sha256": "c3ec5fbebbda96547f2ca7d1a0e473f12fbc950a40ee835de72312efe5f1a6d7",
+      "text_core_ms": 179.1899590025423,
+      "total_ms": 207.62891699996544,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.783708001545165,
+      "label": "pair_p3_2_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_2_v020.json",
+      "report_sha256": "aa0d60735d4464a9bdf187e125ae8bf6ac5c58a2f1d67df55b537356ab50b581",
+      "text_core_ms": 107.0770000005723,
+      "total_ms": 135.8281659995555,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 21.308749994204845,
+      "label": "pair_p3_3_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_3_v020.json",
+      "report_sha256": "7c4c9e6f46e102bf3cb49e7223ffd04bef9f1d3ee8116970fa9fdebc676f7f21",
+      "text_core_ms": 107.31808299897239,
+      "total_ms": 136.20325000374578,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 21.394957999291364,
+      "label": "pair_p3_3_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_3_v010.json",
+      "report_sha256": "ba557f37fbb6e662de57d3697238e4a7a8371e21dcaf098be0f6a0ebdf5dfdc4",
+      "text_core_ms": 185.51508399832528,
+      "total_ms": 214.82345899858046,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.868209001491778,
+      "label": "pair_p3_4_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_4_v010.json",
+      "report_sha256": "1962f8eb042b5a5add2725b56678018ea5f8f134ec2179717cca574b2cdccdf8",
+      "text_core_ms": 182.24741599988192,
+      "total_ms": 211.31037500163075,
+      "variant": "v010"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.8632089997991,
+      "label": "pair_p3_4_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_4_v020.json",
+      "report_sha256": "998ab36f14af78d427b219b88957dbe60fe9ceaa00d7c675705ac70a6f1eb0f7",
+      "text_core_ms": 106.77833299996564,
+      "total_ms": 135.35920799768064,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.78912499564467,
+      "label": "pair_p3_5_v020",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_5_v020.json",
+      "report_sha256": "969b583dd9b1cbb1cf9efb3da0deedddd469b9a5bb3bbd6b2e363e5439a8ed92",
+      "text_core_ms": 106.77033300453331,
+      "total_ms": 135.77062499825843,
+      "variant": "v020"
+    },
+    {
+      "generated": [
+        198,
+        262
+      ],
+      "head_ms": 20.814167000935413,
+      "label": "pair_p3_5_v010",
+      "measured": true,
+      "prompt": "P3",
+      "report": "scratchpad/qwen35/v0.2.0/performance_board/pair_p3_5_v010.json",
+      "report_sha256": "38264a26a7787863ce6b9432615cde9bf878f86ace804736a6a13707f70a93e1",
+      "text_core_ms": 178.71820899745217,
+      "total_ms": 207.13879200047813,
+      "variant": "v010"
+    }
+  ],
+  "schema": "pico.qwen35.v020_performance_board_qualification.v1",
+  "status": "PASS_V020_PAIRED_PERFORMANCE_TARGET",
+  "summary": {
+    "mean_paired_speedup_percent": 35.35042748084252,
+    "paired_text_core_delta_ms": {
+      "ci95_high": -72.72107911564021,
+      "ci95_low": -75.1796923843981,
+      "mean": -73.95038575001915,
+      "n": 12,
+      "stdev": 1.9347896953644197
+    },
+    "paired_total_delta_ms": {
+      "ci95_high": -72.78033447410866,
+      "ci95_low": -75.5163113598953,
+      "mean": -74.14832291700198,
+      "n": 12,
+      "stdev": 2.1530591869170026
+    },
+    "v010_total_ms_median": 209.3157085000712,
+    "v020_tok_s_from_median": 7.37605007019368,
+    "v020_total_ms_median": 135.57391699941945
+  },
+  "tag": "qwen35-v020-perf-1787370852",
+  "public_redaction": {
+    "schema": "pico.public_metadata_redaction.v1",
+    "original_sha256": "6b0fb5fec0386fc9a06eb02eaa1cbf3d169eb7aca3a28fa59de880f00e806a6b",
+    "replacement_count": 1,
+    "scope": [
+      "local filesystem roots",
+      "private board addresses",
+      "ephemeral board work directories"
+    ],
+    "measurement_fields_modified": false
+  }
+}
